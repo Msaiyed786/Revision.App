@@ -1,5 +1,6 @@
 import type { Entry } from './schema';
 import { hadiths, type Hadith } from './hadiths';
+import { QUDURI_ENTRIES } from './quduri';
 
 /**
  * Bundled content, used in guest/offline mode and as the source for
@@ -28,6 +29,7 @@ export function hadithToEntry(h: Hadith, kitabId: string): Entry {
 }
 
 export const SEED_ENTRIES: Entry[] = [
+  ...QUDURI_ENTRIES,
   ...hadiths.map((h) => hadithToEntry(h, 'arbaun')),
   // muwatta: no sample entries yet — add through the Admin Studio or here.
 ];

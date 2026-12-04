@@ -16,7 +16,7 @@ export const KITABS: Kitab[] = [
     entryLabel: 'Masʾalah',
     examDate: '2026-12-09',
     pages: 'Pages 267–273',
-    syllabus: 'Kitāb al-Nikāḥ (p. 267) to p. 273',
+    syllabus: 'Kitāb al-Nikāḥ (p. 267) to al-Mutʿah (p. 273)',
     examFormat: ['Combined'],
     position: 1,
   },
