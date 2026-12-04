@@ -40,6 +40,8 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --nav-h: 68px;
+  /* Extra bottom room (Tailwind pb-16 = 4rem) so a floating bottom-right badge never covers the nav tabs. */
+  --badge-clear: 4rem;
   --top-h: 64px;
   color-scheme: light;
 }
@@ -148,7 +150,7 @@ p {
   min-height: 100dvh;
 }
 .main {
-  padding: 20px 18px calc(var(--nav-h) + 44px + env(safe-area-inset-bottom));
+  padding: 20px 18px calc(var(--nav-h) + var(--badge-clear) + 44px + env(safe-area-inset-bottom));
   animation: fadeUp 0.4s var(--ease-out) both;
 }
 .main.slide-next {
@@ -275,7 +277,7 @@ p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 480px;
   margin: 0 auto;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 10px calc(8px + var(--badge-clear) + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--card) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(14px);
   -webkit-backdrop-filter: saturate(1.2) blur(14px);
@@ -2663,7 +2665,7 @@ code {
 }
 .publish-bar {
   position: sticky;
-  bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom));
+  bottom: calc(var(--nav-h) + var(--badge-clear) + 12px + env(safe-area-inset-bottom));
   z-index: 5;
   display: flex;
   align-items: center;
