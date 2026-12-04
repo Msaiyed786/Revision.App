@@ -6,7 +6,7 @@ import { load, save } from '../lib/storage';
 
 /*
   Auth modes
-  - signed-in : Supabase session (Google, Apple or email/password)
+  - signed-in : Supabase session (Google or email/password)
   - guest     : no account; progress stays in this browser's localStorage
   - demo      : only offered while Supabase keys are missing — a local preview
                 of the whole app *including* the Admin Studio. Edits stay on
@@ -32,7 +32,7 @@ interface AuthValue {
   role: string | null;
   error: string | null;
   busy: boolean;
-  signInWithProvider: (p: 'google' | 'apple') => Promise<void>;
+  signInWithProvider: (p: 'google') => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<boolean>;
   signUpWithEmail: (email: string, password: string, name: string) => Promise<'signed-in' | 'confirm' | false>;
   continueAsGuest: () => void;

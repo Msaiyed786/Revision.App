@@ -2319,11 +2319,6 @@ p {
   width: 20px;
   height: 20px;
 }
-.oauth-apple {
-  background: #1c1917;
-  border-color: #1c1917;
-  color: #fff;
-}
 .or {
   display: flex;
   align-items: center;
