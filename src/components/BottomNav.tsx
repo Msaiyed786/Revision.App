@@ -1,4 +1,4 @@
-export type View = 'library' | 'study' | 'exam' | 'translate' | 'admin' | 'leaderboard';
+export type View = 'library' | 'study' | 'exam' | 'translate' | 'admin' | 'leaderboard' | 'keyterms';
 
 const ICONS: Record<string, JSX.Element> = {
   library: (
@@ -44,7 +44,7 @@ const LABELS: Record<string, string> = {
 
 export default function BottomNav({ view, onChange, showAdmin }: { view: View; onChange: (v: View) => void; showAdmin: boolean }) {
   const items: View[] = showAdmin ? ['library', 'study', 'exam', 'translate', 'admin'] : ['library', 'study', 'exam', 'translate'];
-  const active = view === 'leaderboard' ? 'library' : view;
+  const active = view === 'leaderboard' || view === 'keyterms' ? 'library' : view;
   const idx = Math.max(0, items.indexOf(active));
   return (
     <nav className="bottomnav" aria-label="Main" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`, ['--n' as string]: items.length }}>

@@ -16,6 +16,7 @@ import StudyView from './components/StudyView';
 import ExamPaper from './components/ExamPaper';
 import TranslateGame from './components/TranslateGame';
 import AdminStudio from './components/admin/AdminStudio';
+import KeyTerms from './components/KeyTerms';
 
 export default function App() {
   return (
@@ -36,7 +37,7 @@ function Gate() {
   return <Shell />;
 }
 
-const VIEWS: View[] = ['library', 'leaderboard', 'study', 'exam', 'translate', 'admin'];
+const VIEWS: View[] = ['library', 'leaderboard', 'study', 'exam', 'translate', 'admin', 'keyterms'];
 const viewFromHash = (): View | null => {
   const v = location.hash.slice(1) as View;
   return VIEWS.includes(v) ? v : null;
@@ -61,10 +62,6 @@ function Shell() {
   const kitab = kitabById(kitabId) ?? kitabs[0];
   const allEntries = useMemo(() => (kitab ? entriesFor(kitab.id) : []), [kitab, entriesFor]);
   const kitabKeywords = useMemo(() => collectKeywords(allEntries), [allEntries]);
-  const known = (id: string, list: string[]) => {
-    const ks = new Set(collectKeywords(entriesFor(id)).map((k) => k.keyword));
-    return list.filter((k) => ks.has(k));
-  };
   const selected = useMemo(
     () => (kwFilter[kitab?.id ?? ''] ?? []).filter((k) => kitabKeywords.some((x) => x.keyword === k)),
     [kwFilter, kitab, kitabKeywords],
@@ -116,8 +113,14 @@ function Shell() {
     applyFilter(kitab.id, selected.includes(k) ? selected.filter((x) => x !== k) : [...selected, k]);
   };
   const clearKeywords = () => kitab && applyFilter(kitab.id, []);
-  const openEntry = (id: string, entryId: string, keywords: string[]) => {
-    applyFilter(id, known(id, keywords), entryId);
+  const openTerms = (id: string) => {
+    setKitabId(id);
+    setIndexOpen(false);
+    go('keyterms');
+  };
+  /** Open one entry from the Key terms page; clears that book's keyword filter so the entry is always reachable. */
+  const openEntry = (id: string, entryId: string) => {
+    applyFilter(id, [], entryId);
     setKitabId(id);
     setIndexOpen(false);
     go('study');
@@ -168,10 +171,13 @@ function Shell() {
         onTouchEnd={onTouchEnd}
       >
         {safeView === 'library' && (
-          <Library onOpenKitab={openKitab} onOpenEntry={openEntry} onLeaderboard={() => go('leaderboard')} onAccount={() => setAcctOpen(true)} onSignIn={signOut} />
+          <Library onOpenKitab={openKitab} onOpenTerms={openTerms} onLeaderboard={() => go('leaderboard')} onAccount={() => setAcctOpen(true)} onSignIn={signOut} />
         )}
         {safeView === 'leaderboard' && <Leaderboard onBack={() => go('library')} />}
         {safeView === 'admin' && <AdminStudio initialKitabId={kitab?.id} />}
+        {safeView === 'keyterms' && kitab && (
+          <KeyTerms kitab={kitab} onPickKitab={setKitabId} onBack={() => go('library')} onOpenEntry={openEntry} />
+        )}
         {inKitab && !entry && selected.length > 0 && (
           <div className="card empty kitab-empty">
             <p className="empty-title">No {kitab.entryLabel.toLowerCase()}s match these key terms</p>
@@ -225,6 +231,7 @@ function Shell() {
             setIndexOpen(false);
             go('library');
           }}
+          onTerms={() => openTerms(kitab.id)}
         />
       )}
       <AccountSheet

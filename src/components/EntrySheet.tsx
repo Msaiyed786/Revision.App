@@ -13,6 +13,7 @@ interface Props {
   onPick: (i: number) => void;
   onClose: () => void;
   onLibrary: () => void;
+  onTerms: () => void;
   keywords: { keyword: string; count: number }[];
   selected: string[];
   onToggleKeyword: (k: string) => void;
@@ -30,6 +31,7 @@ export default function EntrySheet({
   onPick,
   onClose,
   onLibrary,
+  onTerms,
   keywords,
   selected,
   onToggleKeyword,
@@ -74,7 +76,10 @@ export default function EntrySheet({
             <h2>Index</h2>
             <p className="small muted"><Text>{kitab.title}</Text> · {kitab.pages}</p>
           </div>
-          <button className="chip" onClick={onLibrary} tabIndex={tab}>All books</button>
+          <div className="sheet-actions">
+            <button className="chip" onClick={onTerms} tabIndex={tab}>Key terms</button>
+            <button className="chip" onClick={onLibrary} tabIndex={tab}>All books</button>
+          </div>
         </div>
 
         <p className="tally small">

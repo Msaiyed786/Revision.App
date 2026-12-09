@@ -25,17 +25,6 @@ export function KeywordPill({ keyword, on, mark, count, onClick }: { keyword: st
   );
 }
 
-/** Non-interactive pill, for use inside another button. */
-export function KeywordTag({ keyword }: { keyword: string }) {
-  const { label, arabic } = splitKeyword(keyword);
-  return (
-    <span className="kw-pill on">
-      <span>{label}</span>
-      {arabic && <span className="arabic kw-ar" lang="ar">{arabic}</span>}
-    </span>
-  );
-}
-
 /**
  * Horizontally scrolling pill bar on phones; wraps on wider screens.
  * Tapping pills filters by them (any match); “All” clears.

@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Key terms to memorise — one glossary per kitab
+   --------------------------------------------------------------------------
+   Built from the class notes and the syllabus matn of each book. Shown in the
+   Library → Key terms page. Each term links to the entries where it comes up:
+   by `keyword` (the same string as on Entry.keywords), and by its Arabic word
+   appearing in an entry's matn.
+
+   Books with no notes yet have no glossary; add one here when notes arrive.
+   ========================================================================== */
+
+export interface GlossaryTerm {
+  /** Transliteration, e.g. Kafāʾah. */
+  term: string;
+  /** Vocalised Arabic. */
+  arabic: string;
+  /** Short meaning to memorise. */
+  meaning: string;
+  /** Definition, rule or example worth writing in the exam. */
+  note?: string;
+  /** Entry keyword this term belongs to (exact string from Entry.keywords). */
+  keyword?: string;
+}
+
+export interface GlossaryGroup {
+  heading: string;
+  terms: GlossaryTerm[];
+}
+
+const QUDURI: GlossaryGroup[] = [
+  {
+    heading: 'The contract',
+    terms: [
+      {
+        term: 'Nikāḥ',
+        arabic: 'نِكَاحٌ',
+        meaning: 'Marriage contract',
+        note: 'Lughatan: joining (al-ḍamm wa al-jamʿ). Sharʿan: عَقْدٌ يُفِيدُ مِلْكَ الْمُتْعَةِ قَصْدًا — a contract that purposefully gives the right of marital enjoyment.',
+        keyword: 'Nikāḥ (نكاح)',
+      },
+      { term: 'ʿAqd', arabic: 'عَقْدٌ', meaning: 'Contract — a tie between two statements', note: 'يَنْعَقِدُ (form VII): “is tied / contracted”.' },
+      { term: 'Milk al-Mutʿah', arabic: 'مِلْكُ الْمُتْعَةِ', meaning: 'The right of marital enjoyment', note: 'The aim of nikāḥ. قَصْدًا excludes buying a bondwoman, where it comes only incidentally (ḍimnan).' },
+      { term: 'Rukn (pl. Arkān)', arabic: 'رُكْنٌ / أَرْكَانٌ', meaning: 'Pillar', note: 'The pillars of nikāḥ are ījāb and qabūl.' },
+      {
+        term: 'Ījāb',
+        arabic: 'إِيجَابٌ',
+        meaning: 'Offer — whichever statement is said first',
+        note: 'It can come from the man’s side or the woman’s.',
+        keyword: 'Ījāb & Qabūl (إيجاب وقبول)',
+      },
+      { term: 'Qabūl', arabic: 'قَبُولٌ', meaning: 'Acceptance — the reply to the offer', keyword: 'Ījāb & Qabūl (إيجاب وقبول)' },
+      {
+        term: 'Ṣīghah',
+        arabic: 'صِيغَةٌ',
+        meaning: 'Wording / verb form of the contract',
+        note: 'Two past-tense verbs, or one past and one future/imperative («زَوِّجْنِي» — «زَوَّجْتُكَ»).',
+        keyword: 'Ṣīghah (صيغة)',
+      },
+      { term: 'Tazwīj', arabic: 'تَزْوِيجٌ', meaning: 'Giving in marriage', note: 'Explicit (ṣarīḥ), like the word nikāḥ.' },
+      {
+        term: 'Lafẓ al-Hibah',
+        arabic: 'لَفْظُ الْهِبَةِ',
+        meaning: 'The word “gift”',
+        note: 'Tamlīk, hibah and ṣadaqah contract a nikāḥ as kināyah; ijārah, iʿārah and ibāḥah do not (they give only temporary benefit).',
+        keyword: 'Lafẓ al-Hibah (لفظ الهبة)',
+      },
+      { term: 'Tamlīk', arabic: 'تَمْلِيكٌ', meaning: 'Conferring ownership', note: 'Valid for nikāḥ — implies permanent ownership (milk al-ʿayn).' },
+      { term: 'Ijārah · Iʿārah · Ibāḥah', arabic: 'إِجَارَةٌ · إِعَارَةٌ · إِبَاحَةٌ', meaning: 'Hire · lending · declaring permissible', note: 'Do NOT contract a nikāḥ: they give only temporary use (manfaʿah).' },
+    ],
+  },
+  {
+    heading: 'Witnesses',
+    terms: [
+      { term: 'Shāhid (pl. Shuhūd)', arabic: 'شَاهِدٌ / شُهُودٌ', meaning: 'Witness', note: 'Two men, or one man and two women, who hear both statements together.', keyword: 'Shahādah (شهادة)' },
+      { term: 'Shahādah', arabic: 'شَهَادَةٌ', meaning: 'Witnessing / testimony', note: 'Witnesses must be free, adult, sane and Muslim (for Muslims’ nikāḥ).', keyword: 'Shahādah (شهادة)' },
+      { term: 'ʿAdālah', arabic: 'عَدَالَةٌ', meaning: 'Moral uprightness', note: 'Not a condition for nikāḥ witnesses: fāsiq witnesses are valid.', keyword: 'ʿAdālah (عدالة)' },
+      { term: 'Maḥdūd fī Qadhf', arabic: 'مَحْدُودٌ فِي قَذْفٍ', meaning: 'One given the ḥadd for false accusation of zinā', note: 'Valid as a nikāḥ witness (taḥammul), though not accepted in court (adāʾ).' },
+      { term: 'Taḥammul / Adāʾ', arabic: 'تَحَمُّلٌ / أَدَاءٌ', meaning: 'Bearing witness at the event / giving testimony in court' },
+      { term: 'Dhimmī / Dhimmiyyah', arabic: 'ذِمِّيٌّ / ذِمِّيَّةٌ', meaning: 'Non-Muslim living under Muslim rule by covenant', note: 'Muslim man + dhimmiyyah with two dhimmī witnesses: valid (Abū Ḥanīfah, Abū Yūsuf); invalid (Muḥammad, Zufar).', keyword: 'Dhimmī (ذمي)' },
+    ],
+  },
+  {
+    heading: 'Prohibited women',
+    terms: [
+      { term: 'Muḥarramāt', arabic: 'مُحَرَّمَاتٌ', meaning: 'Women one may not marry', keyword: 'Muḥarramāt (محرمات)' },
+      { term: 'Muʾabbad / Muʾaqqat', arabic: 'مُؤَبَّدٌ / مُؤَقَّتٌ', meaning: 'Permanent / temporary (prohibition)' },
+      { term: 'Nasab', arabic: 'نَسَبٌ', meaning: 'Blood lineage', note: 'Seven groups: mothers, daughters, sisters, paternal & maternal aunts, nieces (brother’s & sister’s daughters).', keyword: 'Nasab (نسب)' },
+      { term: 'Muṣāharah', arabic: 'مُصَاهَرَةٌ', meaning: 'Affinity (in-law relation)', note: 'Wife’s mother; stepdaughter (if he consummated with her mother); father’s wife; son’s wife.', keyword: 'Muṣāharah (مصاهرة)' },
+      { term: 'Rabībah', arabic: 'رَبِيبَةٌ', meaning: 'Stepdaughter', note: '«فِي حِجْرِهِ» — raised in his care; unlawful once he consummated with her mother.' },
+      { term: 'Dakhala bihā', arabic: 'دَخَلَ بِهَا', meaning: 'Consummated the marriage with her' },
+      { term: 'Raḍāʿah', arabic: 'رَضَاعَةٌ', meaning: 'Fosterage (breastfeeding)', note: '«يَحْرُمُ مِنَ الرَّضَاعِ مَا يَحْرُمُ مِنَ النَّسَبِ».', keyword: 'Raḍāʿah (رضاعة)' },
+      { term: 'Zinā', arabic: 'زِنًا', meaning: 'Unlawful intercourse', note: 'For the Ḥanafīs it makes her mother and daughter unlawful to him (ḥurmat al-muṣāharah).', keyword: 'Zinā (زنا)' },
+      { term: 'Juzʾiyyah', arabic: 'جُزْئِيَّةٌ', meaning: '“Partness” — the bond created by intercourse', note: 'Ḥanafī reason for the zinā prohibition.' },
+      { term: 'al-Jamʿ', arabic: 'الْجَمْعُ', meaning: 'Combining two women in marriage', note: 'Two sisters; a woman and her paternal/maternal aunt; a woman and her niece.', keyword: 'al-Jamʿ (الجمع)' },
+      { term: 'Qāʿidah of al-jamʿ', arabic: 'قَاعِدَةُ الْجَمْعِ', meaning: 'The two-way rule', note: 'Not allowed if, taking either woman as a man, he could not marry the other.' },
+      { term: 'ʿIddah', arabic: 'عِدَّةٌ', meaning: 'Waiting period after divorce or death', note: 'He may not marry her sister during the ʿiddah of a bāʾin divorce (Ḥanafī).', keyword: 'ʿIddah (عدة)' },
+      { term: 'Ṭalāq Bāʾin', arabic: 'طَلَاقٌ بَائِنٌ', meaning: 'Irrevocable divorce', keyword: 'Ṭalāq Bāʾin (طلاق بائن)' },
+      { term: 'Milk al-Yamīn', arabic: 'مِلْكُ الْيَمِينِ', meaning: 'Ownership of a slave', note: 'A master may not marry his own bondwoman; a woman may not marry her own bondman.', keyword: 'Milk al-Yamīn (ملك اليمين)' },
+      { term: 'Mawlā', arabic: 'مَوْلًى', meaning: 'Master (here); also freed slave or patron' },
+      { term: 'Kitābiyyah', arabic: 'كِتَابِيَّةٌ', meaning: 'Woman of the People of the Book (Jewish/Christian)', note: 'Lawful for a Muslim man (5:5).', keyword: 'Kitābiyyah (كتابية)' },
+      { term: 'Majūsiyyah', arabic: 'مَجُوسِيَّةٌ', meaning: 'Zoroastrian woman', note: 'Not lawful.' },
+      { term: 'Wathaniyyah', arabic: 'وَثَنِيَّةٌ', meaning: 'Idolatress', note: 'Not lawful (2:221).' },
+      { term: 'Ṣābiʾah', arabic: 'صَابِئَةٌ', meaning: 'Sabian woman', note: 'Lawful if she has a prophet and scripture (Abū Ḥanīfah); not if star-worshipping (Ṣāḥibayn).' },
+      { term: 'Iḥrām / Muḥrim', arabic: 'إِحْرَامٌ / مُحْرِمٌ', meaning: 'Pilgrim sanctity / one in it', note: 'Nikāḥ is valid in iḥrām; only intercourse is forbidden.', keyword: 'Iḥrām (إحرام)' },
+    ],
+  },
+  {
+    heading: 'Guardianship & consent',
+    terms: [
+      { term: 'Walī', arabic: 'وَلِيٌّ', meaning: 'Guardian (for marriage)', keyword: 'Walāyah (ولاية)' },
+      { term: 'Walāyah', arabic: 'وِلَايَةٌ', meaning: 'Guardianship / authority', note: 'Not held by a slave, minor, insane person, or a kāfir over a Muslim.', keyword: 'Walāyah (ولاية)' },
+      { term: 'Ḥurrah · Bālighah · ʿĀqilah', arabic: 'حُرَّةٌ · بَالِغَةٌ · عَاقِلَةٌ', meaning: 'Free · adult · sane (woman)', note: 'Such a woman’s nikāḥ is valid by her own consent without a walī (Abū Ḥanīfah).' },
+      { term: 'Ijbār', arabic: 'إِجْبَارٌ', meaning: 'Compelling into marriage', note: 'A guardian cannot compel an adult, sane virgin.', keyword: 'Ijbār (إجبار)' },
+      { term: 'Riḍā / Idhn', arabic: 'رِضًا / إِذْنٌ', meaning: 'Consent / permission', keyword: 'Riḍā (رضا)' },
+      { term: 'Bikr', arabic: 'بِكْرٌ', meaning: 'Virgin', note: 'Consent by silence (ṣumāt), smiling, or weeping without sound.', keyword: 'Bikr & Thayyib (بكر وثيب)' },
+      { term: 'Thayyib', arabic: 'ثَيِّبٌ', meaning: 'Non-virgin (previously married)', note: 'Consent must be spoken (bi-l-qawl).', keyword: 'Bikr & Thayyib (بكر وثيب)' },
+      { term: 'Ṣumāt / Sukūt', arabic: 'صُمَاتٌ / سُكُوتٌ', meaning: 'Silence', note: '«وَإِذْنُهَا صُمَاتُهَا».' },
+      { term: 'Ṣaghīr / Ṣaghīrah', arabic: 'صَغِيرٌ / صَغِيرَةٌ', meaning: 'Minor boy / girl' },
+      { term: 'Khiyār al-Bulūgh', arabic: 'خِيَارُ الْبُلُوغِ', meaning: 'Option at puberty', note: 'None if father/grandfather married them off; yes if any other guardian did. Annulment needs a judge.', keyword: 'Khiyār al-Bulūgh (خيار البلوغ)' },
+      { term: 'Faskh', arabic: 'فَسْخٌ', meaning: 'Annulment' },
+      { term: 'Shafaqah', arabic: 'شَفَقَةٌ', meaning: 'Compassion', note: 'Complete in father and grandfather — hence no option of puberty.' },
+      { term: 'ʿAṣabah', arabic: 'عَصَبَةٌ', meaning: 'Agnatic male relatives', note: 'Guardians in the order of inheritance.', keyword: 'ʿAṣabah (عصبة)' },
+      { term: 'Dhawū al-Arḥām', arabic: 'ذَوُو الْأَرْحَامِ', meaning: 'Non-agnatic relatives (e.g. mother, sister, maternal aunt)', note: 'May marry off a dependent when there are no ʿaṣabah (Abū Ḥanīfah).' },
+      { term: 'Mawlā al-ʿAtāqah', arabic: 'مَوْلَى الْعَتَاقَةِ', meaning: 'Former master who freed her' },
+      { term: 'Ghaybah Munqaṭiʿah', arabic: 'غَيْبَةٌ مُنْقَطِعَةٌ', meaning: 'Cut-off absence', note: 'Where caravans reach once a year → guardianship passes to the next guardian.', keyword: 'Ghaybah Munqaṭiʿah (غيبة منقطعة)' },
+    ],
+  },
+  {
+    heading: 'Kafāʾah & mahr',
+    terms: [
+      { term: 'Kafāʾah', arabic: 'كَفَاءَةٌ', meaning: 'Compatibility of the groom', note: 'Four criteria: nasab, dīn, māl, ṣanāʾiʿ (Hidāyah adds ḥurriyyah).', keyword: 'Kafāʾah (كفاءة)' },
+      { term: 'Kufʾ', arabic: 'كُفْءٌ', meaning: 'A suitable equal', keyword: 'Kafāʾah (كفاءة)' },
+      { term: 'Tafrīq', arabic: 'تَفْرِيقٌ', meaning: 'Judicial separation', note: 'The ʿaṣabah may demand it if she marries a non-kufʾ.' },
+      { term: 'Nafaqah', arabic: 'نَفَقَةٌ', meaning: 'Maintenance' },
+      { term: 'Mahr', arabic: 'مَهْرٌ', meaning: 'Dower', note: 'Minimum ten dirhams; less is raised to ten.', keyword: 'Mahr (مهر)' },
+      { term: 'al-Musammā', arabic: 'الْمُسَمَّى', meaning: 'The named dower', note: 'Full on consummation, valid seclusion or death; half if divorced before them.', keyword: 'Mahr (مهر)' },
+      { term: 'Mahr al-Mithl', arabic: 'مَهْرُ الْمِثْلِ', meaning: 'Standard peer dower', note: 'Due when no mahr was named and he consummates, has valid seclusion or dies.', keyword: 'Mahr al-Mithl (مهر المثل)' },
+      { term: 'Khalwah Ṣaḥīḥah', arabic: 'خَلْوَةٌ صَحِيحَةٌ', meaning: 'Valid seclusion', note: 'No impediment such as illness, a fast, iḥrām or menstruation.' },
+      { term: 'Mutʿat al-Ṭalāq', arabic: 'مُتْعَةُ الطَّلَاقِ', meaning: 'Gift of consolation', note: 'No mahr named + divorce before consummation → three garments of her peers’ standard.', keyword: 'Mutʿat al-Ṭalāq (متعة الطلاق)' },
+    ],
+  },
+  {
+    heading: 'Disputes',
+    terms: [
+      { term: 'Ikhtilāf', arabic: 'اخْتِلَافٌ', meaning: 'Scholarly disagreement', keyword: 'Ikhtilāf (اختلاف)' },
+      { term: 'al-Ṣāḥibayn', arabic: 'الصَّاحِبَانِ', meaning: 'The two companions: Abū Yūsuf and Muḥammad', keyword: 'Ṣāḥibayn (صاحبين)' },
+      { term: 'ʿInda Abī Ḥanīfah', arabic: 'عِنْدَ أَبِي حَنِيفَةَ', meaning: '“According to Abū Ḥanīfah”', note: 'Signals a dispute: usually a companion differs.' },
+    ],
+  },
+];
+
+const SHASHI: GlossaryGroup[] = [
+  {
+    heading: 'Istiʿārah (borrowing)',
+    terms: [
+      { term: 'Istiʿārah', arabic: 'اسْتِعَارَةٌ', meaning: 'Borrowing a word for another meaning', note: 'Using a word figuratively because of a connection (ittiṣāl) between the literal and figurative meaning.', keyword: 'Istiʿārah (استعارة)' },
+      { term: 'Ḥaqīqah', arabic: 'حَقِيقَةٌ', meaning: 'Literal meaning' },
+      { term: 'Majāz', arabic: 'مَجَازٌ', meaning: 'Figurative meaning', keyword: 'Majāz (مجاز)' },
+      { term: 'Ittiṣāl', arabic: 'اتِّصَالٌ', meaning: 'Connection (between two meanings)' },
+      { term: 'Muṭṭaridah', arabic: 'مُطَّرِدَةٌ', meaning: 'Runs consistently / applies regularly' },
+      { term: 'ʿIllah', arabic: 'عِلَّةٌ', meaning: 'Effective cause', note: 'ʿIllah ↔ ḥukm: borrowing valid BOTH ways (e.g. buying ↔ owning).', keyword: 'ʿIllah (علة)' },
+      { term: 'Ḥukm', arabic: 'حُكْمٌ', meaning: 'Ruling / legal effect', keyword: 'Ḥukm (حكم)' },
+      { term: 'Sabab Maḥḍ', arabic: 'سَبَبٌ مَحْضٌ', meaning: 'Pure cause', note: 'Sabab ↔ ḥukm: borrowing valid ONE way only — the root for the branch.', keyword: 'Sabab Maḥḍ (سبب محض)' },
+      { term: 'Aṣl / Farʿ', arabic: 'أَصْلٌ / فَرْعٌ', meaning: 'Root (the cause) / branch (the ruling)' },
+      { term: 'Ṭarafayn', arabic: 'الطَّرَفَانِ', meaning: 'Both sides' },
+      { term: 'Shirāʾ / Milk', arabic: 'شِرَاءٌ / مِلْكٌ', meaning: 'Buying / ownership', note: 'Buying is the ʿillah of ownership.' },
+      { term: 'Diyānatan', arabic: 'دِيَانَةً', meaning: 'Between him and Allah', keyword: 'Diyānah & Qaḍāʾ (ديانة وقضاء)' },
+      { term: 'Qaḍāʾan', arabic: 'قَضَاءً', meaning: 'In court', note: 'Not believed in court where his claim lightens his liability.', keyword: 'Diyānah & Qaḍāʾ (ديانة وقضاء)' },
+      { term: 'Tuhmah', arabic: 'تُهْمَةٌ', meaning: 'Suspicion (of evasion)' },
+      { term: 'Taḥrīr', arabic: 'تَحْرِيرٌ', meaning: 'Freeing a slave', note: '«حَرَّرْتُكِ» to a wife with intention → bāʾin divorce.', keyword: 'Taḥrīr (تحرير)' },
+      { term: 'Milk al-Raqabah', arabic: 'مِلْكُ الرَّقَبَةِ', meaning: 'Ownership of the person' },
+      { term: 'Milk al-Buḍʿ / al-Mutʿah', arabic: 'مِلْكُ الْبُضْعِ / الْمُتْعَةِ', meaning: 'Right of intimacy / enjoyment' },
+      { term: 'Rajʿī', arabic: 'رَجْعِيٌّ', meaning: 'Revocable (divorce)', note: 'For the Ḥanafīs it does not remove milk al-mutʿah.', keyword: 'Rajʿī (رجعي)' },
+      { term: 'Bāʾin', arabic: 'بَائِنٌ', meaning: 'Irrevocable (divorce)', keyword: 'Ṭalāq Bāʾin (طلاق بائن)' },
+      { term: 'Hibah · Tamlīk · Bayʿ', arabic: 'هِبَةٌ · تَمْلِيكٌ · بَيْعٌ', meaning: 'Gift · conferring ownership · sale', note: 'Contract a nikāḥ (cause for ruling); a sale is not contracted with the word nikāḥ.', keyword: 'Lafẓ al-Hibah (لفظ الهبة)' },
+      { term: 'Maḥall', arabic: 'مَحَلٌّ', meaning: 'Subject / locus', note: 'Where the maḥall fixes the majāz, no niyyah is needed.' },
+      { term: 'Niyyah', arabic: 'نِيَّةٌ', meaning: 'Intention', keyword: 'Niyyah (نية)' },
+      { term: 'Imkān al-Ḥaqīqah', arabic: 'إِمْكَانُ الْحَقِيقَةِ', meaning: 'Possibility of the literal meaning', note: 'A condition for majāz for the Ṣāḥibayn; met “in principle” (apostasy, Dār al-Ḥarb, capture) — like touching the sky.', keyword: 'Imkān al-Ḥaqīqah (إمكان الحقيقة)' },
+      { term: 'Fī al-Jumlah', arabic: 'فِي الْجُمْلَةِ', meaning: 'In principle / in some case' },
+      { term: 'Khalaf', arabic: 'خَلَفٌ', meaning: 'Successor / substitute', note: 'Abū Ḥanīfah: majāz is khalaf in speech; Ṣāḥibayn: in the ruling.' },
+    ],
+  },
+  {
+    heading: 'Ṣarīḥ & Kināyah',
+    terms: [
+      { term: 'Ṣarīḥ', arabic: 'صَرِيحٌ', meaning: 'Explicit', note: 'A word whose intended meaning is manifest. Needs no niyyah; works by any mode; rajʿī divorce; ḥudūd established.', keyword: 'Ṣarīḥ (صريح)' },
+      { term: 'Kināyah', arabic: 'كِنَايَةٌ', meaning: 'Allusive', note: 'That whose meaning is concealed (مَا اسْتَتَرَ مَعْنَاهُ). Needs niyyah or dalālat al-ḥāl; bāʾin divorce; no ḥudūd.', keyword: 'Kināyah (كناية)' },
+      { term: 'Ikhbār · Naʿt · Nidāʾ', arabic: 'إِخْبَارٌ · نَعْتٌ · نِدَاءٌ', meaning: 'Statement · description · calling', note: 'طَلَّقْتُكِ · أَنْتِ طَالِقٌ · يَا طَالِقُ — all ṣarīḥ.' },
+      { term: 'Dalālat al-Ḥāl', arabic: 'دَلَالَةُ الْحَالِ', meaning: 'Indication of the situation', note: 'E.g. a discussion of divorce, or anger.', keyword: 'Dalālat al-Ḥāl (دلالة الحال)' },
+      { term: 'Taraddud', arabic: 'تَرَدُّدٌ', meaning: 'Uncertainty (between meanings)' },
+      { term: 'Mutaʿāraf', arabic: 'مُتَعَارَفٌ', meaning: 'Customary', note: 'Majāz before it becomes customary is like kināyah.' },
+      { term: 'Baynūnah · Taḥrīm', arabic: 'بَيْنُونَةٌ · تَحْرِيمٌ', meaning: 'Separation · prohibition (kināyāt of divorce)', note: 'أَنْتِ بَائِنٌ · أَنْتِ حَرَامٌ · أَنْتِ بَتَّةٌ.' },
+      { term: 'Rajʿah', arabic: 'رَجْعَةٌ', meaning: 'Taking a wife back after revocable divorce' },
+      { term: 'Ḥudūd', arabic: 'حُدُودٌ', meaning: 'Fixed punishments', note: 'Not established by kināyah: vague confession, a mute’s gesture, «صَدَقْتَ».', keyword: 'Ḥudūd (حدود)' },
+      { term: 'Shubhah', arabic: 'شُبْهَةٌ', meaning: 'Doubt', note: 'Ḥudūd are averted by doubt.', keyword: 'Shubhah (شبهة)' },
+      { term: 'Akhras · Ishārah', arabic: 'أَخْرَسُ · إِشَارَةٌ', meaning: 'Mute person · gesture' },
+      { term: 'Tayammum', arabic: 'تَيَمُّمٌ', meaning: 'Dry ablution', note: 'Ḥanafī: full purity («لِيُطَهِّرَكُمْ» is ṣarīḥ). Shāfiʿī: purity of necessity, or a cover for ḥadath.', keyword: 'Tayammum (تيمم)' },
+      { term: 'Ṭahārah Ḍarūriyyah', arabic: 'طَهَارَةٌ ضَرُورِيَّةٌ', meaning: 'Purity of necessity (Shāfiʿī view 1)', keyword: 'Ṭahārah (طهارة)' },
+      { term: 'Sātir lil-Ḥadath', arabic: 'سَاتِرٌ لِلْحَدَثِ', meaning: 'A cover for ritual impurity (Shāfiʿī view 2)' },
+    ],
+  },
+  {
+    heading: 'al-Mutaqābilāt — the clear four',
+    terms: [
+      { term: 'Mutaqābilāt', arabic: 'مُتَقَابِلَاتٌ', meaning: 'Opposing categories', note: 'Ẓāhir → Naṣṣ → Mufassar → Muḥkam vs Khafī → Mushkil → Mujmal → Mutashābih.', keyword: 'Mutaqābilāt (متقابلات)' },
+      { term: 'Ẓāhir', arabic: 'ظَاهِرٌ', meaning: 'Manifest', note: 'Meaning clear by the very hearing, without reflection. Accepts taʾwīl and takhṣīṣ.', keyword: 'Ẓāhir (ظاهر)' },
+      { term: 'Naṣṣ', arabic: 'نَصٌّ', meaning: 'Text — what the speech was brought for', note: 'مَا سِيقَ الْكَلَامُ لِأَجْلِهِ. Stronger than ẓāhir; prevails in conflict.', keyword: 'Naṣṣ (نص)' },
+      { term: 'Mufassar', arabic: 'مُفَسَّرٌ', meaning: 'Elaborated', note: 'Clarified by the speaker; no taʾwīl or takhṣīṣ; accepts naskh (in the Prophet’s lifetime).', keyword: 'Mufassar (مفسر)' },
+      { term: 'Muḥkam', arabic: 'مُحْكَمٌ', meaning: 'Decisive', note: 'No taʾwīl, takhṣīṣ or naskh — e.g. «إِنَّ اللَّهَ بِكُلِّ شَيْءٍ عَلِيمٌ».', keyword: 'Muḥkam (محكم)' },
+      { term: 'Taʾwīl', arabic: 'تَأْوِيلٌ', meaning: 'Interpretation (to another meaning)', keyword: 'Taʾwīl (تأويل)' },
+      { term: 'Takhṣīṣ', arabic: 'تَخْصِيصٌ', meaning: 'Specification (narrowing a general word)', keyword: 'Takhṣīṣ (تخصيص)' },
+      { term: 'Naskh', arabic: 'نَسْخٌ', meaning: 'Abrogation', note: 'The difference between mufassar (accepts it) and muḥkam (does not).', keyword: 'Naskh (نسخ)' },
+      { term: 'Khāṣṣ / ʿĀmm', arabic: 'خَاصٌّ / عَامٌّ', meaning: 'Specific / general', note: 'Ẓāhir and naṣṣ must be acted on whether ʿāmm or khāṣṣ.', keyword: 'Khāṣṣ & ʿĀmm (خاص وعام)' },
+      { term: 'Ishārah', arabic: 'إِشَارَةٌ', meaning: 'Indication (of the text)', note: '2:236 indicates nikāḥ is valid without naming a mahr.', keyword: 'Ishārah (إشارة)' },
+      { term: 'Muqābalah', arabic: 'مُقَابَلَةٌ', meaning: 'Conflict / setting against each other', note: 'The difference between ẓāhir and naṣṣ shows only here.' },
+      { term: 'Muʾawwal', arabic: 'مُؤَوَّلٌ', meaning: 'Interpreted (open to interpretation)', note: '«لَيْسَ فِي الْخَضْرَوَاتِ صَدَقَةٌ».' },
+      { term: 'ʿUshr', arabic: 'عُشْرٌ', meaning: 'One tenth (zakāh on produce)', keyword: 'ʿUshr (عشر)' },
+      { term: 'Walāʾ', arabic: 'وَلَاءٌ', meaning: 'Clientage — the freer’s tie to the freed' },
+      { term: 'Nikāḥ al-Mutʿah', arabic: 'نِكَاحُ الْمُتْعَةِ', meaning: 'Temporary marriage', note: '«تَزَوَّجْتُ فُلَانَةَ شَهْرًا» — mufassar in mutʿah; not a nikāḥ.', keyword: 'Nikāḥ al-Mutʿah (نكاح المتعة)' },
+    ],
+  },
+  {
+    heading: 'al-Mutaqābilāt — the obscure four',
+    terms: [
+      { term: 'Khafī', arabic: 'خَفِيٌّ', meaning: 'Hidden — opposite of ẓāhir', note: 'Hidden by something extraneous, not the wording (ṭarrār, nabbāsh, lūṭī). Ruling: investigate (ṭalab).', keyword: 'Khafī (خفي)' },
+      { term: 'Mushkil', arabic: 'مُشْكِلٌ', meaning: 'Problematic — opposite of naṣṣ', note: 'Entered among its likes; needs ṭalab then taʾammul. Matn: «لَا يَأْتَدِمُ».', keyword: 'Mushkil (مشكل)' },
+      { term: 'Mujmal', arabic: 'مُجْمَلٌ', meaning: 'Unelaborated — opposite of mufassar', note: 'Bears several meanings; known only by the speaker’s bayān — «وَحَرَّمَ الرِّبَا».', keyword: 'Mujmal (مجمل)' },
+      { term: 'Mutashābih', arabic: 'مُتَشَابِهٌ', meaning: 'Ambiguous — opposite of muḥkam', note: 'Deepest obscurity — the muqaṭṭaʿāt. Believe it is true until the bayān comes.', keyword: 'Mutashābih (متشابه)' },
+      { term: 'Ṭalab · Taʾammul', arabic: 'طَلَبٌ · تَأَمُّلٌ', meaning: 'Investigation · reflection' },
+      { term: 'Bayān', arabic: 'بَيَانٌ', meaning: 'Explanation (from the Lawgiver)' },
+      { term: 'Ṭarrār', arabic: 'طَرَّارٌ', meaning: 'Pickpocket' },
+      { term: 'Nabbāsh', arabic: 'نَبَّاشٌ', meaning: 'Grave-robber (of shrouds)' },
+      { term: 'Lūṭī', arabic: 'لُوطِيٌّ', meaning: 'Sodomite' },
+      { term: 'Idām / Yaʾtadim', arabic: 'إِدَامٌ / يَأْتَدِمُ', meaning: 'Condiment eaten with bread / to eat a condiment' },
+      { term: 'Ribā', arabic: 'رِبًا', meaning: 'Usury', note: 'Mujmal: not any increase, but increase without counter-value in like measured goods.', keyword: 'Ribā (ربا)' },
+      { term: 'al-Ḥurūf al-Muqaṭṭaʿāt', arabic: 'الْحُرُوفُ الْمُقَطَّعَاتُ', meaning: 'Disjointed letters (الم، حم)' },
+    ],
+  },
+];
+
+const ARBAUN: GlossaryGroup[] = [
+  {
+    heading: 'Ḥadīth 1 — intention',
+    terms: [
+      { term: 'Niyyah (pl. Niyyāt)', arabic: 'نِيَّةٌ / نِيَّاتٌ', meaning: 'Intention', note: 'Ḥanafī: deeds’ reward is by intentions; Shāfiʿī: their validity.', keyword: 'Niyyah (نية)' },
+      { term: 'Innamā', arabic: 'إِنَّمَا', meaning: '“Only” — particle of restriction (ḥaṣr)' },
+      { term: 'Hijrah', arabic: 'هِجْرَةٌ', meaning: 'Emigration', keyword: 'Hijrah (هجرة)' },
+      { term: 'Ikhlāṣ', arabic: 'إِخْلَاصٌ', meaning: 'Sincerity — acting for Allah alone', keyword: 'Ikhlāṣ (إخلاص)' },
+      { term: 'Muqtaḍā', arabic: 'مُقْتَضًى', meaning: 'Word supplied so the speech is sound', note: 'لَا عُمُومَ لِلْمُقْتَضَى — it cannot be made general.' },
+      { term: 'Sabab al-Wurūd', arabic: 'سَبَبُ الْوُرُودِ', meaning: 'Occasion of a ḥadīth' },
+    ],
+  },
+  {
+    heading: 'Ḥadīth 2 — Muʿādh and the sources of law',
+    terms: [
+      { term: 'Ijtihād', arabic: 'اجْتِهَادٌ', meaning: 'Exerting one’s judgement to reach a ruling', note: '«أَجْتَهِدُ رَأْيِي وَلَا آلُو».', keyword: 'Ijtihād (اجتهاد)' },
+      { term: 'Raʾy', arabic: 'رَأْيٌ', meaning: 'Reasoned opinion (tied to the texts)' },
+      { term: 'Lā Ālū', arabic: 'لَا آلُو', meaning: '“I will spare no effort”' },
+      { term: 'Qiyās', arabic: 'قِيَاسٌ', meaning: 'Analogy', note: 'Muʿādh’s ḥadīth is cited as proof for qiyās.', keyword: 'Qiyās (قياس)' },
+      { term: 'Sunnah', arabic: 'سُنَّةٌ', meaning: 'The Prophet’s ﷺ way — second source', keyword: 'Sunnah (سنة)' },
+      { term: 'Kitāb · Sunnah · Ijmāʿ · Qiyās', arabic: 'الْكِتَابُ · السُّنَّةُ · الْإِجْمَاعُ · الْقِيَاسُ', meaning: 'The four sources of law' },
+      { term: 'Qaḍāʾ', arabic: 'قَضَاءٌ', meaning: 'Judging between people', keyword: 'Qaḍāʾ (قضاء)' },
+    ],
+  },
+];
+
+export const GLOSSARY: Record<string, GlossaryGroup[]> = {
+  quduri: QUDURI,
+  shashi: SHASHI,
+  arbaun: ARBAUN,
+};
+
+export const glossaryCount = (kitabId: string) => (GLOSSARY[kitabId] ?? []).reduce((n, g) => n + g.terms.length, 0);
+
+/** Stable id for a term, used to store “learned” ticks. */
+export const termId = (kitabId: string, t: GlossaryTerm) => `${kitabId}:${t.term}`;
