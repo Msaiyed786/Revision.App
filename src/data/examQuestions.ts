@@ -412,6 +412,79 @@ const ARBAUN: ExamPrompt[] = [
     modelAnswer: ['(c) — «وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»: he gets what he aimed for, not the reward of hijrah.'],
     criteria: [{ id: 'c1', text: 'Chose (c) with reason.', marks: 2 }],
   },
+  {
+    id: 'bq4',
+    kind: 'rule',
+    label: 'Long answer',
+    prompt:
+      'Using Ḥadīths 3–8, set out the Ḥanafī preferred (mustaḥabb) time for each of the five prayers, with one proof for each.',
+    modelAnswer: [
+      'Fajr: isfār — «أَسْفِرُوا بِالْفَجْرِ فَإِنَّهُ أَعْظَمُ لِلْأَجْرِ» (Rāfiʿ ibn Khadīj).',
+      'Ẓuhr: early in winter, ibrād in summer — «إِذَا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا» (Abū Hurayrah); Abū Dharr’s mounds.',
+      'ʿAṣr: delayed while the sun is white and clear (ʿAlī ibn Shaybān; Umm Salamah).',
+      'Maghrib: early; its time lasts until the white shafaq goes (Jābir: «بَيَاضُ النَّهَارِ وَهُوَ الشَّفَقُ»).',
+      'ʿIshāʾ: delayed to before a third of the night (Abū Saʿīd: «لَأَخَّرْتُ هَذِهِ الصَّلَاةَ»).',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Fajr with proof.', marks: 2 },
+      { id: 'c2', text: 'Ẓuhr (summer / winter) with proof.', marks: 2 },
+      { id: 'c3', text: 'ʿAṣr with proof.', marks: 2 },
+      { id: 'c4', text: 'Maghrib and the shafaq.', marks: 2 },
+      { id: 'c5', text: 'ʿIshāʾ with proof.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq5',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'Zayd is travelling by train from 1 pm to 7 pm. He asks a Ḥanafī teacher whether he may pray Ẓuhr and ʿAṣr together when he arrives. Advise him, with evidence, and explain how the Ḥanafīs read the reports that the Prophet ﷺ combined on journeys.',
+    modelAnswer: [
+      'He may not delay Ẓuhr past its time to pray it in ʿAṣr: real combining is only at ʿArafah and Muzdalifah.',
+      'Abū Qatādah (Muslim): negligence is leaving a prayer until the next one’s time comes; «كِتَابًا مَوْقُوتًا» (4:103).',
+      'He should pray Ẓuhr in its time on the train if he can (facing qiblah where possible, standing if able) — or use jamʿ ṣūrī: Ẓuhr at the end of its time, ʿAṣr at the start of its own.',
+      'Reports of combining on journeys are read as jamʿ ṣūrī; Ibn Masʿūd saw no prayer outside its time except at Muzdalifah; ʿUmar forbade combining.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Ruling: no real combining.', marks: 2 },
+      { id: 'c2', text: 'Ḥadīth and Qurʾān evidence.', marks: 2 },
+      { id: 'c3', text: 'Practical advice / jamʿ ṣūrī.', marks: 2 },
+      { id: 'c4', text: 'Reading of the combining reports.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq6',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt: 'According to Imām Abū Ḥanīfah, the shafaq that ends the time of Maghrib is: (a) the redness (b) the whiteness after the redness (c) sunset itself (d) a third of the night',
+    modelAnswer: ['(b) — Jābir’s ḥadīth: «حِينَ ذَهَبَ بَيَاضُ النَّهَارِ وَهُوَ الشَّفَقُ». The Ṣāḥibayn and the Shāfiʿīs say the redness.'],
+    criteria: [{ id: 'c1', text: 'Chose (b) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq7',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'During the second rakʿah of Ẓuhr, ʿUmar (praying alone) suddenly has a nosebleed that flows. He leaves without speaking, makes wuḍūʾ and returns. What is the Ḥanafī ruling on his wuḍūʾ and his prayer, and how would a Shāfiʿī answer differ?',
+    modelAnswer: [
+      'Ḥanafī: flowing blood breaks wuḍūʾ (ʿĀʾishah: «مَنْ أَصَابَهُ قَيْءٌ أَوْ رُعَافٌ … فَلْيَتَوَضَّأْ»).',
+      'He may build on his prayer (binā’) because the ḥadath was involuntary and he did not speak — but starting again is better.',
+      'Shāfiʿī: blood does not break wuḍūʾ, but leaving the prayer breaks it; binā’ is not allowed — he restarts.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Wuḍūʾ broken (Ḥanafī) with proof.', marks: 2 },
+      { id: 'c2', text: 'Binā’ allowed; istiʾnāf better.', marks: 2 },
+      { id: 'c3', text: 'Shāfiʿī answer.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq8',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt: 'Wiping the back of the neck in wuḍūʾ is, for the Ḥanafīs: (a) farḍ (b) sunnah muʾakkadah (c) mustaḥabb (d) bidʿah',
+    modelAnswer: ['(c) — Ibn ʿUmar’s ḥadīth is weak but not fabricated, and «الِاسْتِحْبَابُ يَثْبُتُ بِالضَّعِيفِ غَيْرِ الْمَوْضُوعِ». Wiping the throat, not the neck, is bidʿah.'],
+    criteria: [{ id: 'c1', text: 'Chose (c) with reason.', marks: 2 }],
+  },
 ];
 
 export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {

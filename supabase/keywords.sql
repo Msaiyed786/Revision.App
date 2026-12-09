@@ -25,7 +25,17 @@ from (values
   ('shashi-7', $json$["Mutaqābilāt (متقابلات)","Mufassar (مفسر)","Muḥkam (محكم)","Taʾwīl (تأويل)","Takhṣīṣ (تخصيص)","Naskh (نسخ)","Nikāḥ al-Mutʿah (نكاح المتعة)"]$json$::jsonb),
   ('shashi-8', $json$["Mutaqābilāt (متقابلات)","Khafī (خفي)","Mushkil (مشكل)","Mujmal (مجمل)","Mutashābih (متشابه)","Ribā (ربا)","Ḥudūd (حدود)"]$json$::jsonb),
   ('arbaun-1', $json$["Niyyah (نية)","Hijrah (هجرة)","Ikhlāṣ (إخلاص)"]$json$::jsonb),
-  ('arbaun-2', $json$["Ijtihād (اجتهاد)","Qiyās (قياس)","Sunnah (سنة)","Qaḍāʾ (قضاء)"]$json$::jsonb)
+  ('arbaun-2', $json$["Ijtihād (اجتهاد)","Qiyās (قياس)","Sunnah (سنة)","Qaḍāʾ (قضاء)"]$json$::jsonb),
+  ('arbaun-3', $json$["Isfār (إسفار)","Taghlīs (تغليس)","Fajr (فجر)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-4', $json$["Ibrād (إبراد)","Ẓuhr (ظهر)","Mithlayn (مثلين)","Naskh (نسخ)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-5', $json$["Ibrād (إبراد)","Ẓuhr (ظهر)","Jumuʿah (جمعة)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-6', $json$["Taʾkhīr al-ʿAṣr (تأخير العصر)","ʿAṣr (عصر)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-7', $json$["Shafaq (شفق)","Maghrib (مغرب)","ʿIshāʾ (عشاء)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-8', $json$["ʿIshāʾ (عشاء)","Taʾkhīr al-ʿIshāʾ (تأخير العشاء)","Intiẓār al-Ṣalāh (انتظار الصلاة)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-9', $json$["Jamʿ bayn al-Ṣalātayn (جمع بين الصلاتين)","Jamʿ Ṣūrī (جمع صوري)","Tafrīṭ (تفريط)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
+  ('arbaun-10', $json$["Wuḍūʾ (وضوء)","Maḍmaḍah (مضمضة)","Istinshāq (استنشاق)"]$json$::jsonb),
+  ('arbaun-11', $json$["Wuḍūʾ (وضوء)","Masḥ al-Raqabah (مسح الرقبة)","Ḥadīth Ḍaʿīf (حديث ضعيف)","Faḍāʾil al-Aʿmāl (فضائل الأعمال)"]$json$::jsonb),
+  ('arbaun-12', $json$["Nawāqiḍ al-Wuḍūʾ (نواقض الوضوء)","Qayʾ (قيء)","Ruʿāf (رعاف)","Madhy (مذي)","Binā (بناء)","Mursal (مرسل)"]$json$::jsonb)
 ) as v (id, kw)
 where e.id = v.id and coalesce(jsonb_array_length(e.content -> 'keywords'), 0) = 0;
 alter table public.entries enable trigger entries_touch;

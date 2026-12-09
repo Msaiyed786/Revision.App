@@ -24,6 +24,8 @@ import type {
   OtherMadhhabRuling,
   TranslationRound,
 } from './schema';
+import { hadith3, hadith4, hadith5, hadith6, hadith7 } from './hadiths-03-07';
+import { hadith8, hadith9, hadith10, hadith11, hadith12 } from './hadiths-08-12';
 
 export interface Hadith {
   id: number;
@@ -478,7 +480,21 @@ const hadith2: Hadith = {
 /* ----------------------------- Export ----------------------------------- */
 
 /** Add new batches here, in order. Nothing else needs to change. */
-export const hadiths: Hadith[] = [hadith1, hadith2];
+export const hadiths: Hadith[] = [
+  hadith1,
+  hadith2,
+  // Batch 2 — prayer times, combining, wuḍūʾ
+  hadith3,
+  hadith4,
+  hadith5,
+  hadith6,
+  hadith7,
+  hadith8,
+  hadith9,
+  hadith10,
+  hadith11,
+  hadith12,
+];
 
 export const COLLECTION = {
   titleArabic: 'الْأَرْبَعُونَ الْحَنَفِيَّةُ',

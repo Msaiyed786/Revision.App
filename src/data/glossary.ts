@@ -262,6 +262,66 @@ const ARBAUN: GlossaryGroup[] = [
       { term: 'Qaḍāʾ', arabic: 'قَضَاءٌ', meaning: 'Judging between people', keyword: 'Qaḍāʾ (قضاء)' },
     ],
   },
+  {
+    heading: 'Ḥadīth 3 — Fajr in the light',
+    terms: [
+      { term: 'Isfār', arabic: 'إِسْفَارٌ', meaning: 'Praying Fajr once the dawn light has spread', note: 'Mustaḥabb (Ḥanafī): time for 40–60 verses with tartīl, and to repeat before sunrise.', keyword: 'Isfār (إسفار)' },
+      { term: 'Taghlīs', arabic: 'تَغْلِيسٌ', meaning: 'Praying Fajr in the dark (ghalas)', note: 'Preferred by the Shāfiʿīs; Ḥanafīs only at Muzdalifah.', keyword: 'Taghlīs (تغليس)' },
+      { term: 'Ghalas', arabic: 'غَلَسٌ', meaning: 'The darkness at the end of the night' },
+      { term: 'Tanwīr', arabic: 'تَنْوِيرٌ', meaning: 'Lightening the prayer — same as isfār', note: 'al-Nakhaʿī: the Companions agreed on nothing as on tanwīr.' },
+      { term: 'Qawlī / Fiʿlī', arabic: 'قَوْلِيٌّ / فِعْلِيٌّ', meaning: 'A ḥadīth of the Prophet’s ﷺ words / of his actions', note: 'When they conflict, the qawlī takes precedence.' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 4–5 — Ẓuhr and the heat',
+    terms: [
+      { term: 'Ibrād', arabic: 'إِبْرَادٌ', meaning: 'Delaying Ẓuhr until the heat breaks', note: 'Mustaḥabb in summer (Ḥanafī) — after one mithl.', keyword: 'Ibrād (إبراد)' },
+      { term: 'Mithl / Mithlayn', arabic: 'مِثْلٌ / مِثْلَانِ', meaning: 'A shadow equal to / twice an object’s length', note: 'Abū Ḥanīfah: Ẓuhr lasts until two mithls.', keyword: 'Mithlayn (مثلين)' },
+      { term: 'Fayʾ al-Zawāl', arabic: 'فَيْءُ الزَّوَالِ', meaning: 'The shadow present at midday — not counted in the mithl' },
+      { term: 'Tulūl', arabic: 'تُلُولٌ', meaning: 'Mounds (sing. tall)', note: 'Their shadow equals them only after upright objects pass one mithl.' },
+      { term: 'Fayḥ Jahannam', arabic: 'فَيْحُ جَهَنَّمَ', meaning: 'The raging blast of Hell' },
+      { term: 'Naskh', arabic: 'نَسْخٌ', meaning: 'Abrogation', note: 'Jibrīl’s ḥadīth on ʿAṣr is abrogated by the later ḥadīth of Abū Dharr.', keyword: 'Naskh (نسخ)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 6–8 — ʿAṣr, Maghrib and ʿIshāʾ',
+    terms: [
+      { term: 'Taʾkhīr al-ʿAṣr', arabic: 'تَأْخِيرُ الْعَصْرِ', meaning: 'Delaying ʿAṣr while the sun is still white and clear', keyword: 'Taʾkhīr al-ʿAṣr (تأخير العصر)' },
+      { term: 'Bayḍāʾ Naqiyyah', arabic: 'بَيْضَاءُ نَقِيَّةٌ', meaning: '(The sun) white and clear — before it changes' },
+      { term: 'Dulūk al-Shams', arabic: 'دُلُوكُ الشَّمْسِ', meaning: 'The sun passing its zenith (zawāl)' },
+      { term: 'Shafaq', arabic: 'شَفَقٌ', meaning: 'Twilight after sunset', note: 'Abū Ḥanīfah: the whiteness; Ṣāḥibayn and Shāfiʿī: the redness.', keyword: 'Shafaq (شفق)' },
+      { term: 'ʿAtamah', arabic: 'عَتَمَةٌ', meaning: 'Another name for ʿIshāʾ' },
+      { term: 'Shaṭr al-Layl', arabic: 'شَطْرُ اللَّيْلِ', meaning: 'Half the night', note: 'ʿIshāʾ: delay to a third mustaḥabb, to half mubāḥ, after half makrūh.' },
+      { term: 'Intiẓār al-Ṣalāh', arabic: 'انْتِظَارُ الصَّلَاةِ', meaning: 'Waiting for the prayer — counted as being in prayer', keyword: 'Intiẓār al-Ṣalāh (انتظار الصلاة)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīth 9 — combining prayers',
+    terms: [
+      { term: 'Tafrīṭ', arabic: 'تَفْرِيطٌ', meaning: 'Negligence — leaving a prayer until the next one’s time', keyword: 'Tafrīṭ (تفريط)' },
+      { term: 'Jamʿ Taqdīm', arabic: 'جَمْعُ تَقْدِيمٍ', meaning: 'Bringing the later prayer into the earlier one’s time', note: 'Ḥanafī: only at ʿArafah.' },
+      { term: 'Jamʿ Taʾkhīr', arabic: 'جَمْعُ تَأْخِيرٍ', meaning: 'Delaying the earlier prayer into the later one’s time', note: 'Ḥanafī: only at Muzdalifah.' },
+      { term: 'Jamʿ Ṣūrī', arabic: 'جَمْعٌ صُورِيٌّ', meaning: 'Apparent combining — each prayer at the edge of its own time', keyword: 'Jamʿ Ṣūrī (جمع صوري)' },
+      { term: 'Kitāban Mawqūtā', arabic: 'كِتَابًا مَوْقُوتًا', meaning: '“An obligation with fixed times” (al-Nisāʾ 4:103)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 10–12 — wuḍūʾ and its nullifiers',
+    terms: [
+      { term: 'Maḍmaḍah', arabic: 'مَضْمَضَةٌ', meaning: 'Rinsing the mouth', note: 'Sunnah in wuḍūʾ, farḍ in ghusl (Ḥanafī).', keyword: 'Maḍmaḍah (مضمضة)' },
+      { term: 'Istinshāq', arabic: 'اسْتِنْشَاقٌ', meaning: 'Drawing water into the nose', note: 'Done separately from maḍmaḍah, thrice each with fresh water.', keyword: 'Istinshāq (استنشاق)' },
+      { term: 'Masḥ al-Raqabah', arabic: 'مَسْحُ الرَّقَبَةِ', meaning: 'Wiping the back of the neck in wuḍūʾ', note: 'Mustaḥabb (Ḥanafī); wiping the throat is bidʿah.', keyword: 'Masḥ al-Raqabah (مسح الرقبة)' },
+      { term: 'Ghull', arabic: 'غُلٌّ', meaning: 'Iron collar / shackle (of the people of Hell)' },
+      { term: 'Ḍaʿīf ghayr Mawḍūʿ', arabic: 'ضَعِيفٌ غَيْرُ مَوْضُوعٍ', meaning: 'Weak but not fabricated', note: 'Enough to establish istiḥbāb in faḍāʾil (Ibn al-Humām).', keyword: 'Ḥadīth Ḍaʿīf (حديث ضعيف)' },
+      { term: 'Qayʾ', arabic: 'قَيْءٌ', meaning: 'Vomit', note: 'Breaks wuḍūʾ if a mouthful (Ḥanafī).', keyword: 'Qayʾ (قيء)' },
+      { term: 'Ruʿāf', arabic: 'رُعَافٌ', meaning: 'Nosebleed', keyword: 'Ruʿāf (رعاف)' },
+      { term: 'Qalas', arabic: 'قَلَسٌ', meaning: 'Regurgitation from the stomach into the mouth' },
+      { term: 'Madhy', arabic: 'مَذْيٌ', meaning: 'Pre-seminal fluid — breaks wuḍūʾ, no ghusl', keyword: 'Madhy (مذي)' },
+      { term: 'Binā’', arabic: 'بِنَاءٌ', meaning: 'Continuing a prayer after renewing wuḍūʾ for an involuntary ḥadath', note: 'Ḥanafī: allowed if he does not speak; istiʾnāf is better.', keyword: 'Binā (بناء)' },
+      { term: 'Istiʾnāf', arabic: 'اسْتِئْنَافٌ', meaning: 'Starting the prayer afresh' },
+      { term: 'Mursal', arabic: 'مُرْسَلٌ', meaning: 'A ḥadīth whose chain omits the Companion', note: 'A proof for the Ḥanafīs when the narrator is trustworthy.', keyword: 'Mursal (مرسل)' },
+    ],
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryGroup[]> = {
