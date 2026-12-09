@@ -1,14 +1,19 @@
-import { useMemo } from 'react';
-import type { Kitab } from '../data/schema';
+import { useEffect, useMemo, useState } from 'react';
+import type { Kitab, Subject } from '../data/schema';
 import { CLASS_NAME, HAS_SUPABASE } from '../config';
 import { countdownLabel, daysUntil, shortDate } from '../lib/dates';
 import { useAuth } from '../state/auth';
 import { useContent } from '../state/content';
 import { entryStanding, useProgress } from '../state/progress';
 import Text from './Text';
+import KeywordBar, { KeywordTag } from './KeywordBar';
+import { collectKeywords, matchesKeywords } from '../lib/keywords';
+import { load, save } from '../lib/storage';
 
 interface Props {
   onOpenKitab: (id: string) => void;
+  /** Open one entry, carrying the selected key terms into that kitab's filter. */
+  onOpenEntry: (kitabId: string, entryId: string, keywords: string[]) => void;
   onLeaderboard: () => void;
   onAccount: () => void;
   onSignIn: () => void;
@@ -23,21 +28,53 @@ export function initials(name: string): string {
     .join('');
 }
 
-export default function Library({ onOpenKitab, onLeaderboard, onAccount, onSignIn }: Props) {
+export default function Library({ onOpenKitab, onOpenEntry, onLeaderboard, onAccount, onSignIn }: Props) {
   const { user, status } = useAuth();
-  const { kitabs, entriesFor, source, error } = useContent();
+  const { kitabs, entries, entriesFor, source, error } = useContent();
   const { data, summary, sync } = useProgress();
 
-  // Group by exam date → timetable.
+  // Subject tabs: All + every subject that has a book, in book order.
+  const subjects = useMemo(() => [...new Set(kitabs.map((k) => k.subject))], [kitabs]);
+  const [subject, setSubject] = useState<Subject | 'all'>(() => load('libSubject', 'all'));
+  const activeSubject = subject !== 'all' && subjects.includes(subject) ? subject : 'all';
+  const [picked, setPicked] = useState<string[]>(() => load('libKeywords', []));
+  useEffect(() => save('libSubject', activeSubject), [activeSubject]);
+  useEffect(() => save('libKeywords', picked), [picked]);
+
+  const shownKitabs = useMemo(
+    () => (activeSubject === 'all' ? kitabs : kitabs.filter((k) => k.subject === activeSubject)),
+    [kitabs, activeSubject],
+  );
+  const scopeEntries = useMemo(() => {
+    const ids = new Set(shownKitabs.map((k) => k.id));
+    return entries.filter((e) => ids.has(e.kitabId));
+  }, [entries, shownKitabs]);
+  const keywords = useMemo(() => collectKeywords(scopeEntries), [scopeEntries]);
+  // Only keywords that exist in the current subject count as selected.
+  const selected = useMemo(() => picked.filter((k) => keywords.some((x) => x.keyword === k)), [picked, keywords]);
+  const matches = useMemo(() => (selected.length ? scopeEntries.filter((e) => matchesKeywords(e, selected)) : []), [scopeEntries, selected]);
+  const toggle = (k: string) => setPicked(selected.includes(k) ? selected.filter((x) => x !== k) : [...selected, k]);
+  const pickSubject = (s: Subject | 'all') => {
+    setSubject(s);
+    setPicked([]);
+  };
+
+  // Group by exam date → timetable (only books in the chosen subject; with key terms picked, only books that match).
   const days = useMemo(() => {
     const map = new Map<string, Kitab[]>();
-    for (const k of [...kitabs].sort((a, b) => a.examDate.localeCompare(b.examDate) || a.position - b.position)) {
+    const withMatches = new Set(matches.map((e) => e.kitabId));
+    const list = selected.length ? shownKitabs.filter((k) => withMatches.has(k.id)) : shownKitabs;
+    for (const k of [...list].sort((a, b) => a.examDate.localeCompare(b.examDate) || a.position - b.position)) {
       map.set(k.examDate, [...(map.get(k.examDate) ?? []), k]);
     }
     return [...map.entries()];
-  }, [kitabs]);
+  }, [shownKitabs, matches, selected.length]);
 
-  const next = days.find(([d]) => daysUntil(d) >= 0);
+  const next = useMemo(() => {
+    const map = new Map<string, Kitab[]>();
+    for (const k of kitabs) map.set(k.examDate, [...(map.get(k.examDate) ?? []), k]);
+    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).find(([d]) => daysUntil(d) >= 0);
+  }, [kitabs]);
   const firstName = (user?.name ?? 'Student').split(' ')[0];
 
   return (
@@ -122,8 +159,66 @@ export default function Library({ onOpenKitab, onLeaderboard, onAccount, onSignI
         </div>
       </section>
 
+      <section className="subjects" aria-label="Subjects">
+        <div className="subject-tabs" role="tablist">
+          {(['all', ...subjects] as (Subject | 'all')[]).map((s) => {
+            const n = s === 'all' ? kitabs.length : kitabs.filter((k) => k.subject === s).length;
+            return (
+              <button
+                key={s}
+                role="tab"
+                aria-selected={activeSubject === s}
+                className={'subject-tab' + (activeSubject === s ? ' on' : '')}
+                onClick={() => pickSubject(s)}
+              >
+                <Text>{s === 'all' ? 'All' : s}</Text>
+                <span className="subject-n">{n}</span>
+              </button>
+            );
+          })}
+        </div>
+        <KeywordBar
+          title={`Key terms · ${activeSubject === 'all' ? 'all subjects' : activeSubject}`}
+          keywords={keywords}
+          selected={selected}
+          onToggle={toggle}
+          onClear={() => setPicked([])}
+        />
+        {selected.length > 0 && (
+          <div className="kw-results">
+            <p className="label">
+              {matches.length} matching note{matches.length === 1 ? '' : 's'}
+            </p>
+            <ul>
+              {matches.map((e) => {
+                const k = kitabs.find((x) => x.id === e.kitabId);
+                return (
+                  <li key={e.id}>
+                    <button className="kw-result" onClick={() => onOpenEntry(e.kitabId, e.id, selected)}>
+                      <span className="kw-result-top">
+                        <span className="badge-gold">{k?.entryLabel} {e.position}</span>
+                        <span className="small muted"><Text>{k?.title ?? ''}</Text></span>
+                      </span>
+                      <span className="kw-result-title"><Text>{e.title}</Text></span>
+                      <span className="kw-result-tags">
+                        {(e.keywords ?? [])
+                          .filter((x) => selected.includes(x))
+                          .map((x) => (
+                            <KeywordTag key={x} keyword={x} />
+                          ))}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </section>
+
       <section className="timetable">
-        <h2 className="h2">Timetable &amp; books</h2>
+        <h2 className="h2">{activeSubject === 'all' ? 'Timetable & books' : <><Text>{activeSubject}</Text> · books</>}</h2>
+        {days.length === 0 && <p className="small muted">No books in this subject yet.</p>}
         {days.map(([date, ks]) => {
           const n = daysUntil(date);
           return (
@@ -155,7 +250,9 @@ export default function Library({ onOpenKitab, onLeaderboard, onAccount, onSignI
                       <span className="kcard-foot">
                         <span className="bar"><span style={{ width: `${list.length ? (mastered / list.length) * 100 : 0}%` }} /></span>
                         <span className="kcard-meta">
-                          {list.length === 0
+                          {selected.length
+                            ? `${list.filter((e) => matchesKeywords(e, selected)).length} matching · tap a note above`
+                            : list.length === 0
                             ? 'No notes yet'
                             : `${mastered}/${list.length} mastered${revise ? ` · ${revise} to revise` : ''}`}
                         </span>

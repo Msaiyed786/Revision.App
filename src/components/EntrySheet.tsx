@@ -3,6 +3,7 @@ import type { Entry, Kitab } from '../data/schema';
 import { entryStanding, STATUS_LABELS, useProgress } from '../state/progress';
 import Segmented from './Segmented';
 import Text from './Text';
+import KeywordBar from './KeywordBar';
 
 interface Props {
   open: boolean;
@@ -12,12 +13,28 @@ interface Props {
   onPick: (i: number) => void;
   onClose: () => void;
   onLibrary: () => void;
+  keywords: { keyword: string; count: number }[];
+  selected: string[];
+  onToggleKeyword: (k: string) => void;
+  onClearKeywords: () => void;
 }
 
 type Filter = 'all' | 'revision';
 
 /** Index of the current kitab: status badges, Needs Revision filter, subtle reset. */
-export default function EntrySheet({ open, kitab, entries, current, onPick, onClose, onLibrary }: Props) {
+export default function EntrySheet({
+  open,
+  kitab,
+  entries,
+  current,
+  onPick,
+  onClose,
+  onLibrary,
+  keywords,
+  selected,
+  onToggleKeyword,
+  onClearKeywords,
+}: Props) {
   const { data, resetAll } = useProgress();
   const [filter, setFilter] = useState<Filter>('all');
   const [confirm, setConfirm] = useState(false);
@@ -77,6 +94,14 @@ export default function EntrySheet({ open, kitab, entries, current, onPick, onCl
             ]}
           />
         </div>
+        <KeywordBar
+          title={selected.length ? `Key terms · ${entries.length} matching` : 'Key terms'}
+          keywords={keywords}
+          selected={selected}
+          onToggle={onToggleKeyword}
+          onClear={onClearKeywords}
+          collapsible
+        />
 
         <ol className="toc" key={filter}>
           {shown.length === 0 && (

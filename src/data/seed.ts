@@ -18,6 +18,7 @@ export function hadithToEntry(h: Hadith, kitabId: string): Entry {
     title: h.title,
     titleArabic: h.titleArabic,
     topic: h.topic,
+    keywords: h.keywords,
     pageRef: h.pageRef,
     arabic: h.arabic,
     translation: h.translation,

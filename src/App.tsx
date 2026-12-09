@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AuthProvider, useAuth } from './state/auth';
 import { ContentProvider, useContent } from './state/content';
 import { ProgressProvider } from './state/progress';
 import { load, save } from './lib/storage';
+import { collectKeywords, matchesKeywords } from './lib/keywords';
+import type { Entry } from './data/schema';
 import AuthScreen from './components/AuthScreen';
 import Library from './components/Library';
 import Leaderboard from './components/Leaderboard';
@@ -53,8 +55,21 @@ function Shell() {
   const [acctOpen, setAcctOpen] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
+  // Keyword filter per kitab: Study, Exam Prep, Translate and the index all walk the filtered list.
+  const [kwFilter, setKwFilter] = useState<Record<string, string[]>>(() => load('kwFilter', {}));
+
   const kitab = kitabById(kitabId) ?? kitabs[0];
-  const entries = kitab ? entriesFor(kitab.id) : [];
+  const allEntries = useMemo(() => (kitab ? entriesFor(kitab.id) : []), [kitab, entriesFor]);
+  const kitabKeywords = useMemo(() => collectKeywords(allEntries), [allEntries]);
+  const known = (id: string, list: string[]) => {
+    const ks = new Set(collectKeywords(entriesFor(id)).map((k) => k.keyword));
+    return list.filter((k) => ks.has(k));
+  };
+  const selected = useMemo(
+    () => (kwFilter[kitab?.id ?? ''] ?? []).filter((k) => kitabKeywords.some((x) => x.keyword === k)),
+    [kwFilter, kitab, kitabKeywords],
+  );
+  const entries = useMemo(() => allEntries.filter((e) => matchesKeywords(e, selected)), [allEntries, selected]);
   const index = Math.max(0, Math.min(positions[kitab?.id ?? ''] ?? 0, entries.length - 1));
   const entry = entries[index] ?? null;
   const safeView: View = view === 'admin' && !isAdmin ? 'library' : view;
@@ -62,6 +77,7 @@ function Shell() {
   useEffect(() => window.scrollTo({ top: 0 }), []);
   useEffect(() => save('kitab', kitabId), [kitabId]);
   useEffect(() => save('entryIdx', positions), [positions]);
+  useEffect(() => save('kwFilter', kwFilter), [kwFilter]);
   useEffect(() => {
     const onHash = () => {
       const v = viewFromHash();
@@ -86,6 +102,27 @@ function Shell() {
     setIndexOpen(false);
     go('study');
   };
+  /** Sets a kitab's keyword filter, keeping `keepId` (or the current entry) on screen if it still matches. */
+  const applyFilter = (id: string, next: string[], keepId?: string) => {
+    const list = entriesFor(id).filter((e: Entry) => matchesKeywords(e, next));
+    const stay = keepId ?? (id === kitab?.id ? entry?.id : undefined);
+    const at = Math.max(0, list.findIndex((e) => e.id === stay));
+    setDir('none');
+    setKwFilter((f) => ({ ...f, [id]: next }));
+    setPositions((p) => ({ ...p, [id]: at }));
+  };
+  const toggleKeyword = (k: string) => {
+    if (!kitab) return;
+    applyFilter(kitab.id, selected.includes(k) ? selected.filter((x) => x !== k) : [...selected, k]);
+  };
+  const clearKeywords = () => kitab && applyFilter(kitab.id, []);
+  const openEntry = (id: string, entryId: string, keywords: string[]) => {
+    applyFilter(id, known(id, keywords), entryId);
+    setKitabId(id);
+    setIndexOpen(false);
+    go('study');
+  };
+
   const pick = (i: number) => {
     if (!kitab) return;
     const clamped = Math.max(0, Math.min(entries.length - 1, i));
@@ -131,11 +168,17 @@ function Shell() {
         onTouchEnd={onTouchEnd}
       >
         {safeView === 'library' && (
-          <Library onOpenKitab={openKitab} onLeaderboard={() => go('leaderboard')} onAccount={() => setAcctOpen(true)} onSignIn={signOut} />
+          <Library onOpenKitab={openKitab} onOpenEntry={openEntry} onLeaderboard={() => go('leaderboard')} onAccount={() => setAcctOpen(true)} onSignIn={signOut} />
         )}
         {safeView === 'leaderboard' && <Leaderboard onBack={() => go('library')} />}
         {safeView === 'admin' && <AdminStudio initialKitabId={kitab?.id} />}
-        {inKitab && !entry && (
+        {inKitab && !entry && selected.length > 0 && (
+          <div className="card empty kitab-empty">
+            <p className="empty-title">No {kitab.entryLabel.toLowerCase()}s match these key terms</p>
+            <button className="btn btn-primary" onClick={clearKeywords}>Clear filter</button>
+          </div>
+        )}
+        {inKitab && !entry && !selected.length && (
           <div className="card empty kitab-empty">
             <p className="arabic kitab-empty-ar" lang="ar">{kitab.titleArabic}</p>
             <p className="empty-title">No notes for {kitab.title} yet</p>
@@ -148,7 +191,18 @@ function Shell() {
             </div>
           </div>
         )}
-        {inKitab && entry && safeView === 'study' && <StudyView entry={entry} kitab={kitab} />}
+        {inKitab && entry && safeView === 'study' && (
+          <StudyView
+            entry={entry}
+            kitab={kitab}
+            keywords={kitabKeywords}
+            selected={selected}
+            onToggleKeyword={toggleKeyword}
+            onClearKeywords={clearKeywords}
+            filteredCount={selected.length ? entries.length : undefined}
+            totalCount={allEntries.length}
+          />
+        )}
         {inKitab && entry && safeView === 'exam' && <ExamPaper entry={entry} kitab={kitab} entries={entries} index={index} onPick={pick} />}
         {inKitab && entry && safeView === 'translate' && (
           <TranslateGame entry={entry} kitab={kitab} count={entries.length} index={index} onPick={pick} />
@@ -161,6 +215,10 @@ function Shell() {
           kitab={kitab}
           entries={entries}
           current={index}
+          keywords={kitabKeywords}
+          selected={selected}
+          onToggleKeyword={toggleKeyword}
+          onClearKeywords={clearKeywords}
           onPick={pick}
           onClose={() => setIndexOpen(false)}
           onLibrary={() => {

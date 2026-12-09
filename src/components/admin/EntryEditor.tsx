@@ -10,11 +10,13 @@ import {
   type NoteSection,
   type TranslationRound,
 } from '../../data/schema';
-import { entryContent } from '../../state/content';
+import { entryContent, useContent } from '../../state/content';
+import { collectKeywords } from '../../lib/keywords';
 import {
   AddButton,
   Group,
   ItemCard,
+  KeywordsInput,
   LinesInput,
   Select,
   TextArea,
@@ -251,6 +253,8 @@ export default function EntryEditor({ kitab, initial, isNew, onSave, onDelete, o
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [confirmDel, setConfirmDel] = useState(false);
+  const { entriesFor } = useContent();
+  const bookKeywords = useMemo(() => collectKeywords(entriesFor(kitab.id)).map((k) => k.keyword), [entriesFor, kitab.id]);
   const dirty = useMemo(() => JSON.stringify(e) !== JSON.stringify(initial), [e, initial]);
 
   const set = (patch: Partial<Entry>) => {
@@ -329,6 +333,7 @@ export default function EntryEditor({ kitab, initial, isNew, onSave, onDelete, o
             <TextInput label="Title (English)" value={e.title} onChange={(v) => set({ title: v })} />
             <TextInput label="Title (Arabic, optional)" value={e.titleArabic} arabic onChange={(v) => set({ titleArabic: v || undefined })} />
             <TextInput label="Topic" value={e.topic} onChange={(v) => set({ topic: v })} />
+            <KeywordsInput value={e.keywords} onChange={(v) => set({ keywords: v })} suggestions={bookKeywords} />
           </Group>
 
           <Group title="Arabic text & translation" open={isNew}>

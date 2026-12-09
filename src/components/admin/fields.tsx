@@ -199,3 +199,75 @@ export function nextLetter(used: string[]): string {
   for (const c of 'abcdefghijklmnopqrstuvwxyz') if (!used.includes(c)) return c;
   return 'z' + used.length;
 }
+
+/**
+ * Key terms for the keyword filter: removable pills, a box that adds on Enter or comma,
+ * and one-tap suggestions from terms already used in this book (same spelling = same filter).
+ */
+export function KeywordsInput({
+  value,
+  onChange,
+  suggestions,
+}: {
+  value: string[] | undefined;
+  onChange: (v: string[] | undefined) => void;
+  suggestions: string[];
+}) {
+  const list = value ?? [];
+  const [draft, setDraft] = useState('');
+  const set = (next: string[]) => onChange(next.length ? next : undefined);
+  const add = (raw: string) => {
+    const parts = raw
+      .split(/[,\n]/)
+      .map((k) => k.replace(/\s+/g, ' ').trim())
+      .filter((k) => k && !list.includes(k));
+    if (parts.length) set([...list, ...new Set(parts)]);
+    setDraft('');
+  };
+  const unused = suggestions.filter((k) => !list.includes(k));
+  return (
+    <div className="field">
+      <span>Keywords</span>
+      {list.length > 0 && (
+        <div className="kw-edit">
+          {list.map((k) => (
+            <span key={k} className="kw-pill on">
+              {k}
+              <button type="button" className="kw-x" aria-label={`Remove ${k}`} onClick={() => set(list.filter((x) => x !== k))}>
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <input
+        value={draft}
+        placeholder="e.g. Kafāʾah (كفاءة)"
+        aria-label="Add a keyword"
+        onChange={(e) => {
+          const v = e.target.value;
+          if (/[,\n]/.test(v)) add(v);
+          else setDraft(v);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            add(draft);
+          }
+        }}
+        onBlur={() => draft.trim() && add(draft)}
+      />
+      <small className="field-hint">Press Enter or type a comma to add. Write “Term (Arabic)” to show both.</small>
+      {unused.length > 0 && (
+        <div className="kw-edit kw-suggest">
+          <small className="field-hint">Used in this book — tap to add:</small>
+          {unused.map((k) => (
+            <button key={k} type="button" className="kw-pill" onClick={() => set([...list, k])}>
+              + {k}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

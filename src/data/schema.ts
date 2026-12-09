@@ -157,6 +157,12 @@ export interface EntryContent {
   topic: string;
   /** e.g. "p. 267" or "pp. 267–268". */
   pageRef?: string;
+  /**
+   * Exam key terms for the keyword filter, e.g. `Kafāʾah (كفاءة)`.
+   * Written as "Transliteration (Arabic)"; the Arabic part is optional.
+   * Entries that share a term are matched exactly, so reuse the same spelling.
+   */
+  keywords?: string[];
   arabic: string;
   translation: string;
   /** Ḥadīth books only. */

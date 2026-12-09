@@ -46,6 +46,8 @@ create table if not exists public.entries (
   updated_by  uuid references auth.users (id) on delete set null default auth.uid()
 );
 create index if not exists entries_kitab_position on public.entries (kitab_id, position);
+-- Keyword filter: content.keywords is a jsonb array of strings like "Kafāʾah (كفاءة)".
+create index if not exists entries_keywords on public.entries using gin ((content -> 'keywords'));
 
 create table if not exists public.admins (
   email       text primary key check (email = lower(email) and email like '%@%'),
