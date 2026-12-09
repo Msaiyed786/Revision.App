@@ -28,9 +28,8 @@ jobs:
         run: npm run build
         env:
           VITE_SUPABASE_URL: https://brnhjtjtredfsrtuagaq.supabase.co
-          # Public anon key: set it under Settings → Secrets and variables → Actions
-          # as a variable (or secret) named VITE_SUPABASE_ANON_KEY.
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+          # Publishable (public) key: safe to ship in the client bundle.
+          VITE_SUPABASE_ANON_KEY: sb_publishable_0GEVVxIG5HNT4cLBUwkw9A_5Sqa93Vc
           VITE_INITIAL_ADMIN_EMAIL: ${{ vars.VITE_INITIAL_ADMIN_EMAIL || secrets.VITE_INITIAL_ADMIN_EMAIL }}
       # Single-page app: serve index.html for unknown paths too.
       - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
