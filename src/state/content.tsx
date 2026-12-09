@@ -5,6 +5,7 @@ import type { Entry, EntryContent, Kitab } from '../data/schema';
 import { supabase } from '../lib/supabase';
 import { load, save } from '../lib/storage';
 import { useAuth } from './auth';
+import { entryFromRow, mergeWithBundled, type EntryRow } from './merge';
 
 /*
   Where content comes from
@@ -54,12 +55,6 @@ interface KitabRow {
   exam_format: string[];
   position: number;
 }
-interface EntryRow {
-  id: string;
-  kitab_id: string;
-  position: number;
-  content: EntryContent;
-}
 
 const kitabFromRow = (r: KitabRow): Kitab => ({
   id: r.id,
@@ -87,7 +82,6 @@ export const kitabToRow = (k: Kitab): KitabRow => ({
   exam_format: k.examFormat,
   position: k.position,
 });
-const entryFromRow = (r: EntryRow): Entry => ({ ...r.content, id: r.id, kitabId: r.kitab_id, position: r.position });
 export function entryContent(e: Entry): EntryContent {
   const content: Partial<Entry> = { ...e };
   delete content.id;
@@ -124,7 +118,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     const [k, e] = await Promise.all([
       supabase.from('kitabs').select('*').order('position'),
-      supabase.from('entries').select('id,kitab_id,position,content').order('position'),
+      supabase.from('entries').select('id,kitab_id,position,content,updated_by').order('position'),
     ]);
     setLoading(false);
     if (k.error || e.error) {
@@ -134,7 +128,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     setError(null);
     setRemote({
       kitabs: (k.data as KitabRow[]).map(kitabFromRow),
-      entries: (e.data as EntryRow[]).map(entryFromRow),
+      entries: mergeWithBundled(e.data as EntryRow[]),
     });
   }, [live]);
 
@@ -165,7 +159,14 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [edits]);
 
   // Signed in but the tables are still empty (fresh project) → fall back to the bundled kitab list.
-  const data = live && remote ? { kitabs: remote.kitabs.length ? remote.kitabs : KITABS, entries: remote.entries } : local;
+  // Books shipped in src/data but not yet in Supabase are added; Supabase rows (dates edited by admins) win.
+  const data =
+    live && remote
+      ? {
+          kitabs: [...remote.kitabs, ...KITABS.filter((k) => !remote.kitabs.some((r) => r.id === k.id))],
+          entries: remote.entries,
+        }
+      : local;
   const kitabs = useMemo(() => data.kitabs.slice().sort(byPos), [data.kitabs]);
   const entries = useMemo(() => data.entries.slice().sort(byPos), [data.entries]);
 
@@ -189,7 +190,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const deleteEntry = async (id: string): Promise<boolean> => {
     if (live) {
-      const { error: err } = await supabase!.from('entries').delete().eq('id', id);
+      const bundled = SEED_ENTRIES.find((x) => x.id === id);
+      const { error: err } = bundled
+        ? await supabase!
+            .from('entries')
+            .upsert({ id, kitab_id: bundled.kitabId, position: bundled.position, content: { title: bundled.title, hidden: true } })
+        : await supabase!.from('entries').delete().eq('id', id);
       if (err) {
         setError(err.message);
         return false;
