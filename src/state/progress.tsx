@@ -38,6 +38,8 @@ export interface ProgressData {
   game: { bestStreak: number; currentStreak: number; perEntry: Record<string, GameRecord> };
   /** ISO days with any activity (last 120 kept). */
   activeDays: string[];
+  /** Exam Prep → Key Terms: term ids (`kitabId:term`) the student has marked memorised. */
+  memorised?: Record<string, true>;
   updatedAt: number;
 }
 
@@ -142,6 +144,7 @@ interface ProgressValue {
   clearEntry: (e: Entry) => void;
   setDraft: (key: string, text: string) => void;
   setStreak: (current: number) => void;
+  setMemorised: (termId: string, on: boolean) => void;
   finishPlay: (e: Entry, perfect: number, rounds: number) => void;
   resetAll: () => void;
 }
@@ -240,6 +243,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setData((d) => touch({ ...d, game: { ...d.game, currentStreak: current, bestStreak: Math.max(d.game.bestStreak, current) } }));
   }, []);
 
+  const setMemorised = useCallback((termId: string, on: boolean) => {
+    setData((d) => {
+      const memorised = { ...(d.memorised ?? {}) };
+      if (on) memorised[termId] = true;
+      else delete memorised[termId];
+      return touch({ ...d, memorised });
+    });
+  }, [setData]);
+
   const finishPlay = useCallback((e: Entry, perfect: number, rounds: number) => {
     setData((d) => {
       const prev = d.game.perEntry[e.id] ?? { bestPerfect: 0, rounds, plays: 0 };
@@ -259,6 +271,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     clearEntry,
     setDraft: (key, text) => setDrafts((s) => ({ ...s, [key]: text })),
     setStreak,
+    setMemorised,
     finishPlay,
     resetAll: () => {
       setData(() => ({ ...EMPTY, updatedAt: Date.now() }));

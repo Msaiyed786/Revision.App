@@ -1,4 +1,5 @@
-export type View = 'library' | 'study' | 'exam' | 'translate' | 'admin' | 'leaderboard' | 'keyterms';
+/** `exam` is the Exam Prep hub; `paper` is one section’s exam paper, reached from it. */
+export type View = 'library' | 'study' | 'exam' | 'paper' | 'translate' | 'admin' | 'leaderboard';
 
 const ICONS: Record<string, JSX.Element> = {
   library: (
@@ -44,7 +45,7 @@ const LABELS: Record<string, string> = {
 
 export default function BottomNav({ view, onChange, showAdmin }: { view: View; onChange: (v: View) => void; showAdmin: boolean }) {
   const items: View[] = showAdmin ? ['library', 'study', 'exam', 'translate', 'admin'] : ['library', 'study', 'exam', 'translate'];
-  const active = view === 'leaderboard' || view === 'keyterms' ? 'library' : view;
+  const active = view === 'leaderboard' ? 'library' : view === 'paper' ? 'exam' : view;
   const idx = Math.max(0, items.indexOf(active));
   return (
     <nav className="bottomnav" aria-label="Main" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`, ['--n' as string]: items.length }}>

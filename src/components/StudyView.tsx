@@ -4,7 +4,6 @@ import { stripHarakat } from '../lib/arabic';
 import { load, save } from '../lib/storage';
 import Segmented from './Segmented';
 import Text from './Text';
-import KeywordBar from './KeywordBar';
 
 type MadhhabTab = 'hanafi' | 'shafii' | 'others';
 type RuleTab = 'rule' | 'examples' | 'definitions';
@@ -39,20 +38,7 @@ function Empty({ what }: { what: string }) {
   return <p className="muted small">No {what} added for this entry yet.</p>;
 }
 
-interface Props {
-  entry: Entry;
-  kitab: Kitab;
-  /** Every key term in this kitab, with how many entries carry it. */
-  keywords: { keyword: string; count: number }[];
-  selected: string[];
-  onToggleKeyword: (k: string) => void;
-  onClearKeywords: () => void;
-  /** Set while a keyword filter is on: how many entries match. */
-  filteredCount?: number;
-  totalCount: number;
-}
-
-export default function StudyView({ entry, kitab, keywords, selected, onToggleKeyword, onClearKeywords, filteredCount, totalCount }: Props) {
+export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab }) {
   const [mtab, setMtab] = useState<MadhhabTab>('hanafi');
   const [rtab, setRtab] = useState<RuleTab>('rule');
   const [harakat, setHarakat] = useState(() => load('harakat', true));
@@ -76,18 +62,6 @@ export default function StudyView({ entry, kitab, keywords, selected, onToggleKe
         </p>
         {entry.titleArabic && <p className="arabic title-ar" lang="ar" dir="rtl">{entry.titleArabic}</p>}
         <h1><Text>{entry.title || 'Untitled'}</Text></h1>
-        <KeywordBar
-          title={
-            filteredCount !== undefined
-              ? `Key terms · ${filteredCount} of ${totalCount} ${kitab.entryLabel.toLowerCase()}s`
-              : `Key terms · ${kitab.title}`
-          }
-          keywords={keywords}
-          selected={selected}
-          current={entry.keywords}
-          onToggle={onToggleKeyword}
-          onClear={onClearKeywords}
-        />
       </header>
 
       {entry.arabic && (

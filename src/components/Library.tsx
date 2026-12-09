@@ -1,19 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { Kitab, Subject } from '../data/schema';
+import { useMemo } from 'react';
+import type { Kitab } from '../data/schema';
 import { CLASS_NAME, HAS_SUPABASE } from '../config';
 import { countdownLabel, daysUntil, shortDate } from '../lib/dates';
 import { useAuth } from '../state/auth';
 import { useContent } from '../state/content';
 import { entryStanding, useProgress } from '../state/progress';
 import Text from './Text';
-import { glossaryCount, GLOSSARY, termId } from '../data/glossary';
-import { loadLearned } from './KeyTerms';
-import { load, save } from '../lib/storage';
 
 interface Props {
   onOpenKitab: (id: string) => void;
-  /** Open a book's Key terms page. */
-  onOpenTerms: (kitabId: string) => void;
   onLeaderboard: () => void;
   onAccount: () => void;
   onSignIn: () => void;
@@ -28,40 +23,21 @@ export function initials(name: string): string {
     .join('');
 }
 
-export default function Library({ onOpenKitab, onOpenTerms, onLeaderboard, onAccount, onSignIn }: Props) {
+export default function Library({ onOpenKitab, onLeaderboard, onAccount, onSignIn }: Props) {
   const { user, status } = useAuth();
   const { kitabs, entriesFor, source, error } = useContent();
   const { data, summary, sync } = useProgress();
 
-  // Subject tabs: All + every subject that has a book, in book order.
-  const subjects = useMemo(() => [...new Set(kitabs.map((k) => k.subject))], [kitabs]);
-  const [subject, setSubject] = useState<Subject | 'all'>(() => load('libSubject', 'all'));
-  const activeSubject = subject !== 'all' && subjects.includes(subject) ? subject : 'all';
-  useEffect(() => save('libSubject', activeSubject), [activeSubject]);
-
-  const shownKitabs = useMemo(
-    () => (activeSubject === 'all' ? kitabs : kitabs.filter((k) => k.subject === activeSubject)),
-    [kitabs, activeSubject],
-  );
-  const learned = useMemo(loadLearned, []);
-  const pickSubject = (s: Subject | 'all') => {
-    setSubject(s);
-  };
-
-  // Group by exam date → timetable (only books in the chosen subject).
+  // Group by exam date → timetable.
   const days = useMemo(() => {
     const map = new Map<string, Kitab[]>();
-    for (const k of [...shownKitabs].sort((a, b) => a.examDate.localeCompare(b.examDate) || a.position - b.position)) {
+    for (const k of [...kitabs].sort((a, b) => a.examDate.localeCompare(b.examDate) || a.position - b.position)) {
       map.set(k.examDate, [...(map.get(k.examDate) ?? []), k]);
     }
     return [...map.entries()];
-  }, [shownKitabs]);
-
-  const next = useMemo(() => {
-    const map = new Map<string, Kitab[]>();
-    for (const k of kitabs) map.set(k.examDate, [...(map.get(k.examDate) ?? []), k]);
-    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).find(([d]) => daysUntil(d) >= 0);
   }, [kitabs]);
+
+  const next = days.find(([d]) => daysUntil(d) >= 0);
   const firstName = (user?.name ?? 'Student').split(' ')[0];
 
   return (
@@ -146,63 +122,8 @@ export default function Library({ onOpenKitab, onOpenTerms, onLeaderboard, onAcc
         </div>
       </section>
 
-      <section className="subjects" aria-label="Subjects">
-        <div className="subject-tabs" role="tablist">
-          {(['all', ...subjects] as (Subject | 'all')[]).map((s) => {
-            const n = s === 'all' ? kitabs.length : kitabs.filter((k) => k.subject === s).length;
-            return (
-              <button
-                key={s}
-                role="tab"
-                aria-selected={activeSubject === s}
-                className={'subject-tab' + (activeSubject === s ? ' on' : '')}
-                onClick={() => pickSubject(s)}
-              >
-                <Text>{s === 'all' ? 'All' : s}</Text>
-                <span className="subject-n">{n}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="block terms-books-list" aria-label="Key terms">
-        <h2 className="h2">
-          Key terms to memorise{activeSubject !== 'all' && <> · <Text>{activeSubject}</Text></>}
-        </h2>
-        <ul className="terms-rows">
-          {[...shownKitabs]
-            .sort((a, b) => glossaryCount(b.id) - glossaryCount(a.id) || a.position - b.position)
-            .map((k) => {
-              const total = glossaryCount(k.id);
-              const done = (GLOSSARY[k.id] ?? []).reduce((n, g) => n + g.terms.filter((t) => learned[termId(k.id, t)]).length, 0);
-              return (
-                <li key={k.id}>
-                  <button className={'terms-row' + (total ? '' : ' empty')} onClick={() => onOpenTerms(k.id)}>
-                    <span className="terms-row-main">
-                      <span className="terms-row-title"><Text>{k.title}</Text></span>
-                      <span className="arabic terms-row-ar" lang="ar">{k.titleArabic}</span>
-                    </span>
-                    <span className="terms-row-meta">
-                      {total ? (
-                        <>
-                          <span><b>{total}</b> terms · {done} learned</span>
-                          <span className="bar"><span style={{ width: `${(done / total) * 100}%` }} /></span>
-                        </>
-                      ) : (
-                        'Added with the notes'
-                      )}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-        </ul>
-      </section>
-
       <section className="timetable">
-        <h2 className="h2">{activeSubject === 'all' ? 'Timetable & books' : <><Text>{activeSubject}</Text> · books</>}</h2>
-        {days.length === 0 && <p className="small muted">No books in this subject yet.</p>}
+        <h2 className="h2">Timetable &amp; books</h2>
         {days.map(([date, ks]) => {
           const n = daysUntil(date);
           return (
