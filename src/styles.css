@@ -41,7 +41,7 @@
 
   --nav-h: 68px;
   /* Extra bottom room (trimmed from 4rem to sit just above the Netlify badge) so a floating bottom-right badge never covers the nav tabs. */
-  --badge-clear: 1.75rem;
+  --badge-clear: 0px;
   --top-h: 64px;
   color-scheme: light;
 }
