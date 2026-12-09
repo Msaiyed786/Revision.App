@@ -277,7 +277,7 @@ p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 480px;
   margin: 0 auto;
-  padding: 8px 10px calc(8px + var(--badge-clear) + env(safe-area-inset-bottom));
+  padding: 8px 10px max(8px, calc(env(safe-area-inset-bottom) - 14px));
   background: color-mix(in srgb, var(--card) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(14px);
   -webkit-backdrop-filter: saturate(1.2) blur(14px);
