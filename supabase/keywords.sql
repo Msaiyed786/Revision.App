@@ -45,7 +45,17 @@ from (values
   ('arbaun-19', $json$["Basmalah (بسملة)","Jahr (جهر)","Sūrat al-Fātiḥah (سورة الفاتحة)"]$json$::jsonb),
   ('arbaun-20', $json$["Qirāʾah Khalf al-Imām (القراءة خلف الإمام)","Inṣāt (إنصات)","Muqtadī (مقتدي)"]$json$::jsonb),
   ('arbaun-21', $json$["Qirāʾah Khalf al-Imām (القراءة خلف الإمام)","Muqtadī (مقتدي)","Tadlīs (تدليس)"]$json$::jsonb),
-  ('arbaun-22', $json$["Āmīn (آمين)","Jahr (جهر)","Ikhfāʾ (إخفاء)"]$json$::jsonb)
+  ('arbaun-22', $json$["Āmīn (آمين)","Jahr (جهر)","Ikhfāʾ (إخفاء)"]$json$::jsonb),
+  ('arbaun-23', $json$["Āmīn (آمين)","Ikhfāʾ (إخفاء)","Saktatān (سكتتان)","Tadlīs (تدليس)"]$json$::jsonb),
+  ('arbaun-24', $json$["Rafʿ al-Yadayn (رفع اليدين)","Sukūn fī al-Ṣalāh (سكون في الصلاة)","Naskh (نسخ)"]$json$::jsonb),
+  ('arbaun-25', $json$["Rafʿ al-Yadayn (رفع اليدين)","Tark Rafʿ al-Yadayn (ترك رفع اليدين)","Thiqah (ثقة)"]$json$::jsonb),
+  ('arbaun-26', $json$["Tasmīʿ (تسميع)","Taḥmīd (تحميد)","Qawmah (قومة)","Muqtadī (مقتدي)"]$json$::jsonb),
+  ('arbaun-27', $json$["Hawiyy li-l-Sujūd (الهوي للسجود)","Nuhūḍ (نهوض)","Sajdah (سجدة)"]$json$::jsonb),
+  ('arbaun-28', $json$["Aʿḍāʾ al-Sujūd (أعضاء السجود)","Jabhah (جبهة)","Sajdah (سجدة)"]$json$::jsonb),
+  ('arbaun-29', $json$["Sajdat al-Marʾah (سجدة المرأة)","Tajāfī (تجافي)","Mursal (مرسل)"]$json$::jsonb),
+  ('arbaun-30', $json$["Jalsat al-Istirāḥah (جلسة الاستراحة)","Nuhūḍ (نهوض)"]$json$::jsonb),
+  ('arbaun-31', $json$["Iftirāsh (افتراش)","Tawarruk (تورك)","Qaʿdah (قعدة)"]$json$::jsonb),
+  ('arbaun-32', $json$["Tashahhud (تشهد)","Inshāʾ (إنشاء)","Qaʿdah (قعدة)"]$json$::jsonb)
 ) as v (id, kw)
 where e.id = v.id and coalesce(jsonb_array_length(e.content -> 'keywords'), 0) = 0;
 alter table public.entries enable trigger entries_touch;

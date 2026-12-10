@@ -558,6 +558,77 @@ const ARBAUN: ExamPrompt[] = [
       { id: 'c3', text: 'Shāfiʿī ruling with proof.', marks: 2 },
     ],
   },
+  {
+    id: 'bq14',
+    kind: 'comparative',
+    label: 'Long answer',
+    prompt:
+      'Set out the Ḥanafī case that the hands are raised only for the opening takbīr, using Ḥadīths 24 and 25. Give the Shāfiʿī evidence and answer it.',
+    modelAnswer: [
+      'Jābir ibn Samurah (Muslim): «اسْكُنُوا فِي الصَّلَاةِ» — raising inside the prayer was disapproved; not the salām-gesture ḥadīth (different words, «فِي الصَّلَاةِ», not praying with him).',
+      'Ibn Masʿūd: «فَلَمْ يَرْفَعْ يَدَيْهِ إِلَّا مَرَّةً» — ḥasan (al-Tirmidhī); ʿĀṣim ibn Kulayb thiqah; ʿUmar and ʿAlī did the same.',
+      'Shāfiʿī: Ibn ʿUmar (al-Bukhārī, Muslim) — raising at rukūʿ and rising.',
+      'Answer: abrogated by the command to be calm; «كَانَ» does not prove permanence (Umāmah); not proven from the four caliphs.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Jābir’s ḥadīth and its defence.', marks: 3 },
+      { id: 'c2', text: 'Ibn Masʿūd and the caliphs.', marks: 3 },
+      { id: 'c3', text: 'Shāfiʿī evidence.', marks: 2 },
+      { id: 'c4', text: 'Answer.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq15',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt:
+      'According to Abū Ḥanīfah, what does a follower say on rising from rukūʿ? (a) «سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ» only (b) «رَبَّنَا لَكَ الْحَمْدُ» only (c) both (d) nothing',
+    modelAnswer: ['(b) — «إِذَا قَالَ الْإِمَامُ: سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، فَقُولُوا: رَبَّنَا لَكَ الْحَمْدُ» divides the words between them (Ḥadīth 26).'],
+    criteria: [{ id: 'c1', text: 'Chose (b) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq16',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt:
+      'How does a man sit in the final tashahhud according to the Ḥanafīs? (a) tawarruk (b) iftirāsh (c) squatting on both heels (d) either, equally',
+    modelAnswer: ['(b) iftirāsh — Wāʾil: «فَرَشَ قَدَمَهُ الْيُسْرَى وَجَلَسَ عَلَيْهَا» (Ḥadīth 31); tawarruk was for an excuse.'],
+    criteria: [{ id: 'c1', text: 'Chose (b) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq17',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'Maryam prays at home and spreads her arms out in sajdah like her brother. After the second sajdah of the first rakʿah she sits briefly before standing. Advise her according to the Ḥanafī school.',
+    modelAnswer: [
+      'Sajdah: a woman draws herself together, stomach on the thighs (Ḥadīth 29: «فَإِنَّ الْمَرْأَةَ لَيْسَتْ فِي ذَلِكَ كَالرَّجُلِ»).',
+      'Rising: stand straight up on the fronts of the feet; the sitting of rest is not sunnah (Ḥadīth 30) unless there is need.',
+      'Her prayer is valid; these are matters of sunnah.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Sajdah with proof.', marks: 2 },
+      { id: 'c2', text: 'Jalsat al-istirāḥah with proof.', marks: 2 },
+      { id: 'c3', text: 'Prayer valid.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq18',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'Yusuf has a bandage on his forehead and puts only his nose on the ground in sajdah. Ahmad, with no excuse, does the same. Is each one’s sajdah valid according to the Ḥanafīs?',
+    modelAnswer: [
+      'Forehead and nose are one limb (Muslim: «الْجَبْهَةِ وَالْأَنْفِ…» counted within seven) — Ḥadīth 28.',
+      'Yusuf: valid — he has an excuse.',
+      'Ahmad: valid with karāhah for Abū Ḥanīfah; not valid for the Ṣāḥibayn, whose view the fatwā follows — he should repeat it.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'One limb.', marks: 2 },
+      { id: 'c2', text: 'Yusuf.', marks: 2 },
+      { id: 'c3', text: 'Ahmad, both views.', marks: 2 },
+    ],
+  },
 ];
 
 export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {

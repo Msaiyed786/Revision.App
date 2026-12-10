@@ -375,6 +375,49 @@ const ARBAUN: GlossaryGroup[] = [
       { term: 'Taʾmīn', arabic: 'تَأْمِينٌ', meaning: 'Saying āmīn', note: '«إِذَا أَمَّنَ» = «إِذَا أَرَادَ التَّأْمِينَ».' },
     ],
   },
+  {
+    heading: 'Ḥadīths 23–25 — āmīn and raising the hands',
+    terms: [
+      { term: 'Saktatān', arabic: 'سَكْتَتَانِ', meaning: 'The two pauses of the imām', note: 'Samurah: at the opening (thanāʾ) and after «وَلَا الضَّالِّينَ» (a silent āmīn).', keyword: 'Saktatān (سكتتان)' },
+      { term: 'Kunyah', arabic: 'كُنْيَةٌ', meaning: 'An agnomen — “Abū so-and-so”', note: 'Ḥujr ibn ʿAnbas had two: Abū al-ʿAnbas and Abū al-Sakan.' },
+      { term: 'Khafḍ al-Ṣawt / Madd al-Ṣawt', arabic: 'خَفْضُ الصَّوْتِ / مَدُّ الصَّوْتِ', meaning: 'Lowering the voice / extending the voice', note: 'Shuʿbah’s and Sufyān’s wordings of Wāʾil’s āmīn.' },
+      { term: 'Khayl Shums', arabic: 'خَيْلٌ شُمْسٌ', meaning: 'Restive horses that will not keep still' },
+      { term: 'Sukūn fī al-Ṣalāh', arabic: 'السُّكُونُ فِي الصَّلَاةِ', meaning: 'Calm, stillness in the prayer', note: '«اسْكُنُوا فِي الصَّلَاةِ».', keyword: 'Sukūn fī al-Ṣalāh (سكون في الصلاة)' },
+      { term: 'Īmāʾ / Ishārah', arabic: 'إِيمَاءٌ / إِشَارَةٌ', meaning: 'Gesturing / pointing with the hands', note: 'The separate ḥadīth on gesturing at the salām.' },
+      { term: 'Tark al-Rafʿ', arabic: 'تَرْكُ رَفْعِ الْيَدَيْنِ', meaning: 'Not raising the hands after the opening takbīr', note: 'Ibn Masʿūd: «فَلَمْ يَرْفَعْ يَدَيْهِ إِلَّا مَرَّةً».', keyword: 'Tark Rafʿ al-Yadayn (ترك رفع اليدين)' },
+      { term: 'Thiqah', arabic: 'ثِقَةٌ', meaning: 'A reliable narrator', note: 'ʿĀṣim ibn Kulayb — thiqah per al-Nasāʾī and Ibn Maʿīn.', keyword: 'Thiqah (ثقة)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 26–28 — rukūʿ to sajdah',
+    terms: [
+      { term: 'Tasmīʿ', arabic: 'تَسْمِيعٌ', meaning: 'Saying «سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»', note: 'The imām’s part.', keyword: 'Tasmīʿ (تسميع)' },
+      { term: 'Taḥmīd', arabic: 'تَحْمِيدٌ', meaning: 'Saying «رَبَّنَا لَكَ الْحَمْدُ»', note: 'The follower’s part.', keyword: 'Taḥmīd (تحميد)' },
+      { term: 'Qawmah', arabic: 'قَوْمَةٌ', meaning: 'Standing up straight after rukūʿ', keyword: 'Qawmah (قومة)' },
+      { term: 'Taṭawwuʿ', arabic: 'تَطَوُّعٌ', meaning: 'A voluntary (nafl) prayer' },
+      { term: 'al-Hawiyy li-l-Sujūd', arabic: 'الْهُوِيُّ لِلسُّجُودِ', meaning: 'Going down into sajdah', note: 'Knees, then hands, then the face.', keyword: 'Hawiyy li-l-Sujūd (الهوي للسجود)' },
+      { term: 'Nuhūḍ', arabic: 'نُهُوضٌ', meaning: 'Rising / getting up', keyword: 'Nuhūḍ (نهوض)' },
+      { term: 'Burūk al-Baʿīr', arabic: 'بُرُوكُ الْبَعِيرِ', meaning: 'The kneeling of a camel', note: 'Abū Hurayrah’s ḥadīth — the Mālikī proof for hands first.' },
+      { term: 'Sajdah (pl. Sujūd)', arabic: 'سَجْدَةٌ', meaning: 'Prostration', keyword: 'Sajdah (سجدة)' },
+      { term: 'Ārāb (sing. Irb)', arabic: 'آرَابٌ', meaning: 'Limbs — the seven limbs of sajdah', keyword: 'Aʿḍāʾ al-Sujūd (أعضاء السجود)' },
+      { term: 'Jabhah and Anf', arabic: 'الْجَبْهَةُ وَالْأَنْفُ', meaning: 'Forehead and nose', note: 'Counted as one limb.', keyword: 'Jabhah (جبهة)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 29–32 — sajdah, sitting and tashahhud',
+    terms: [
+      { term: 'Ḍamm', arabic: 'ضَمٌّ', meaning: 'Drawing the limbs together', note: 'A woman’s sajdah: «فَضُمَّا بَعْضَ اللَّحْمِ إِلَى الْأَرْضِ».', keyword: 'Sajdat al-Marʾah (سجدة المرأة)' },
+      { term: 'Tajāfī', arabic: 'تَجَافٍ', meaning: 'Keeping the limbs apart in sajdah', note: 'For men, not women.', keyword: 'Tajāfī (تجافي)' },
+      { term: 'Jalsat al-Istirāḥah', arabic: 'جَلْسَةُ الِاسْتِرَاحَةِ', meaning: 'A brief sitting before standing from an odd rakʿah', note: 'Ḥanafī: not sunnah; Shāfiʿī: sunnah.', keyword: 'Jalsat al-Istirāḥah (جلسة الاستراحة)' },
+      { term: 'Ṣudūr al-Qadamayn', arabic: 'صُدُورُ الْقَدَمَيْنِ', meaning: 'The fronts of the feet', note: 'Rising on them, without sitting.' },
+      { term: 'Iftirāsh', arabic: 'افْتِرَاشٌ', meaning: 'Sitting on the left foot laid flat, right foot upright', note: 'Ḥanafī: for men in both sittings.', keyword: 'Iftirāsh (افتراش)' },
+      { term: 'Tawarruk', arabic: 'تَوَرُّكٌ', meaning: 'Sitting on the buttocks with the left leg brought out to the right', note: 'Ḥanafī: how women sit.', keyword: 'Tawarruk (تورك)' },
+      { term: 'Qaʿdah Ūlā / Akhīrah', arabic: 'الْقَعْدَةُ الْأُولَى / الْأَخِيرَةُ', meaning: 'The first / final sitting', note: 'Ḥanafī: first wājib, final farḍ.', keyword: 'Qaʿdah (قعدة)' },
+      { term: 'Tashahhud', arabic: 'تَشَهُّدٌ', meaning: 'The testimony recited in the sitting («التَّحِيَّاتُ لِلَّهِ…»)', note: 'Ḥanafī: Ibn Masʿūd’s wording.', keyword: 'Tashahhud (تشهد)' },
+      { term: 'al-Taḥiyyāt', arabic: 'التَّحِيَّاتُ', meaning: 'All greetings / forms of veneration' },
+      { term: 'Inshāʾ / Ḥikāyah', arabic: 'إِنْشَاءٌ / حِكَايَةٌ', meaning: 'Saying something as one’s own words / retelling it', note: 'The tashahhud is said as inshāʾ.', keyword: 'Inshāʾ (إنشاء)' },
+    ],
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryGroup[]> = {

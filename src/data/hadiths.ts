@@ -28,6 +28,8 @@ import { hadith3, hadith4, hadith5, hadith6, hadith7 } from './hadiths-03-07';
 import { hadith8, hadith9, hadith10, hadith11, hadith12 } from './hadiths-08-12';
 import { hadith13, hadith14, hadith15, hadith16, hadith17 } from './hadiths-13-17';
 import { hadith18, hadith19, hadith20, hadith21, hadith22 } from './hadiths-18-22';
+import { hadith23, hadith24, hadith25, hadith26, hadith27 } from './hadiths-23-27';
+import { hadith28, hadith29, hadith30, hadith31, hadith32 } from './hadiths-28-32';
 
 export interface Hadith {
   id: number;
@@ -507,6 +509,17 @@ export const hadiths: Hadith[] = [
   hadith20,
   hadith21,
   hadith22,
+  // Batch 4 — āmīn, raising the hands, rukūʿ to sajdah, sitting and tashahhud
+  hadith23,
+  hadith24,
+  hadith25,
+  hadith26,
+  hadith27,
+  hadith28,
+  hadith29,
+  hadith30,
+  hadith31,
+  hadith32,
 ];
 
 export const COLLECTION = {

@@ -78,6 +78,7 @@ console.log(`seed.sql: ${KITABS.length} kitabs, ${SEED_ENTRIES.length} entries`)
 const ARBAUN_BATCHES = [
   { from: 3, to: 12, file: 'arbaun_h3_h12.sql' },
   { from: 13, to: 22, file: 'arbaun_h13_h22.sql' },
+  { from: 23, to: 32, file: 'arbaun_h23_h32.sql' },
 ];
 for (const b of ARBAUN_BATCHES) {
   const batch = SEED_ENTRIES.filter((e) => e.kitabId === 'arbaun' && e.position >= b.from && e.position <= b.to);
