@@ -26,6 +26,8 @@ import type {
 } from './schema';
 import { hadith3, hadith4, hadith5, hadith6, hadith7 } from './hadiths-03-07';
 import { hadith8, hadith9, hadith10, hadith11, hadith12 } from './hadiths-08-12';
+import { hadith13, hadith14, hadith15, hadith16, hadith17 } from './hadiths-13-17';
+import { hadith18, hadith19, hadith20, hadith21, hadith22 } from './hadiths-18-22';
 
 export interface Hadith {
   id: number;
@@ -494,6 +496,17 @@ export const hadiths: Hadith[] = [
   hadith10,
   hadith11,
   hadith12,
+  // Batch 3 — wuḍūʾ, tayammum, adhān, opening the prayer, recitation
+  hadith13,
+  hadith14,
+  hadith15,
+  hadith16,
+  hadith17,
+  hadith18,
+  hadith19,
+  hadith20,
+  hadith21,
+  hadith22,
 ];
 
 export const COLLECTION = {

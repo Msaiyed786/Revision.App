@@ -485,6 +485,79 @@ const ARBAUN: ExamPrompt[] = [
     modelAnswer: ['(c) — Ibn ʿUmar’s ḥadīth is weak but not fabricated, and «الِاسْتِحْبَابُ يَثْبُتُ بِالضَّعِيفِ غَيْرِ الْمَوْضُوعِ». Wiping the throat, not the neck, is bidʿah.'],
     criteria: [{ id: 'c1', text: 'Chose (c) with reason.', marks: 2 }],
   },
+  {
+    id: 'bq9',
+    kind: 'rule',
+    label: 'Long answer',
+    prompt:
+      'Using Ḥadīths 16–22, describe the Ḥanafī way of beginning the prayer up to the end of the Fātiḥah — for the imām and for the follower — with a proof for each step.',
+    modelAnswer: [
+      'Takbīr al-taḥrīmah with the hands raised until the thumbs are level with the ears (Anas, al-Dāraquṭnī; Wāʾil).',
+      'Right hand over left below the navel (Wāʾil, Ibn Abī Shaybah; ʿAlī: «السُّنَّةُ … تَحْتَ السُّرَّةِ»).',
+      'Thanāʾ «سُبْحَانَكَ اللَّهُمَّ …» quietly (Anas, ʿĀʾishah; ʿUmar).',
+      'Imām: taʿawwudh and basmalah quietly, then the Fātiḥah (Anas: «لَمْ أَسْمَعْ أَحَدًا مِنْهُمْ يَجْهَرُ»).',
+      'Follower: silent, no recitation («فَأَنْصِتُوا»; «قِرَاءَةُ الْإِمَامِ لَهُ قِرَاءَةٌ»); all say āmīn quietly (Abū Hurayrah).',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Raising the hands.', marks: 2 },
+      { id: 'c2', text: 'Placing the hands.', marks: 2 },
+      { id: 'c3', text: 'Thanāʾ.', marks: 2 },
+      { id: 'c4', text: 'Basmalah quietly.', marks: 2 },
+      { id: 'c5', text: 'Follower silent; āmīn quietly.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq10',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'A friend praying behind you in Maghrib recites the Fātiḥah quietly while the imām recites aloud, saying a ḥadīth in al-Bukhārī requires it. Explain the Ḥanafī position to him with evidence, and answer his ḥadīth.',
+    modelAnswer: [
+      'Ḥanafī: the follower does not recite — «وَإِذَا قَرَأَ فَأَنْصِتُوا» (Muslim) and «مَنْ كَانَ لَهُ إِمَامٌ فَقِرَاءَةُ الْإِمَامِ لَهُ قِرَاءَةٌ».',
+      'Qurʾān: «وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا» (7:204).',
+      'His ḥadīth «لَا صَلَاةَ لِمَنْ لَمْ يَقْرَأْ بِفَاتِحَةِ الْكِتَابِ» is for the imām and one alone: Sufyān said «لِمَنْ يُصَلِّي وَحْدَهُ», and «فَصَاعِدًا» would oblige an extra sūrah on the follower.',
+      'His prayer is still valid; reciting behind the imām is makrūh taḥrīman for the Ḥanafīs (and obligatory for the Shāfiʿīs).',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Ḥanafī ḥadīth evidence.', marks: 2 },
+      { id: 'c2', text: 'Qurʾānic evidence.', marks: 2 },
+      { id: 'c3', text: 'Answer to «لَا صَلَاةَ».', marks: 2 },
+      { id: 'c4', text: 'Ruling on his prayer.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq11',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt: 'According to the Ḥanafīs, the iqāmah is: (a) single, with «قَدْ قَامَتِ الصَّلَاةُ» once (b) single, with «قَدْ قَامَتِ الصَّلَاةُ» twice (c) in pairs like the adhān, with «قَدْ قَامَتِ الصَّلَاةُ» twice (d) with tarjīʿ',
+    modelAnswer: ['(c) — ʿAbd Allāh ibn Zayd’s dream: «فَأَذَّنَ مَثْنَى مَثْنَى، وَأَقَامَ مَثْنَى مَثْنَى» — 17 phrases.'],
+    criteria: [{ id: 'c1', text: 'Chose (c) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq12',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt: 'In tayammum, the Ḥanafīs require: (a) one strike, hands to the wrists (b) one strike, arms to the elbows (c) two strikes, hands to the wrists (d) two strikes, arms to the elbows',
+    modelAnswer: ['(d) — Jābir: «التَّيَمُّمُ ضَرْبَةٌ لِلْوَجْهِ، وَضَرْبَةٌ لِلذِّرَاعَيْنِ إِلَى الْمِرْفَقَيْنِ». ʿAmmār’s single strike was a demonstration.'],
+    criteria: [{ id: 'c1', text: 'Chose (d) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq13',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'Bilal makes wuḍūʾ, then touches his private part while changing. Is his wuḍūʾ still valid for ʿAṣr according to the Ḥanafīs? Explain, and state what a Shāfiʿī would say.',
+    modelAnswer: [
+      'Ḥanafī: his wuḍūʾ is valid — Ṭalq ibn ʿAlī: «وَهَلْ هُوَ إِلَّا بَضْعَةٌ مِنْهُ».',
+      'Renewing it is better to avoid the difference; Busrah’s command is read as istiḥbāb.',
+      'Shāfiʿī: if he touched with the inside of his hand without a barrier, his wuḍūʾ is broken (Busrah: «مَنْ مَسَّ ذَكَرَهُ فَلْيَتَوَضَّأْ»).',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Ḥanafī ruling with proof.', marks: 2 },
+      { id: 'c2', text: 'Renewal better / Busrah answered.', marks: 2 },
+      { id: 'c3', text: 'Shāfiʿī ruling with proof.', marks: 2 },
+    ],
+  },
 ];
 
 export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {

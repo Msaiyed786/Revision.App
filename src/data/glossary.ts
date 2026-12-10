@@ -322,6 +322,59 @@ const ARBAUN: GlossaryGroup[] = [
       { term: 'Mursal', arabic: 'مُرْسَلٌ', meaning: 'A ḥadīth whose chain omits the Companion', note: 'A proof for the Ḥanafīs when the narrator is trustworthy.', keyword: 'Mursal (مرسل)' },
     ],
   },
+  {
+    heading: 'Ḥadīths 13–14 — touching and tayammum',
+    terms: [
+      { term: 'Mass al-Dhakar', arabic: 'مَسُّ الذَّكَرِ', meaning: 'Touching the private part', note: 'Does not break wuḍūʾ (Ḥanafī) — «وَهَلْ هُوَ إِلَّا بَضْعَةٌ مِنْهُ».', keyword: 'Mass al-Dhakar (مس الذكر)' },
+      { term: 'Baḍʿah', arabic: 'بَضْعَةٌ', meaning: 'A piece (of flesh)' },
+      { term: 'Tayammum', arabic: 'تَيَمُّمٌ', meaning: 'Dry purification with earth; literally “to aim for”', keyword: 'Tayammum (تيمم)' },
+      { term: 'Ḍarbatān', arabic: 'ضَرْبَتَانِ', meaning: 'Two strikes — one for the face, one for the arms', note: 'Ḥanafī and Shāfiʿī; Ḥanbalī: one strike.', keyword: 'Ḍarbatān (ضربتان)' },
+      { term: 'Ṣaʿīd Ṭayyib', arabic: 'صَعِيدٌ طَيِّبٌ', meaning: 'Clean earth (al-Māʾidah 5:6)' },
+      { term: 'Mirfaq (pl. Marāfiq)', arabic: 'مِرْفَقٌ / مَرَافِقُ', meaning: 'Elbow — included in wiping the arms', keyword: 'Mirfaq (مرفق)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīth 15 — the adhān',
+    terms: [
+      { term: 'Adhān', arabic: 'أَذَانٌ', meaning: 'The call to prayer — 15 phrases (Ḥanafī)', keyword: 'Adhān (أذان)' },
+      { term: 'Iqāmah', arabic: 'إِقَامَةٌ', meaning: 'The call to stand for prayer — in pairs, 17 phrases (Ḥanafī)', keyword: 'Iqāmah (إقامة)' },
+      { term: 'Tarjīʿ', arabic: 'تَرْجِيعٌ', meaning: 'Saying the shahādahs quietly, then repeating them aloud', note: 'Not sunnah (Ḥanafī); Abū Maḥdhūrah’s was for teaching.', keyword: 'Tarjīʿ (ترجيع)' },
+      { term: 'Mathnā Mathnā', arabic: 'مَثْنَى مَثْنَى', meaning: 'In pairs — each phrase twice' },
+      { term: 'Furādā', arabic: 'فُرَادَى', meaning: 'Singly — the Shāfiʿī iqāmah' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 16–19 — opening the prayer',
+    terms: [
+      { term: 'Takbīr al-Taḥrīmah', arabic: 'تَكْبِيرَةُ التَّحْرِيمَةِ', meaning: 'The opening takbīr, which makes other actions unlawful', keyword: 'Takbīr al-Taḥrīmah (تكبيرة التحريمة)' },
+      { term: 'Rafʿ al-Yadayn', arabic: 'رَفْعُ الْيَدَيْنِ', meaning: 'Raising the hands', note: 'Men: thumbs level with the ears (Ḥanafī).', keyword: 'Rafʿ al-Yadayn (رفع اليدين)' },
+      { term: 'Ibhām', arabic: 'إِبْهَامٌ', meaning: 'Thumb' },
+      { term: 'Thanāʾ', arabic: 'ثَنَاءٌ', meaning: 'The opening praise «سُبْحَانَكَ اللَّهُمَّ …»', keyword: 'Thanāʾ (ثناء)' },
+      { term: 'Jadd', arabic: 'جَدٌّ', meaning: 'Majesty, greatness (in «تَعَالَى جَدُّكَ»)' },
+      { term: 'Duʿāʾ al-Istiftāḥ', arabic: 'دُعَاءُ الِاسْتِفْتَاحِ', meaning: 'The opening supplication of the prayer', note: 'Ḥanafī: the thanāʾ; others are for tahajjud.', keyword: 'Duʿāʾ al-Istiftāḥ (دعاء الاستفتاح)' },
+      { term: 'Waḍʿ al-Yamīn ʿalā al-Shimāl', arabic: 'وَضْعُ الْيَمِينِ عَلَى الشِّمَالِ', meaning: 'Placing the right hand over the left', keyword: 'Waḍʿ al-Yadayn (وضع اليدين)' },
+      { term: 'Taḥt al-Surrah', arabic: 'تَحْتَ السُّرَّةِ', meaning: 'Below the navel — where men place the hands (Ḥanafī)', keyword: 'Taḥt al-Surrah (تحت السرة)' },
+      { term: 'Jarḥ Mubham', arabic: 'جَرْحٌ مُبْهَمٌ', meaning: 'Vague, unexplained criticism of a narrator — not accepted', keyword: 'Jarḥ Mubham (جرح مبهم)' },
+      { term: 'al-Ithbāt Muqaddam ʿalā al-Nafy', arabic: 'الْإِثْبَاتُ مُقَدَّمٌ عَلَى النَّفْيِ', meaning: 'Affirmation takes precedence over negation' },
+      { term: 'Basmalah', arabic: 'بَسْمَلَةٌ', meaning: 'Saying «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ»', note: 'Ḥanafī: quietly; not a verse of the Fātiḥah.', keyword: 'Basmalah (بسملة)' },
+      { term: 'Jahr / Sirr', arabic: 'جَهْرٌ / سِرٌّ', meaning: 'Aloud / quietly', keyword: 'Jahr (جهر)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 20–22 — behind the imām and āmīn',
+    terms: [
+      { term: 'Qirāʾah Khalf al-Imām', arabic: 'الْقِرَاءَةُ خَلْفَ الْإِمَامِ', meaning: 'Reciting behind the imām', note: 'Ḥanafī: the follower does not recite — makrūh taḥrīman.', keyword: 'Qirāʾah Khalf al-Imām (القراءة خلف الإمام)' },
+      { term: 'Inṣāt', arabic: 'إِنْصَاتٌ', meaning: 'Being silent in order to listen', note: '«وَإِذَا قَرَأَ فَأَنْصِتُوا».', keyword: 'Inṣāt (إنصات)' },
+      { term: 'Istimāʿ', arabic: 'اسْتِمَاعٌ', meaning: 'Attentive listening (al-Aʿrāf 7:204)' },
+      { term: 'Muqtadī / Munfarid', arabic: 'مُقْتَدٍ / مُنْفَرِدٌ', meaning: 'A follower of the imām / one praying alone', keyword: 'Muqtadī (مقتدي)' },
+      { term: 'Tadlīs / Mudallis', arabic: 'تَدْلِيسٌ / مُدَلِّسٌ', meaning: 'Hiding a gap in the chain / a narrator who does so', note: 'A mudallis narrating with ʿan is not a proof (Makḥūl).', keyword: 'Tadlīs (تدليس)' },
+      { term: 'Muʿanʿan', arabic: 'مُعَنْعَنٌ', meaning: 'Narrated with “ʿan” (from), not “ḥaddathanā”' },
+      { term: 'Mastūr al-Ḥāl', arabic: 'مَسْتُورُ الْحَالِ', meaning: 'A narrator whose reliability is unknown' },
+      { term: 'Āmīn', arabic: 'آمِينَ', meaning: '“O Allah, answer” — said after the Fātiḥah', note: 'Ḥanafī: quietly.', keyword: 'Āmīn (آمين)' },
+      { term: 'Ikhfāʾ', arabic: 'إِخْفَاءٌ', meaning: 'Saying something quietly', note: 'The root rule in duʿāʾ (al-Aʿrāf 7:55).', keyword: 'Ikhfāʾ (إخفاء)' },
+      { term: 'Taʾmīn', arabic: 'تَأْمِينٌ', meaning: 'Saying āmīn', note: '«إِذَا أَمَّنَ» = «إِذَا أَرَادَ التَّأْمِينَ».' },
+    ],
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryGroup[]> = {

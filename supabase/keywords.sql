@@ -35,7 +35,17 @@ from (values
   ('arbaun-9', $json$["Jamʿ bayn al-Ṣalātayn (جمع بين الصلاتين)","Jamʿ Ṣūrī (جمع صوري)","Tafrīṭ (تفريط)","Awqāt al-Ṣalāh (أوقات الصلاة)"]$json$::jsonb),
   ('arbaun-10', $json$["Wuḍūʾ (وضوء)","Maḍmaḍah (مضمضة)","Istinshāq (استنشاق)"]$json$::jsonb),
   ('arbaun-11', $json$["Wuḍūʾ (وضوء)","Masḥ al-Raqabah (مسح الرقبة)","Ḥadīth Ḍaʿīf (حديث ضعيف)","Faḍāʾil al-Aʿmāl (فضائل الأعمال)"]$json$::jsonb),
-  ('arbaun-12', $json$["Nawāqiḍ al-Wuḍūʾ (نواقض الوضوء)","Qayʾ (قيء)","Ruʿāf (رعاف)","Madhy (مذي)","Binā (بناء)","Mursal (مرسل)"]$json$::jsonb)
+  ('arbaun-12', $json$["Nawāqiḍ al-Wuḍūʾ (نواقض الوضوء)","Qayʾ (قيء)","Ruʿāf (رعاف)","Madhy (مذي)","Binā (بناء)","Mursal (مرسل)"]$json$::jsonb),
+  ('arbaun-13', $json$["Nawāqiḍ al-Wuḍūʾ (نواقض الوضوء)","Mass al-Dhakar (مس الذكر)","Wuḍūʾ (وضوء)"]$json$::jsonb),
+  ('arbaun-14', $json$["Tayammum (تيمم)","Ḍarbatān (ضربتان)","Mirfaq (مرفق)"]$json$::jsonb),
+  ('arbaun-15', $json$["Adhān (أذان)","Iqāmah (إقامة)","Tarjīʿ (ترجيع)"]$json$::jsonb),
+  ('arbaun-16', $json$["Takbīr al-Taḥrīmah (تكبيرة التحريمة)","Rafʿ al-Yadayn (رفع اليدين)","Thanāʾ (ثناء)"]$json$::jsonb),
+  ('arbaun-17', $json$["Waḍʿ al-Yadayn (وضع اليدين)","Taḥt al-Surrah (تحت السرة)","Jarḥ Mubham (جرح مبهم)"]$json$::jsonb),
+  ('arbaun-18', $json$["Thanāʾ (ثناء)","Duʿāʾ al-Istiftāḥ (دعاء الاستفتاح)"]$json$::jsonb),
+  ('arbaun-19', $json$["Basmalah (بسملة)","Jahr (جهر)","Sūrat al-Fātiḥah (سورة الفاتحة)"]$json$::jsonb),
+  ('arbaun-20', $json$["Qirāʾah Khalf al-Imām (القراءة خلف الإمام)","Inṣāt (إنصات)","Muqtadī (مقتدي)"]$json$::jsonb),
+  ('arbaun-21', $json$["Qirāʾah Khalf al-Imām (القراءة خلف الإمام)","Muqtadī (مقتدي)","Tadlīs (تدليس)"]$json$::jsonb),
+  ('arbaun-22', $json$["Āmīn (آمين)","Jahr (جهر)","Ikhfāʾ (إخفاء)"]$json$::jsonb)
 ) as v (id, kw)
 where e.id = v.id and coalesce(jsonb_array_length(e.content -> 'keywords'), 0) = 0;
 alter table public.entries enable trigger entries_touch;
