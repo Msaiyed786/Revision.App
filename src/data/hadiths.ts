@@ -30,6 +30,7 @@ import { hadith13, hadith14, hadith15, hadith16, hadith17 } from './hadiths-13-1
 import { hadith18, hadith19, hadith20, hadith21, hadith22 } from './hadiths-18-22';
 import { hadith23, hadith24, hadith25, hadith26, hadith27 } from './hadiths-23-27';
 import { hadith28, hadith29, hadith30, hadith31, hadith32 } from './hadiths-28-32';
+import { hadith33, hadith34, hadith35, hadith36, hadith37, hadith38, hadith39, hadith40 } from './hadiths-33-40';
 
 export interface Hadith {
   id: number;
@@ -520,6 +521,15 @@ export const hadiths: Hadith[] = [
   hadith30,
   hadith31,
   hadith32,
+  // Batch 5 — sahw, duʿāʾ and dhikr after the prayer, the imām, ishrāq, fiqh
+  hadith33,
+  hadith34,
+  hadith35,
+  hadith36,
+  hadith37,
+  hadith38,
+  hadith39,
+  hadith40,
 ];
 
 export const COLLECTION = {

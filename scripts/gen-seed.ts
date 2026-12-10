@@ -79,6 +79,7 @@ const ARBAUN_BATCHES = [
   { from: 3, to: 12, file: 'arbaun_h3_h12.sql' },
   { from: 13, to: 22, file: 'arbaun_h13_h22.sql' },
   { from: 23, to: 32, file: 'arbaun_h23_h32.sql' },
+  { from: 33, to: 40, file: 'arbaun_h33_h40.sql' },
 ];
 for (const b of ARBAUN_BATCHES) {
   const batch = SEED_ENTRIES.filter((e) => e.kitabId === 'arbaun' && e.position >= b.from && e.position <= b.to);

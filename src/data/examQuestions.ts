@@ -629,6 +629,60 @@ const ARBAUN: ExamPrompt[] = [
       { id: 'c3', text: 'Ahmad, both views.', marks: 2 },
     ],
   },
+  {
+    id: 'bq19',
+    kind: 'custom',
+    label: 'Scenario',
+    prompt:
+      'In the third rakʿah of ʿAṣr, Bilal cannot remember whether he has prayed two or three rakʿahs. It often happens to him, but this time he has no stronger feeling either way. What should he do according to the Ḥanafīs, and how does he perform sajdat al-sahw?',
+    modelAnswer: [
+      'Since it happens often he acts on taḥarrī; with no preponderant view he builds on the lesser number (two) and completes.',
+      'He sits after what may be the third (in case it is the last) to avoid leaving a farḍ sitting.',
+      'Sajdat al-sahw after the tashahhud: one salām to the right, two sajdahs, tashahhud, ṣalawāt, salām (Ḥadīth 33).',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Taḥarrī / lesser number.', marks: 2 },
+      { id: 'c2', text: 'Sitting precaution.', marks: 2 },
+      { id: 'c3', text: 'Method after salām.', marks: 2 },
+    ],
+  },
+  {
+    id: 'bq20',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt:
+      'According to the Ḥanafīs, sajdat al-sahw is performed: (a) before the salām (b) after one salām (c) before for a deficiency, after for an addition (d) only in farḍ prayers',
+    modelAnswer: ['(b) — «ثُمَّ لِيُسَلِّمْ ثُمَّ يَسْجُدُ سَجْدَتَيْنِ» and «لِكُلِّ سَهْوٍ سَجْدَتَانِ بَعْدَ مَا يُسَلِّمُ» (Ḥadīth 33). (c) is the Mālikī view.'],
+    criteria: [{ id: 'c1', text: 'Chose (b) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq21',
+    kind: 'custom',
+    label: 'Multiple choice',
+    prompt:
+      'Who is most entitled to lead the prayer according to the Ḥanafīs, all else being equal? (a) the oldest (b) the best reciter (c) the most knowledgeable in the rulings of prayer (d) the most pious',
+    modelAnswer: ['(c) — then the best reciter, then the most pious, then the oldest. The Ḥanbalīs put the best reciter first.'],
+    criteria: [{ id: 'c1', text: 'Chose (c) with reason.', marks: 2 }],
+  },
+  {
+    id: 'bq22',
+    kind: 'comparative',
+    label: 'Long answer',
+    prompt:
+      'Using Ḥadīths 34, 35 and 38, discuss duʿāʾ and dhikr after the obligatory prayers: their ruling, raising the hands, and saying dhikr aloud.',
+    modelAnswer: [
+      'Duʿāʾ after the farḍ prayers is mustaḥabb — «وَدُبُرَ الصَّلَوَاتِ الْمَكْتُوبَاتِ» (al-Tirmidhī, ḥasan).',
+      'Raising the hands: Ḥadīth 35 (weak, for faḍāʾil) and the general sunnah of raising the hands in duʿāʾ.',
+      'Dhikr aloud: Ibn ʿAbbās knew the prayer ended by the takbīr (agreed upon); permissible if it disturbs no one and is free of show; al-Shāfiʿī read it as teaching.',
+      'Keep it short before a sunnah prayer.',
+    ],
+    criteria: [
+      { id: 'c1', text: 'Duʿāʾ ruling with proof.', marks: 3 },
+      { id: 'c2', text: 'Raising the hands.', marks: 2 },
+      { id: 'c3', text: 'Dhikr aloud and conditions.', marks: 3 },
+      { id: 'c4', text: 'Short before sunnah.', marks: 2 },
+    ],
+  },
 ];
 
 export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {

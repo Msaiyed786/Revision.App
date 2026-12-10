@@ -418,6 +418,44 @@ const ARBAUN: GlossaryGroup[] = [
       { term: 'Inshāʾ / Ḥikāyah', arabic: 'إِنْشَاءٌ / حِكَايَةٌ', meaning: 'Saying something as one’s own words / retelling it', note: 'The tashahhud is said as inshāʾ.', keyword: 'Inshāʾ (إنشاء)' },
     ],
   },
+  {
+    heading: 'Ḥadīths 33–35 — sahw and duʿāʾ after the prayer',
+    terms: [
+      { term: 'Sajdat al-Sahw', arabic: 'سَجْدَةُ السَّهْوِ', meaning: 'The two prostrations for a mistake in the prayer', note: 'Ḥanafī: after one salām.', keyword: 'Sajdat al-Sahw (سجدة السهو)' },
+      { term: 'Sahw', arabic: 'سَهْوٌ', meaning: 'Forgetfulness, an unintended mistake' },
+      { term: 'Shakk', arabic: 'شَكٌّ', meaning: 'Doubt — two possibilities equally likely', keyword: 'Shakk (شك)' },
+      { term: 'Taḥarrī', arabic: 'تَحَرٍّ', meaning: 'Seeking the most likely answer by one’s best judgment', note: '«فَلْيَتَحَرَّ الصَّوَابَ».', keyword: 'Taḥarrī (تحري)' },
+      { term: 'Dubur al-Ṣalāh', arabic: 'دُبُرُ الصَّلَاةِ', meaning: 'The end of / after the prayer', keyword: 'Dubur al-Ṣalāh (دبر الصلاة)' },
+      { term: 'Duʿāʾ baʿd al-Ṣalāh', arabic: 'الدُّعَاءُ بَعْدَ الصَّلَاةِ', meaning: 'Supplication after the prayer', note: 'A time when duʿāʾ is answered.', keyword: 'Duʿāʾ baʿd al-Ṣalāh (دعاء بعد الصلاة)' },
+      { term: 'Jawf al-Layl al-Ākhir', arabic: 'جَوْفُ اللَّيْلِ الْآخِرُ', meaning: 'The depth of the last part of the night' },
+      { term: 'Rafʿ al-Yadayn fī al-Duʿāʾ', arabic: 'رَفْعُ الْيَدَيْنِ فِي الدُّعَاءِ', meaning: 'Raising the hands in supplication', note: 'Distinct from raising them in the prayer.', keyword: 'Rafʿ al-Yadayn fī al-Duʿāʾ (رفع اليدين في الدعاء)' },
+      { term: 'Faḍāʾil al-Aʿmāl', arabic: 'فَضَائِلُ الْأَعْمَالِ', meaning: 'The virtues of deeds', note: 'A field where a weak ḥadīth may be acted on.', keyword: 'Faḍāʾil al-Aʿmāl (فضائل الأعمال)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 36–37 — the imām',
+    terms: [
+      { term: 'Imāmah', arabic: 'إِمَامَةٌ', meaning: 'Leading the prayer', keyword: 'Imāmah (إمامة)' },
+      { term: 'Iqtidāʾ', arabic: 'اقْتِدَاءٌ', meaning: 'Following an imām in prayer', keyword: 'Iqtidāʾ (اقتداء)' },
+      { term: 'Wafd', arabic: 'وَفْدٌ', meaning: 'A delegation', note: 'The imāms are “your delegation between you and your Lord”.' },
+      { term: 'Fāsiq', arabic: 'فَاسِقٌ', meaning: 'One who openly commits major sins', note: 'Ḥanafī: prayer behind him valid but makrūh.' },
+      { term: 'Mubtadiʿ', arabic: 'مُبْتَدِعٌ', meaning: 'One who holds an innovation in belief or practice' },
+      { term: 'Adab al-Qiblah', arabic: 'أَدَبُ الْقِبْلَةِ', meaning: 'Respect for the qiblah', note: 'No spitting towards it.', keyword: 'Adab al-Qiblah (أدب القبلة)' },
+    ],
+  },
+  {
+    heading: 'Ḥadīths 38–40 — dhikr, ishrāq and fiqh',
+    terms: [
+      { term: 'Dhikr', arabic: 'ذِكْرٌ', meaning: 'Remembrance of Allah', keyword: 'Dhikr (ذكر)' },
+      { term: 'Dhikr Jahrī / Khafī', arabic: 'ذِكْرٌ جَهْرِيٌّ / خَفِيٌّ', meaning: 'Dhikr said aloud / quietly', note: 'Loud dhikr permitted with conditions.', keyword: 'Dhikr Jahrī (ذكر جهري)' },
+      { term: 'Inqiḍāʾ', arabic: 'انْقِضَاءٌ', meaning: 'Completion, coming to an end' },
+      { term: 'Ishrāq', arabic: 'إِشْرَاقٌ', meaning: 'The two rakʿahs after sunrise', note: 'Reward like a complete ḥajj and ʿumrah.', keyword: 'Ishrāq (إشراق)' },
+      { term: 'Tāmmah', arabic: 'تَامَّةٌ', meaning: 'Complete' },
+      { term: 'Fiqh', arabic: 'فِقْهٌ', meaning: 'Understanding; the knowledge of practical rulings', keyword: 'Fiqh (فقه)' },
+      { term: 'Tafaqquh', arabic: 'تَفَقُّهٌ', meaning: 'Gaining understanding of the dīn', note: '«يُفَقِّهْهُ فِي الدِّينِ».', keyword: 'Tafaqquh (تفقه)' },
+      { term: 'Qāsim / Muʿṭī', arabic: 'قَاسِمٌ / مُعْطٍ', meaning: 'Distributor / Giver', note: '«إِنَّمَا أَنَا قَاسِمٌ وَاللَّهُ يُعْطِي».', keyword: 'Qāsim (قاسم)' },
+    ],
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryGroup[]> = {
