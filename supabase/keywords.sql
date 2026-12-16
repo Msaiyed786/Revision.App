@@ -89,7 +89,20 @@ from (values
   ('mantiq-23', $json$["Istiqrāʾ (استقراء)","Tamthīl (تمثیل)","ʿIllah (علت)"]$json$::jsonb),
   ('mantiq-24', $json$["Ṣināʿāt khams (صناعات خمس)","Burhān (برہان)","Limmī / Innī (لمی / انی)","Jadal (جدل)","Khiṭābah (خطابت)","Maqbūlah (مقبولہ)","Shiʿr (شعر)","Mukhayyalah (مخیلہ)","Safsaṭah (سفسطہ)"]$json$::jsonb),
   ('mantiq-25', $json$["Mughālaṭah (مغالطہ)","Fāsid al-māddah (فاسد المادہ)","Fāsid al-ṣūrah (فاسد الصورۃ)","Takrār al-ḥadd al-awsaṭ (تکرار حد اوسط)","Bi-l-quwwah / bi-l-fiʿl (بالقوۃ / بالفعل)","Bi-l-ʿaraḍ / bi-l-dhāt (بالعرض / بالذات)","Wājib / Mumkin / Muḥāl (واجب / ممکن / محال)","Maqdūr (مقدور)"]$json$::jsonb),
-  ('mantiq-26', $json$["Badīhī (بدیہی)","Naẓarī (نظری)","ʿAwāriḍ dhātiyyah (عوارض ذاتیہ)","Manṭiq (منطق)","Gharaḍ wa ghāyah (غرض و غایت)","Naẓar / Fikr (نظر / فکر)","Naẓīr (نظیر)","Miṣdāq (مصداق)"]$json$::jsonb)
+  ('mantiq-26', $json$["Badīhī (بدیہی)","Naẓarī (نظری)","ʿAwāriḍ dhātiyyah (عوارض ذاتیہ)","Manṭiq (منطق)","Gharaḍ wa ghāyah (غرض و غایت)","Naẓar / Fikr (نظر / فکر)","Naẓīr (نظیر)","Miṣdāq (مصداق)"]$json$::jsonb),
+  ('balaghah-1', $json$["Balāghah (البلاغة)","Iṭnāb (الإطناب)","Ījāz (الإيجاز)"]$json$::jsonb),
+  ('balaghah-2', $json$["Faṣāḥah (الفصاحة)","Tanāfur al-ḥurūf (تنافر الحروف)","Mukhālafat al-qiyās (مخالفة القياس)","Gharābah (الغرابة)"]$json$::jsonb),
+  ('balaghah-3', $json$["Tanāfur al-kalimāt (تنافر الكلمات)","Ḍaʿf al-taʾlīf (ضعف التأليف)","Taʿqīd (التعقيد)","Taʿqīd lafẓī (تعقيداً لفظيًّا)","Taʿqīd maʿnawī (تعقيداً معنويًّا)"]$json$::jsonb),
+  ('balaghah-4', $json$["Malakah (ملكة)","Ḥāl / Maqām (الحال / المقام)","Muqtaḍā / al-Iʿtibār al-munāsib (المقتضى / الاعتبار المناسب)","Dhawq (الذوق)"]$json$::jsonb),
+  ('balaghah-5', $json$["Muqtaḍā al-ḥāl (مقتضى الحال)","Mabnī lil-majhūl / lil-maʿlūm (مبنيّ للمجهول / مبنيّ للمعلوم)","ʿIlm al-Maʿānī (علم المعاني)","Muqtaḍayāt al-aḥwāl (مقتضيات الأحوال)"]$json$::jsonb),
+  ('balaghah-6', $json$["Khabar (الخبر)","Inshāʾ (الإنشاء)","Ṣidq / kidhb al-khabar (صدق الخبر / كذبه)","Musnad ilayh (مسنداً إليه)","Musnad (مسنداً)"]$json$::jsonb),
+  ('balaghah-7', $json$["Fāʾidat al-khabar (فائدة الخبر)","Lāzim al-fāʾidah (لازم الفائدة)"]$json$::jsonb),
+  ('balaghah-8', $json$["Ibtidāʾī (ابتدائيًّا)","Ṭalabī (طلبيًّا)","Inkārī (إنكاريًّا)","Ṭalabī (inshāʾ) (الطلبيّ)"]$json$::jsonb),
+  ('balaghah-9', $json$["Ghayr ṭalabī (غير الطلبيّ)","Amr (الأمر)","Nahy (النهي)","Istifhām (الاستفهام)","Tamannī (التمنّي)","Nidāʾ (النداء)"]$json$::jsonb),
+  ('balaghah-11', $json$["Taṣawwur (التصوّر)","Taṣdīq (التصديق)","Muʿādil (معادل)","Muttaṣilah / munqaṭiʿah (متّصلة / منقطعة)","Hal basīṭah (بسيطةً)","Hal murakkabah (مركبةً)"]$json$::jsonb),
+  ('balaghah-14', $json$["Tarajjī (ترجّياً)"]$json$::jsonb),
+  ('balaghah-16', $json$["Dhikr (الذكر)","Ḥadhf (الحذف)","Dāʿī (pl. dawāʿī) (دواعي)","Qarīna (القرينة)","Taqrīr (التقرير)","Īḍāḥ (الإيضاح)","Taʿrīḍ (التعريض)","Tasjīl (التسجيل)"]$json$::jsonb),
+  ('balaghah-17', $json$["Taʿmīm bi-ikhtiṣār (التعميم باختصار)","Tanzīl al-mutaʿaddī manzilat al-lāzim (تنزيل المتعدّي منزلة اللازم)","Nāʾib al-fāʿil (نائب الفاعل)"]$json$::jsonb)
 ) as v (id, kw)
 where e.id = v.id and coalesce(jsonb_array_length(e.content -> 'keywords'), 0) = 0;
 alter table public.entries enable trigger entries_touch;

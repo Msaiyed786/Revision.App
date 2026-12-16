@@ -11,6 +11,7 @@
 
 import type { ExamPrompt } from './schema';
 import { MANTIQ_PAPER } from './mantiq-extra';
+import { BALAGHAH_PAPER } from './balaghah-extra';
 
 export const paperEntryId = (kitabId: string) => `${kitabId}~paper`;
 
@@ -691,4 +692,5 @@ export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {
   shashi: SHASHI,
   arbaun: ARBAUN,
   mantiq: MANTIQ_PAPER,
+  balaghah: BALAGHAH_PAPER,
 };

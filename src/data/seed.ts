@@ -3,6 +3,7 @@ import { hadiths, type Hadith } from './hadiths';
 import { QUDURI_ENTRIES } from './quduri';
 import { SHASHI_ENTRIES } from './shashi';
 import { MANTIQ_ENTRIES } from './mantiq';
+import { BALAGHAH_ENTRIES } from './balaghah';
 
 /**
  * Bundled content, used in guest/offline mode and as the source for
@@ -36,5 +37,6 @@ export const SEED_ENTRIES: Entry[] = [
   ...SHASHI_ENTRIES,
   ...hadiths.map((h) => hadithToEntry(h, 'arbaun')),
   ...MANTIQ_ENTRIES,
+  ...BALAGHAH_ENTRIES,
   // muwatta: no sample entries yet — add through the Admin Studio or here.
 ];
