@@ -92,7 +92,7 @@ export const KITABS: Kitab[] = [
     subject: 'Balāghah',
     tabStyle: 'rules',
     entryLabel: 'Section',
-    examDate: '2026-12-15',
+    examDate: '2026-12-16',
     pages: 'Pages 12–28',
     syllabus: 'Muqaddimah (p. 12) to al-Bāb al-Thānī fī al-Dhikr wa al-Ḥadhf (p. 28)',
     examFormat: ['Combined'],
