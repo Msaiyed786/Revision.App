@@ -7,7 +7,7 @@ insert into public.kitabs (id, title, title_ar, subject, tab_style, entry_label,
   ('arbaun', 'al-Arbaʿūn al-Ḥanafiyyah', 'الْأَرْبَعُونَ الْحَنَفِيَّةُ', 'Ḥadīth', 'madhhab', 'Ḥadīth', '2026-12-11', 'Complete', 'Beginning to end', array['Written']::text[], 3),
   ('mishkat', 'Mishkāt al-Maṣābīḥ', 'مِشْكَاةُ الْمَصَابِيحِ', 'Ḥadīth', 'madhhab', 'Ḥadīth', '2026-12-14', 'Pages 10–12', 'Page 10 to page 12', array['Oral', 'Combined']::text[], 4),
   ('muwatta', 'Muwaṭṭaʾ Imām Muḥammad', 'مُوَطَّأُ الْإِمَامِ مُحَمَّدٍ', 'Ḥadīth', 'madhhab', 'Ḥadīth', '2026-12-14', 'Pages 41–46', 'Waqt al-Ṣalāh (p. 41) to Bāb Ibtidāʾ al-Wuḍūʾ (p. 46)', array['Oral', 'Combined']::text[], 5),
-  ('mantiq', 'Jawāhir al-Manṭiq', 'جَوَاهِرُ الْمَنْطِقِ', 'Manṭiq', 'rules', 'Chapter', '2026-12-15', 'Pages 4–41', 'Page 4 to page 41', array['Combined']::text[], 6),
+  ('mantiq', 'Jawāhir al-Manṭiq', 'جَوَاهِرُ الْمَنْطِقِ', 'Manṭiq', 'rules', 'Chapter', '2026-12-16', 'Pages 4–41', 'Page 4 to page 41', array['Combined']::text[], 6),
   ('balaghah', 'Durūs al-Balāghah', 'دُرُوسُ الْبَلَاغَةِ', 'Balāghah', 'rules', 'Section', '2026-12-15', 'Pages 12–28', 'Muqaddimah (p. 12) to al-Bāb al-Thānī fī al-Dhikr wa al-Ḥadhf (p. 28)', array['Combined']::text[], 7),
   ('madinah3', 'Madinah Arabic Book 3', 'دُرُوسُ اللُّغَةِ الْعَرَبِيَّةِ — الْجُزْءُ الثَّالِثُ', 'Arabic', 'rules', 'Lesson', '2026-12-17', 'Pages 5–40', 'Lesson 1 (p. 5) to end of Lesson 3 (p. 40)', array['Oral', 'Combined']::text[], 8),
   ('sarf', 'Imdād al-Ṣarf', 'إِمْدَادُ الصَّرْفِ', 'Ṣarf', 'rules', 'Lesson', '2026-12-17', 'Pages 203–213', 'Lesson 7, Khawāṣṣ al-Abwāb (p. 203) to Lesson 9, Ism al-Taṣghīr (p. 213) — book completed', array['Oral', 'Combined']::text[], 9)

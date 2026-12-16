@@ -79,7 +79,7 @@ export const KITABS: Kitab[] = [
     subject: 'Manṭiq',
     tabStyle: 'rules',
     entryLabel: 'Chapter',
-    examDate: '2026-12-15',
+    examDate: '2026-12-16',
     pages: 'Pages 4–41',
     syllabus: 'Page 4 to page 41',
     examFormat: ['Combined'],

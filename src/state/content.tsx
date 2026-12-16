@@ -56,6 +56,8 @@ interface KitabRow {
   position: number;
 }
 
+const laterDate = (a: string, b?: string) => (b && b > a ? b : a);
+
 const kitabFromRow = (r: KitabRow): Kitab => ({
   id: r.id,
   title: r.title,
@@ -63,7 +65,8 @@ const kitabFromRow = (r: KitabRow): Kitab => ({
   subject: r.subject,
   tabStyle: r.tab_style,
   entryLabel: r.entry_label,
-  examDate: r.exam_date,
+  // A rescheduled (later) date shipped in the code wins over an older one stored in Supabase.
+  examDate: laterDate(r.exam_date, KITABS.find((k) => k.id === r.id)?.examDate),
   pages: r.pages,
   syllabus: r.syllabus,
   examFormat: r.exam_format ?? [],
