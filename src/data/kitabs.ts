@@ -78,7 +78,7 @@ export const KITABS: Kitab[] = [
     titleArabic: 'جَوَاهِرُ الْمَنْطِقِ',
     subject: 'Manṭiq',
     tabStyle: 'rules',
-    entryLabel: 'Section',
+    entryLabel: 'Chapter',
     examDate: '2026-12-15',
     pages: 'Pages 4–41',
     syllabus: 'Page 4 to page 41',

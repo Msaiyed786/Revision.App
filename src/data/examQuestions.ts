@@ -10,6 +10,7 @@
    ========================================================================== */
 
 import type { ExamPrompt } from './schema';
+import { MANTIQ_PAPER } from './mantiq-extra';
 
 export const paperEntryId = (kitabId: string) => `${kitabId}~paper`;
 
@@ -689,4 +690,5 @@ export const BOOK_QUESTIONS: Record<string, ExamPrompt[]> = {
   quduri: QUDURI,
   shashi: SHASHI,
   arbaun: ARBAUN,
+  mantiq: MANTIQ_PAPER,
 };

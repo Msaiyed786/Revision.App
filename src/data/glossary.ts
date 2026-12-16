@@ -9,6 +9,8 @@
    Books with no notes yet have no glossary; add one here when notes arrive.
    ========================================================================== */
 
+import { MANTIQ_GLOSSARY } from './mantiq-extra';
+
 export interface GlossaryTerm {
   /** Transliteration, e.g. Kafāʾah. */
   term: string;
@@ -462,6 +464,7 @@ export const GLOSSARY: Record<string, GlossaryGroup[]> = {
   quduri: QUDURI,
   shashi: SHASHI,
   arbaun: ARBAUN,
+  mantiq: MANTIQ_GLOSSARY,
 };
 
 export const glossaryCount = (kitabId: string) => (GLOSSARY[kitabId] ?? []).reduce((n, g) => n + g.terms.length, 0);
