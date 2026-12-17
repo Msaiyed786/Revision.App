@@ -339,7 +339,16 @@ const SARF_LIST: Entry[] = [
 ];
 
 /** Lesson 7, its gardāns, Lesson 8, Lesson 9 — numbered in that order. */
-export const SARF_ENTRIES: Entry[] = SARF_LIST.map((e, i) => ({ ...e, position: i + 1 }));
+export const SARF_ENTRIES: Entry[] = SARF_LIST.map((e, i) => ({
+  ...e,
+  position: i + 1,
+  // Ṣarf has no Arabic text to read: lessons are explanation + rules; only the gardāns section keeps its cards.
+  arabic: '',
+  translation: '',
+  translationRounds: [],
+  reading: e.id === 'sarf-4' ? e.reading : [],
+  rules: e.rules && { ...e.rules, examples: [] },
+}));
 
 /* Exam Prep → Key terms */
 export const SARF_GLOSSARY: GlossaryGroup[] = SARF_ENTRIES.filter((e) => e.rules?.definitions.length).map((e) => ({

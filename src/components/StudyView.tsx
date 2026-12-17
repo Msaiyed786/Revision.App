@@ -92,7 +92,7 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
         <section className="block">
           <h2 className="h2">{hasReading ? 'Understand it first' : 'Explanation & notes'}</h2>
           {entry.explanation.map((s, i) => (
-            <details key={s.heading + i} className="fold" open={hasReading || i === 0}>
+            <details key={s.heading + i} className="fold" open={hasReading || !entry.arabic || i === 0}>
               <summary>{s.heading}</summary>
               <ul className="points">
                 {s.points.map((p, j) => (
