@@ -36,6 +36,11 @@ export interface Spec {
   /** Extra oral questions (exercise answers, rule questions). */
   qa?: QA[];
   rounds?: TranslationRound[];
+  /** Book id and prompt-id prefix (default Madinah Book 3: 'madinah3', 'md'). */
+  kitab?: string;
+  idp?: string;
+  /** Category heading in the contents list. */
+  section?: string;
 }
 
 const pick = (len: number, max = 4): number[] => {
@@ -53,7 +58,7 @@ export function build(s: Spec): Entry {
     const l = s.reading[i];
     if (!l) continue;
     exam.push({
-      id: `md${s.n}-p${++k}`,
+      id: `${s.idp ?? 'md'}${s.n}-p${++k}`,
       kind: 'oral',
       label: 'Read & translate',
       prompt: `Read aloud with full ḥarakāt, then translate: ${stripHarakat(line(l))}`,
@@ -67,7 +72,7 @@ export function build(s: Spec): Entry {
   }
   for (const x of s.qa ?? []) {
     exam.push({
-      id: `md${s.n}-p${++k}`,
+      id: `${s.idp ?? 'md'}${s.n}-p${++k}`,
       kind: 'oral',
       label: 'Oral question',
       prompt: x.q,
@@ -85,8 +90,9 @@ export function build(s: Spec): Entry {
       .slice(0, 8)
       .map((l) => ({ arabic: l.arabic, english: l.english, note: l.why!.join(' · ') }));
   return {
-    id: `madinah3-${s.n}`,
-    kitabId: 'madinah3',
+    id: `${s.kitab ?? 'madinah3'}-${s.n}`,
+    kitabId: s.kitab ?? 'madinah3',
+    ...(s.section ? { section: s.section } : {}),
     position: s.n,
     title: s.title,
     titleArabic: s.titleArabic,
