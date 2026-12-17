@@ -148,6 +148,23 @@ export interface TranslationRound {
   note?: string;
 }
 
+/* ---------------- Reading drill (Arabic language books) ---------------- */
+
+/**
+ * One line to read aloud with full ḥarakāt, for oral exams. Shown as a card:
+ * the voweled Arabic, its translation, and why each ending is what it is.
+ */
+export interface ReadingLine {
+  arabic: string;
+  english: string;
+  /** Who says it, in a dialogue lesson, e.g. الْمُدَرِّسُ. */
+  speaker?: string;
+  /** Why the ḥarakāt are as they are: word — its iʿrāb and sign. */
+  why?: string[];
+  /** Words worth learning: word — meaning. */
+  vocab?: string[];
+}
+
 /* ---------------- Entry & Kitab ---------------- */
 
 /** Everything about an entry except its identity — stored as jsonb in Supabase. */
@@ -173,6 +190,8 @@ export interface EntryContent {
   madhhab?: MadhhabTabs;
   /** Balāghah, Arabic and Ṣarf books. */
   rules?: RuleTabs;
+  /** Line-by-line reading drill with ḥarakāt explained (Arabic books). */
+  reading?: ReadingLine[];
   examPaper: ExamPrompt[];
   translationRounds: TranslationRound[];
 }

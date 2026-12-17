@@ -3194,3 +3194,65 @@ code {
     transition: none;
   }
 }
+
+/* Reading drill (Madinah Arabic) */
+.rd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rd-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.rd-line {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sunk);
+}
+.rd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rd-n {
+  font: 600 12px/1 var(--f-ui);
+  color: var(--gold);
+}
+.rd-speaker {
+  font-size: 17px;
+  color: var(--gold);
+}
+.rd-ar {
+  font-size: 26px;
+  line-height: 2.1;
+  margin: 2px 0 4px;
+}
+.rd-en {
+  font-size: 16px;
+}
+.rd-reveal {
+  font-size: 14px;
+}
+.rd-why {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.rd-why summary {
+  cursor: pointer;
+  font: 600 13px/1.4 var(--f-ui);
+  color: var(--emerald, var(--gold));
+}
+.rd-why .points {
+  margin-top: 6px;
+}
+.rd-vocab {
+  margin-top: 6px;
+  font: 13px/1.5 var(--f-ui);
+  color: var(--ink-2, inherit);
+}

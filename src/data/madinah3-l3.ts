@@ -1,0 +1,332 @@
+/* Madinah Arabic Book 3 — Lesson 3: the passive verb and nāʾib al-fāʿil (pp. 28–40) */
+
+import type { Entry } from './schema';
+import { build, D, L, round } from './madinah3-build';
+
+const T3 = 'Lesson 3 · Dialogue';
+const T3E = 'Lesson 3 · Exercises';
+const M = 'الْمُدَرِّسُ';
+const PASSIVE = ['al-Majhūl (المبني للمجهول)', 'Nāʾib al-fāʿil (نائب الفاعل)'];
+
+export const MADINAH_L3: Entry[] = [
+  build({
+    n: 25,
+    title: 'Dialogue (1): why were you late?',
+    titleArabic: 'الدَّرْسُ الثَّالِثُ — الْحِوَارُ (١)',
+    topic: T3,
+    pageRef: 'p. 28',
+    keywords: PASSIVE,
+    reading: [
+      D(M, 'لِمَ تَأَخَّرْتُمْ يَا إِخْوَانُ؟', 'Why are you late, brothers?', ['لِمَ — short for لِمَا (“why”).']),
+      D('الزُّبَيْرُ', 'كُنَّا فِي الْمَكْتَبَةِ، وَمَا سَمِعْنَا صَوْتَ الْجَرَسِ.', 'We were in the library, and we did not hear the sound of the bell.', ['صَوْتَ — object, fatḥah.']),
+      D(M, 'هَلِ الْمَكْتَبَةُ مَفْتُوحَةٌ الْآنَ؟ مَتَى فُتِحَتْ؟', 'Is the library open now? When was it opened?', ['فُتِحَتْ — passive past: ḍammah on the first letter, kasrah before the last (fuʿila). Its nāʾib fāʿil is the hidden هِيَ (the library).']),
+      D('الزُّبَيْرُ', 'فُتِحَتْ قَبْلَ أُسْبُوعٍ. وَيُفْتَحُ الْمَكْتَبُ السَّاعَةَ السَّادِسَةَ إِلَّا رُبُعًا صَبَاحًا.', 'It was opened a week ago. And it opens (lit. is opened) at a quarter to six in the morning.', [
+        'يُفْتَحُ — passive present: ḍammah on the first letter, fatḥah before the last (yufʿalu).',
+        'السَّاعَةَ — ẓarf, fatḥah; السَّادِسَةَ — its adjective. رُبُعًا — after إِلَّا, fatḥah. صَبَاحًا — ẓarf.',
+      ]),
+      D('جَابِرٌ', 'سُرِقَ كِتَابِي أَمْسِ.', 'My book was stolen yesterday.', ['سُرِقَ — passive of سَرَقَ. كِتَابِي — nāʾib fāʿil: marfūʿ (implied ḍammah, because of the yāʾ).']),
+      D(M, 'أَيْنَ سُرِقَ؟', 'Where was it stolen?'),
+      D('جَابِرٌ', 'سُرِقَ فِي الْمَطْعَمِ، وَسُرِقَتْ مَعَهُ أَشْيَاءُ أُخَرُ.', 'It was stolen in the restaurant, and other things were stolen with it.', ['أَشْيَاءُ — nāʾib fāʿil, ḍammah without tanwīn (mamnūʿ). أُخَرُ — its adjective, also mamnūʿ (Exercise 15).']),
+      D(M, 'عَوَّضَكَ اللّٰهُ مِنْهَا خَيْرًا.', 'May Allah give you something better in their place.', ['عَوَّضَكَ — a past verb used as a prayer. خَيْرًا — second object.']),
+      D(M, 'هَلْ تَعْرِفُونَ مَتَى وُلِدَ النَّبِيُّ ﷺ؟', 'Do you know when the Prophet ﷺ was born?', ['وُلِدَ — passive (wulida). النَّبِيُّ — nāʾib fāʿil, ḍammah.']),
+      D('إِدْرِيسُ', 'وُلِدَ فِي شَهْرِ رَبِيعٍ الْأَوَّلِ.', 'He was born in the month of Rabīʿ al-Awwal.', ['رَبِيعٍ — muḍāf ilayh; الْأَوَّلِ — its adjective, kasrah.']),
+      D(M, 'وَفِي أَيِّ عَامٍ وُلِدَ؟', 'And in which year was he born?'),
+      D('إِدْرِيسُ', 'مَا أَدْرِي.', 'I don’t know.', ['أَدْرِي — marfūʿ, implied ḍammah on the yāʾ.']),
+      D(M, 'أَلَمْ تَدْرُسُوا هٰذَا فِي السِّيرَةِ؟', 'Didn’t you study this in the Sīrah?', ['تَدْرُسُوا — majzūm by لَمْ: the nūn drops.']),
+    ],
+    rule: [{ heading: 'Passive vowels', points: ['Past: ḍammah on the first letter, kasrah before the last — فُتِحَ، سُرِقَ، وُلِدَ.', 'Present: ḍammah on the prefix, fatḥah before the last — يُفْتَحُ.', 'The doer is not mentioned; the object becomes nāʾib al-fāʿil and is marfūʿ.'] }],
+    drill: [3, 4, 6, 8],
+    rounds: [
+      round('t1', [['سُرِقَ', 'was stolen'], ['كِتَابِي', 'my book'], ['أَمْسِ', 'yesterday']], 'bac', ['stole', 'my books'], 'Passive: “my book was stolen”, with no thief named.'),
+      round('t2', [['مَتَى', 'when'], ['وُلِدَ', 'was … born'], ['النَّبِيُّ ﷺ', 'the Prophet ﷺ']], 'acb', ['gave birth', 'is born'], 'وُلِدَ is passive past: “was born”.'),
+    ],
+  }),
+
+  build({
+    n: 26,
+    title: 'Dialogue (2): dates, and the rule of the passive',
+    titleArabic: 'الْحِوَارُ (٢): الْمَبْنِيُّ لِلْمَعْلُومِ وَالْمَبْنِيُّ لِلْمَجْهُولِ',
+    topic: T3,
+    pageRef: 'p. 29',
+    keywords: PASSIVE,
+    reading: [
+      D('إِدْرِيسُ', 'بَلَى دَرَسْنَاهُ، وَلٰكِنَّنِي نَسِيتُ.', 'Yes, we did study it, but I forgot.', ['بَلَى — “yes” in answer to a negative question.']),
+      D(M, 'وُلِدَ ﷺ عَامَ سَبْعِينَ وَخَمْسِمِائَةٍ لِلْمِيلَادِ (٥٧٠ م).', 'He ﷺ was born in the year 570 CE.', ['عَامَ — ẓarf, fatḥah. سَبْعِينَ — muḍāf ilayh, yāʾ. خَمْسِمِائَةٍ — joined to it, kasrah: “khamsimiʾatin”.', 'Arabic says the smaller part first: “seventy and five hundred”.']),
+      D('أَحْمَدُ', 'وَأَنَا وُلِدْتُ عَامَ خَمْسَةٍ وَثَمَانِينَ وَثَلَاثِمِائَةٍ وَأَلْفٍ (١٣٨٥ هـ).', 'And I was born in the year 1385 AH.', ['Read from the smallest: five, eighty, three hundred, a thousand.']),
+      D('الْحَسَنُ', 'وَأَنَا وُلِدْتُ عَامَ سَبْعَةٍ وَسِتِّينَ وَتِسْعِمِائَةٍ وَأَلْفٍ (١٩٦٧ م).', 'And I was born in the year 1967 CE.'),
+      D(M, 'أَيْنَ وُلِدْتَ؟', 'Where were you born?', ['وُلِدْتَ — passive past with “you”: “wulidta”.']),
+      D('الْحَسَنُ', 'وُلِدْتُ فِي بَاكِسْتَانَ.', 'I was born in Pakistan.', ['بَاكِسْتَانَ — majrūr with fatḥah (foreign name ending in -ān: mamnūʿ).']),
+      D(M, 'اسْمَعُوا الْآنَ: الْفِعْلُ نَوْعَانِ: مَبْنِيٌّ لِلْمَعْلُومِ وَمَبْنِيٌّ لِلْمَجْهُولِ.', 'Listen now: verbs are of two kinds: active (mabnī lil-maʿlūm) and passive (mabnī lil-majhūl).'),
+      D(M, 'مِثَالُ الْأَوَّلِ: «قَتَلَ الْجُنْدِيُّ الْجَاسُوسَ». وَمِثَالُ الثَّانِي: «قُتِلَ الْجَاسُوسُ».', 'An example of the first: “The soldier killed the spy.” And of the second: “The spy was killed.”', [
+        'قَتَلَ الْجُنْدِيُّ الْجَاسُوسَ — doer marfūʿ, object manṣūb.',
+        'قُتِلَ الْجَاسُوسُ — the doer is dropped; the object (الْجَاسُوسُ) takes its place and becomes marfūʿ.',
+      ], ['جُنْدِيٌّ — soldier', 'جَاسُوسٌ ج جَوَاسِيسُ — spy']),
+      D(M, 'وَيُسَمَّى «الْجَاسُوسُ» فِي الْجُمْلَةِ الثَّانِيَةِ نَائِبَ الْفَاعِلِ، وَهُوَ مَرْفُوعٌ.', '“The spy” in the second sentence is called nāʾib al-fāʿil (deputy of the doer), and it is marfūʿ.', ['يُسَمَّى — passive present. نَائِبَ — second object of يُسَمَّى, fatḥah.']),
+      D(M, 'وَمِنَ الْمُضَارِعِ: «يَسْمَعُ النَّاسُ الْأَذَانَ بِوُضُوحٍ» ← «يُسْمَعُ الْأَذَانُ بِوُضُوحٍ».', 'From the present: “People hear the adhān clearly” → “The adhān is heard clearly.”', ['الْأَذَانَ (object, fatḥah) → الْأَذَانُ (nāʾib fāʿil, ḍammah).']),
+      D(M, 'ابْنِ الْفِعْلَ لِلْمَجْهُولِ: فِي الْمَاضِي يُضَمُّ أَوَّلُهُ وَيُكْسَرُ مَا قَبْلَ آخِرِهِ، وَفِي الْمُضَارِعِ يُضَمُّ أَوَّلُهُ وَيُفْتَحُ مَا قَبْلَ آخِرِهِ.', 'Make the verb passive: in the past the first letter takes ḍammah and the one before the last takes kasrah; in the present the first letter takes ḍammah and the one before the last takes fatḥah.', ['ابْنِ — imperative of بَنَى (final yāʾ drops). يُضَمُّ / يُكْسَرُ / يُفْتَحُ — passive presents themselves.']),
+    ],
+    rule: [{ heading: 'Active → passive', points: ['Drop the doer; the object becomes nāʾib al-fāʿil (marfūʿ).', 'Past fuʿila: كَتَبَ ← كُتِبَ. Present yufʿalu: يَكْتُبُ ← يُكْتَبُ.', 'Years: smallest unit first — خَمْسَةٍ وَثَمَانِينَ وَثَلَاثِمِائَةٍ وَأَلْفٍ = 1385.'] }],
+    defs: [
+      { term: 'Mabnī lil-maʿlūm', termArabic: 'الْمَبْنِيُّ لِلْمَعْلُومِ', definition: 'The active verb, whose doer is mentioned: قَتَلَ الْجُنْدِيُّ الْجَاسُوسَ.' },
+      { term: 'Mabnī lil-majhūl', termArabic: 'الْمَبْنِيُّ لِلْمَجْهُولِ', definition: 'The passive verb, whose doer is not mentioned: قُتِلَ الْجَاسُوسُ.' },
+      { term: 'Nāʾib al-fāʿil', termArabic: 'نَائِبُ الْفَاعِلِ', definition: 'The noun that takes the doer’s place after a passive verb; it is marfūʿ.' },
+    ],
+    drill: [1, 2, 7, 9],
+    qa: [{ q: 'كَيْفَ يُبْنَى الْفِعْلُ الْمَاضِي لِلْمَجْهُولِ؟', a: ['يُضَمُّ أَوَّلُهُ وَيُكْسَرُ مَا قَبْلَ آخِرِهِ، نَحْوُ: كُتِبَ، فُتِحَ، سُرِقَ.'] }],
+    rounds: [
+      round('t1', [['قُتِلَ', 'was killed'], ['الْجَاسُوسُ', 'the spy']], 'ba', ['killed', 'the spies'], 'Passive: put the nāʾib fāʿil first in English.'),
+    ],
+  }),
+
+  build({
+    n: 27,
+    title: 'Dialogue (3): students’ examples of the passive',
+    titleArabic: 'الْحِوَارُ (٣)',
+    topic: T3,
+    pageRef: 'pp. 30–31',
+    keywords: PASSIVE,
+    reading: [
+      D(M, 'هَاتُوا أَمْثِلَةً لِلْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ.', 'Give examples of the passive verb.', ['هَاتُوا — imperative plural. أَمْثِلَةً — object.']),
+      D('الْحُسَيْنُ', 'خُلِقَ الْإِنْسَانُ مِنْ طِينٍ.', 'Man was created from clay.', ['خُلِقَ — passive; الْإِنْسَانُ — nāʾib fāʿil, ḍammah.'], ['طِينٌ — clay']),
+      D('أَيُّوبُ', 'قُتِلَ عُمَرُ رَضِيَ اللّٰهُ عَنْهُ وَهُوَ يُصَلِّي.', 'ʿUmar (may Allah be pleased with him) was killed while he was praying.', ['عُمَرُ — nāʾib fāʿil, ḍammah, no tanwīn (fuʿal pattern name). وَهُوَ يُصَلِّي — wāw al-ḥāl.']),
+      D('يُونُسُ', 'يُقْتَلُ آلَافٌ مِنَ النَّاسِ فِي الْحُرُوبِ.', 'Thousands of people are killed in wars.', ['يُقْتَلُ — passive present (yuqtalu). آلَافٌ — nāʾib fāʿil.'], ['حَرْبٌ ج حُرُوبٌ — war (feminine)']),
+      D('مُعَاوِيَةُ', 'تُقْرَأُ سُورَةُ الْفَاتِحَةِ فِي كُلِّ رَكْعَةٍ.', 'Sūrat al-Fātiḥah is recited in every rakʿah.', ['تُقْرَأُ — feminine because the nāʾib fāʿil سُورَةُ is feminine.']),
+      D('عُبَيْدُ اللّٰهِ', 'قَالَ تَعَالَى: ﴿وَالَّذِينَ يَدْعُونَ مِنْ دُونِ اللّٰهِ لَا يَخْلُقُونَ شَيْئًا وَهُمْ يُخْلَقُونَ﴾ [النحل: ٢٠].', 'Allah the Exalted said: “Those whom they call upon besides Allah create nothing, and they themselves are created.” (al-Naḥl 20)', ['يَخْلُقُونَ — active (yakhluqūna); يُخْلَقُونَ — passive (yukhlaqūna). The wāw is the nāʾib fāʿil.']),
+      D('جَابِرٌ', 'قَالَ رَسُولُ اللّٰهِ ﷺ: «لَا يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ». مُتَّفَقٌ عَلَيْهِ.', 'The Messenger of Allah ﷺ said: “A believer is not stung from the same hole twice.” (Agreed upon.)', ['يُلْدَغُ — passive present; الْمُؤْمِنُ — nāʾib fāʿil. مَرَّتَيْنِ — dual, manṣūb (yāʾ).'], ['لَدَغَ يَلْدَغُ — to sting', 'جُحْرٌ ج جِحَرَةٌ — hole']),
+      D(M, 'أَحْسَنْتُمْ… أَرَنَّ الْجَرَسُ؟', 'Well done… Has the bell rung?', ['أَ + رَنَّ: the hamzah is a question.']),
+      D('الزُّبَيْرُ', 'لَا يُسْمَعُ صَوْتُ الْجَرَسِ هُنَا. هُوَ مُعَطَّلٌ مُنْذُ أُسْبُوعَيْنِ أَوْ أَكْثَرَ.', 'The sound of the bell can’t be heard here. It has been out of order for two weeks or more.', ['صَوْتُ — nāʾib fāʿil, ḍammah. أُسْبُوعَيْنِ — majrūr dual (yāʾ). أَكْثَرَ — majrūr with fatḥah (afʿal: mamnūʿ).'], ['مُعَطَّلٌ — out of order']),
+    ],
+    drill: [2, 4, 5, 6],
+    rounds: [
+      round('t1', [['لَا يُلْدَغُ', 'is not stung'], ['الْمُؤْمِنُ', 'a believer'], ['مِنْ جُحْرٍ وَاحِدٍ', 'from the same hole'], ['مَرَّتَيْنِ', 'twice']], 'bacd', ['does not sting', 'two holes'], 'Passive: the believer is the one stung.'),
+    ],
+  }),
+
+  build({
+    n: 28,
+    title: 'Exercise 1: answer the questions',
+    titleArabic: 'تَمْرِينٌ (١): أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ',
+    topic: T3E,
+    pageRef: 'p. 31',
+    reading: [
+      D('سُؤَالٌ', '(١) لِمَ تَأَخَّرَ الطُّلَّابُ؟', '(1) Why were the students late?'),
+      D('جَوَابٌ', 'تَأَخَّرُوا لِأَنَّهُمْ كَانُوا فِي الْمَكْتَبَةِ وَمَا سَمِعُوا صَوْتَ الْجَرَسِ.', 'They were late because they were in the library and did not hear the bell.'),
+      D('سُؤَالٌ', '(٢) مَتَى يُفْتَحُ الْمَكْتَبُ؟', '(2) When does the office open?'),
+      D('جَوَابٌ', 'يُفْتَحُ السَّاعَةَ السَّادِسَةَ إِلَّا رُبُعًا صَبَاحًا.', 'It opens at a quarter to six in the morning.'),
+      D('سُؤَالٌ', '(٣) مَاذَا سُرِقَ مِنْ جَابِرٍ؟', '(3) What was stolen from Jābir?'),
+      D('جَوَابٌ', 'سُرِقَ كِتَابُهُ وَأَشْيَاءُ أُخَرُ.', 'His book and other things were stolen.', ['كِتَابُهُ — nāʾib fāʿil, ḍammah; أَشْيَاءُ أُخَرُ — joined, ḍammah, no tanwīn.']),
+      D('سُؤَالٌ', '(٤) مَتَى وُلِدَ النَّبِيُّ ﷺ؟', '(4) When was the Prophet ﷺ born?'),
+      D('جَوَابٌ', 'وُلِدَ ﷺ فِي شَهْرِ رَبِيعٍ الْأَوَّلِ عَامَ سَبْعِينَ وَخَمْسِمِائَةٍ لِلْمِيلَادِ.', 'He ﷺ was born in the month of Rabīʿ al-Awwal in the year 570 CE.'),
+      D('سُؤَالٌ', '(٥) لِمَ لَا يُسْمَعُ صَوْتُ الْجَرَسِ؟', '(5) Why can the bell not be heard?'),
+      D('جَوَابٌ', 'لِأَنَّهُ مُعَطَّلٌ مُنْذُ أُسْبُوعَيْنِ أَوْ أَكْثَرَ.', 'Because it has been out of order for two weeks or more.'),
+    ],
+    drill: [3, 5, 7, 9],
+  }),
+
+  build({
+    n: 29,
+    title: 'Exercises 2–3: find the nāʾib al-fāʿil',
+    titleArabic: 'تَمْرِينٌ (٢–٣): عَيِّنْ نَائِبَ الْفَاعِلِ',
+    topic: T3E,
+    pageRef: 'p. 32',
+    keywords: PASSIVE,
+    reading: [
+      L('(١) بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ.', 'Islam is built on five (pillars).', ['نَائِبُ الْفَاعِلِ: الْإِسْلَامُ.']),
+      L('(٢) قُتِلَ عَلِيٌّ رَضِيَ اللّٰهُ عَنْهُ بِالْكُوفَةِ.', 'ʿAlī (may Allah be pleased with him) was killed in Kufa.', ['نَائِبُ الْفَاعِلِ: عَلِيٌّ.']),
+      L('(٣) لَا تُفْتَحُ الْمَكْتَبَةُ يَوْمَ الْجُمُعَةِ.', 'The library is not opened on Friday.', ['نَائِبُ الْفَاعِلِ: الْمَكْتَبَةُ. يَوْمَ — ẓarf.']),
+      L('(٤) وُجِدَ هٰذَا الْقَلَمُ فِي الْفَصْلِ.', 'This pen was found in the classroom.', ['نَائِبُ الْفَاعِلِ: هٰذَا (mabnī), and الْقَلَمُ is its badal.']),
+      L('(٥) تُقْطَعُ يَدُ السَّارِقِ.', 'The thief’s hand is cut off.', ['نَائِبُ الْفَاعِلِ: يَدُ. تُقْطَعُ is feminine because يَدٌ is feminine.']),
+      L('(٦) لَا يُسْمَعُ الْأَذَانُ هُنَا.', 'The adhān is not heard here.', ['نَائِبُ الْفَاعِلِ: الْأَذَانُ.']),
+      L('(٧) يَجِبُ أَنْ يُكْتَبَ الْعُنْوَانُ بِوُضُوحٍ.', 'The address must be written clearly.', ['يُكْتَبَ — passive, fatḥah after أَنْ. نَائِبُ الْفَاعِلِ: الْعُنْوَانُ.']),
+      L('(٨) قُبِضَ النَّبِيُّ ﷺ وَهُوَ ابْنُ ثَلَاثٍ وَسِتِّينَ سَنَةً.', 'The Prophet ﷺ passed away when he was sixty-three years old.', ['نَائِبُ الْفَاعِلِ: النَّبِيُّ. سَنَةً — tamyīz, fatḥah.'], ['قُبِضَ — passed away (lit. was taken)']),
+      L('(٣) مَا الْفَرْقُ بَيْنَ «جَلَسَ الطَّالِبُ» وَ«سُئِلَ الطَّالِبُ»؟', '(3) What is the difference between “The student sat” and “The student was asked”?', ['In جَلَسَ الطَّالِبُ the student did the action: fāʿil. In سُئِلَ الطَّالِبُ the action was done to him: nāʾib fāʿil. Both are marfūʿ.']),
+    ],
+    drill: [0, 4, 6, 7],
+    qa: [{ q: 'مَا الْفَرْقُ بَيْنَ الطَّالِبِ فِي «جَلَسَ الطَّالِبُ» وَ«سُئِلَ الطَّالِبُ»؟', a: ['الْأَوَّلُ فَاعِلٌ، وَالثَّانِي نَائِبُ فَاعِلٍ، وَكِلَاهُمَا مَرْفُوعٌ.'] }],
+  }),
+
+  build({
+    n: 30,
+    title: 'Exercise 4: passive past verbs',
+    titleArabic: 'تَمْرِينٌ (٤): ابْنِ الْأَفْعَالَ الْآتِيَةَ لِلْمَجْهُولِ',
+    topic: T3E,
+    pageRef: 'p. 33',
+    keywords: PASSIVE,
+    reading: [
+      L('ضَرَبَ ← ضُرِبَ · سَمِعَ ← سُمِعَ · ذَبَحَ ← ذُبِحَ', 'hit → was hit · heard → was heard · slaughtered → was slaughtered', ['Pattern فُعِلَ: ḍammah, kasrah, fatḥah.']),
+      L('بَنَى ← بُنِيَ · وَلَدَ ← وُلِدَ · وَجَدَ ← وُجِدَ', 'built → was built · gave birth → was born · found → was found', ['بَنَى: the alif comes back as yāʾ — bunija.']),
+      L('شَرِبَ ← شُرِبَ · غَسَلَ ← غُسِلَ · أَخَذَ ← أُخِذَ', 'drank → was drunk · washed → was washed · took → was taken'),
+      L('حَفِظَ ← حُفِظَ · سَأَلَ ← سُئِلَ · قَرَأَ ← قُرِئَ', 'memorised → was memorised · asked → was asked · read → was read', ['سُئِلَ / قُرِئَ — the hamzah sits on a yāʾ-seat because of the kasrah before it.']),
+    ],
+    rule: [{ heading: 'Past passive', points: ['فَعَلَ / فَعِلَ ← فُعِلَ. Only the vowels change, never the letters (except weak letters: بَنَى ← بُنِيَ).'] }],
+    drill: [0, 1, 2, 3],
+  }),
+
+  build({
+    n: 31,
+    title: 'Exercise 5: passive present verbs',
+    titleArabic: 'تَمْرِينٌ (٥): ابْنِ الْأَفْعَالَ الْمُضَارِعَةَ لِلْمَجْهُولِ',
+    topic: T3E,
+    pageRef: 'p. 33',
+    keywords: PASSIVE,
+    reading: [
+      L('يَشْرَبُ ← يُشْرَبُ · يَعْبُدُ ← يُعْبَدُ · يَقْطَعُ ← يُقْطَعُ · يَسْأَلُ ← يُسْأَلُ', 'drinks → is drunk · worships → is worshipped · cuts → is cut · asks → is asked', ['Pattern يُفْعَلُ: ḍammah on the prefix, fatḥah before the last.']),
+      L('يَبْنِي ← يُبْنَى · يَكْوِي ← يُكْوَى · يَدْعُو ← يُدْعَى', 'builds → is built · irons → is ironed · calls → is called', ['The final weak letter becomes an alif maqṣūrah: yubnā, yukwā, yudʿā.']),
+      L('يَفْهَمُ ← يُفْهَمُ · يَخْلُقُ ← يُخْلَقُ · يَشْرَحُ ← يُشْرَحُ · يَأْخُذُ ← يُؤْخَذُ', 'understands → is understood · creates → is created · explains → is explained · takes → is taken', ['يُؤْخَذُ — the hamzah sits on a wāw after ḍammah: yuʾkhadhu.']),
+      L('يَلِدُ ← يُولَدُ · يَجِدُ ← يُوجَدُ · يَزِنُ ← يُوزَنُ', 'gives birth → is born · finds → is found · weighs → is weighed', ['The wāw of a mithāl verb, dropped in يَلِدُ, comes back in the passive: yūladu, yūjadu, yūzanu.']),
+    ],
+    rule: [{ heading: 'Present passive', points: ['يَفْعَلُ / يَفْعِلُ / يَفْعُلُ ← يُفْعَلُ.', 'Weak final letter → ى (يُبْنَى، يُدْعَى). Dropped wāw returns (يُولَدُ).'] }],
+    drill: [0, 1, 2, 3],
+  }),
+
+  build({
+    n: 32,
+    title: 'Exercise 6: change the sentences to the passive',
+    titleArabic: 'تَمْرِينٌ (٦): حَوِّلِ الْجُمَلَ الْآتِيَةَ إِلَى الْمَجْهُولِ',
+    topic: T3E,
+    pageRef: 'p. 34',
+    keywords: PASSIVE,
+    reading: [
+      L('(١) يَعْبُدُ الْمُشْرِكُونَ الْأَوْثَانَ ← تُعْبَدُ الْأَوْثَانُ.', 'The polytheists worship idols → Idols are worshipped.', ['الْأَوْثَانَ (fatḥah) → الْأَوْثَانُ (ḍammah). تُعْبَدُ is feminine for a non-human plural.'], ['وَثَنٌ ج أَوْثَانٌ — idol']),
+      L('(٢) مَنَعَ الْمُدِيرُ الطُّلَّابَ الْمُتَأَخِّرِينَ مِنَ الدُّخُولِ ← مُنِعَ الطُّلَّابُ الْمُتَأَخِّرُونَ مِنَ الدُّخُولِ.', 'The director stopped the late students from entering → The late students were stopped from entering.', ['The adjective changes too: الْمُتَأَخِّرِينَ → الْمُتَأَخِّرُونَ.']),
+      L('(٣) لَمْ يَخْلُقِ اللّٰهُ مِثْلَهُمْ ← لَمْ يُخْلَقْ مِثْلُهُمْ.', 'Allah has not created the like of them → The like of them has not been created.', ['يُخْلَقْ — sukūn after لَمْ. مِثْلُهُمْ — nāʾib fāʿil, ḍammah.']),
+      L('(٤) يَبْنِي الْمُحْسِنُونَ مَسْجِدًا جَمِيلًا ← يُبْنَى مَسْجِدٌ جَمِيلٌ.', 'The good-doers are building a beautiful mosque → A beautiful mosque is being built.'),
+      L('(٥) صَبَّ الْخَادِمُ الْقَهْوَةَ ← صُبَّتِ الْقَهْوَةُ.', 'The servant poured the coffee → The coffee was poured.', ['صُبَّتِ — doubled verb: ḍammah on the first letter (ṣubbat).'], ['صَبَّ يَصُبُّ — to pour']),
+      L('(٦) مَا عَرَفْتُ اسْمَهُ ← مَا عُرِفَ اسْمُهُ.', 'I did not know his name → His name was not known.'),
+      L('(٧) لَا يَجِدُ النَّاسُ السَّمَكَ فِي هٰذَا النَّهْرِ ← لَا يُوجَدُ السَّمَكُ فِي هٰذَا النَّهْرِ.', 'People don’t find fish in this river → Fish are not found in this river.', ['يَجِدُ → يُوجَدُ: the wāw returns.']),
+    ],
+    rule: [{ heading: 'Steps', points: ['1) Drop the doer. 2) Change the verb’s vowels. 3) Make the object marfūʿ. 4) Match the verb’s gender to the new nāʾib fāʿil.'] }],
+    drill: [0, 1, 4, 6],
+  }),
+
+  build({
+    n: 33,
+    title: 'Exercise 7: the passive with pronouns',
+    titleArabic: 'تَمْرِينٌ (٧): نَائِبُ الْفَاعِلِ ضَمِيرٌ',
+    topic: T3E,
+    pageRef: 'pp. 34–35',
+    keywords: PASSIVE,
+    reading: [
+      L('هُوَ سُئِلَ · هُمْ سُئِلُوا · هِيَ سُئِلَتْ · هُنَّ سُئِلْنَ', 'he was asked · they (m) were asked · she was asked · they (f) were asked', ['suʾila · suʾilū · suʾilat · suʾilna']),
+      L('أَنْتَ سُئِلْتَ · أَنْتُمْ سُئِلْتُمْ · أَنْتِ سُئِلْتِ · أَنْتُنَّ سُئِلْتُنَّ', 'you (m) · you (m pl) · you (f) · you (f pl) were asked', ['suʾilta · suʾiltum · suʾilti · suʾiltunna']),
+      L('أَنَا سُئِلْتُ · نَحْنُ سُئِلْنَا', 'I was asked · we were asked', ['suʾiltu · suʾilnā']),
+      L('هُوَ يُسْأَلُ · هُمْ يُسْأَلُونَ · هِيَ تُسْأَلُ · هُنَّ يُسْأَلْنَ', 'he is asked · they (m) are asked · she is asked · they (f) are asked', ['yusʾalu · yusʾalūna · tusʾalu · yusʾalna']),
+      L('أَنْتَ تُسْأَلُ · أَنْتُمْ تُسْأَلُونَ · أَنْتِ تُسْأَلِينَ · أَنْتُنَّ تُسْأَلْنَ', 'you (m) · you (m pl) · you (f) · you (f pl) are asked', ['tusʾalu · tusʾalūna · tusʾalīna · tusʾalna']),
+      L('أَنَا أُسْأَلُ · نَحْنُ نُسْأَلُ', 'I am asked · we are asked', ['usʾalu · nusʾalu']),
+    ],
+    rule: [{ heading: 'Pronoun as nāʾib fāʿil', points: ['The attached pronoun (تُ، تَ، وا، نَ…) or the hidden pronoun is the nāʾib fāʿil.', 'Endings are the same as the active verb; only the inner vowels change.'] }],
+    drill: [0, 1, 3, 4],
+  }),
+
+  build({
+    n: 34,
+    title: 'Exercise 8: passive verbs in the Qurʾān',
+    titleArabic: 'تَمْرِينٌ (٨): اقْرَأِ الْآيَاتِ وَعَيِّنِ الْفِعْلَ الْمَبْنِيَّ لِلْمَجْهُولِ',
+    topic: T3E,
+    pageRef: 'p. 35',
+    keywords: PASSIVE,
+    reading: [
+      L('﴿وَإِذَا الْمَوْءُودَةُ سُئِلَتْ ۝ بِأَيِّ ذَنْبٍ قُتِلَتْ﴾ [التكوير: ٨–٩]', '“And when the girl buried alive is asked, for what sin she was killed.” (al-Takwīr 8–9)', ['سُئِلَتْ، قُتِلَتْ — passive; the nāʾib fāʿil is the hidden هِيَ.'], ['الْمَوْءُودَةُ — the girl buried alive']),
+      L('﴿وَلَا تَقُولُوا لِمَنْ يُقْتَلُ فِي سَبِيلِ اللّٰهِ أَمْوَاتٌ﴾ [البقرة: ١٥٤]', '“And do not say of those killed in the path of Allah: ‘They are dead.’” (al-Baqarah 154)', ['يُقْتَلُ — passive present. أَمْوَاتٌ — khabar of an implied هُمْ.']),
+      L('﴿وَلَا تُسْأَلُونَ عَمَّا كَانُوا يَعْمَلُونَ﴾ [البقرة: ١٣٤]', '“And you will not be asked about what they used to do.” (al-Baqarah 134)', ['تُسْأَلُونَ — passive; the wāw is the nāʾib fāʿil. عَمَّا = عَنْ + مَا.']),
+      L('﴿لَا يُسْأَلُ عَمَّا يَفْعَلُ وَهُمْ يُسْأَلُونَ﴾ [الأنبياء: ٢٣]', '“He is not questioned about what He does, but they will be questioned.” (al-Anbiyāʾ 23)', ['يُسْأَلُ / يُسْأَلُونَ — passive; يَفْعَلُ — active.']),
+      L('﴿أَفَلَا يَنْظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ ۝ وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ ۝ وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ ۝ وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ﴾ [الغاشية: ١٧–٢٠]', '“Do they not look at the camels, how they were created; and at the sky, how it was raised; and at the mountains, how they were set up; and at the earth, how it was spread out?” (al-Ghāshiyah 17–20)', ['خُلِقَتْ، رُفِعَتْ، نُصِبَتْ، سُطِحَتْ — four passive verbs.'], ['نَصَبَ — to set up', 'سَطَحَ — to spread out']),
+    ],
+    drill: [0, 2, 3, 4],
+  }),
+
+  build({
+    n: 35,
+    title: 'Exercises 9–11: the passive in questions and sentences',
+    titleArabic: 'تَمْرِينٌ (٩–١١)',
+    topic: T3E,
+    pageRef: 'p. 36',
+    keywords: PASSIVE,
+    reading: [
+      L('(٩) عَمَّ سُئِلْتَ فِي الِامْتِحَانِ؟', 'What were you asked about in the exam?', ['عَمَّ = عَنْ + مَا (the alif drops in a question). سُئِلْتَ — nāʾib fāʿil is the tāʾ.']),
+      L('قُتِلُوا بِالْمُسَدَّسِ.', 'They were killed with a pistol.', undefined, ['مُسَدَّسٌ — pistol']),
+      L('لِمَ أُخِذْتُمْ إِلَى الْمُدِيرِ؟ — ضُرِبْنَا بِالْعَصَا.', 'Why were you taken to the director? — We were beaten with the stick.', ['أُخِذْتُمْ — ukhidhtum; ضُرِبْنَا — ḍuribnā.']),
+      L('سُرِرْتُ بِنَجَاحِكَ.', 'I was pleased with your success.', ['سُرِرْتُ — passive of سَرَّ: the doubled letter is split before a consonant ending (surirtu).']),
+      L('(١٠) اسْتَخْرِجْ مِنَ الدَّرْسِ الْأَفْعَالَ الْمَبْنِيَّةَ لِلْمَجْهُولِ: فُتِحَتْ، يُفْتَحُ، سُرِقَ، سُرِقَتْ، وُلِدَ، وُلِدْتُ، قُتِلَ، يُسْمَعُ، خُلِقَ، يُقْتَلُ، تُقْرَأُ، يُخْلَقُونَ، يُلْدَغُ.', '(10) Extract the passive verbs from the lesson: was opened, is opened, was stolen, were stolen, was born, I was born, was killed, is heard, was created, is killed, is read, are created, is stung.'),
+      L('(١١) فِي أَيِّ عَامٍ وُلِدْتَ؟ — وُلِدْتُ عَامَ …', '(11) In which year were you born? — I was born in the year …', ['Answer with the smallest unit first, e.g. عَامَ ثَمَانِيَةٍ وَعِشْرِينَ وَأَرْبَعِمِائَةٍ وَأَلْفٍ = 1428.']),
+    ],
+    drill: [0, 2, 3, 5],
+  }),
+
+  build({
+    n: 36,
+    title: 'Exercises 12–14: nidāʾ and the nisbah',
+    titleArabic: 'تَمْرِينٌ (١٢–١٤): النِّدَاءُ وَالنِّسْبَةُ',
+    topic: T3E,
+    pageRef: 'p. 37',
+    keywords: ['Nidāʾ (النداء)', 'Nisbah (النسبة)'],
+    reading: [
+      L('(١٢) إِذَا نُودِيَ اسْمٌ فِيهِ «الْ» حُذِفَتْ «الْ»: الْحُسَيْنُ ← يَا حُسَيْنُ، الزُّبَيْرُ ← يَا زُبَيْرُ، الْحَارِثُ ← يَا حَارِثُ، الْبَرَاءُ ← يَا بَرَاءُ.', '(12) When a name with al- is called, the al- is dropped: al-Ḥusayn → yā Ḥusaynu; al-Zubayr → yā Zubayru; al-Ḥārith → yā Ḥārithu; al-Barāʾ → yā Barāʾu.', ['The called name takes ḍammah without tanwīn.']),
+      L('(١٣) النِّسْبَةُ: السُّودَانُ ← سُودَانِيٌّ، الْيَابَانُ ← يَابَانِيٌّ، النَّحْوُ ← نَحْوِيٌّ، النَّبِيُّ ← نَبَوِيٌّ، الْكُوَيْتُ ← كُوَيْتِيٌّ، الدِّينُ ← دِينِيٌّ، التَّارِيخُ ← تَارِيخِيٌّ، الْأَخُ ← أَخَوِيٌّ.', '(13) The nisbah (relative adjective): Sudanese, Japanese, grammatical, prophetic, Kuwaiti, religious, historical, brotherly.', ['Add ـِيٌّ (-iyyun). نَبِيٌّ ← نَبَوِيٌّ and أَخٌ ← أَخَوِيٌّ bring back a wāw.']),
+      L('(١٤) أَمْثِلَةُ النِّسْبَةِ فِي الدَّرْسِ: الْمَسْجِدُ النَّبَوِيُّ، الْجُنْدِيُّ.', '(14) Examples of the nisbah in the lesson: the Prophet’s Mosque, the soldier.'),
+    ],
+    defs: [{ term: 'Nisbah', termArabic: 'النِّسْبَةُ', definition: 'Adding ـِيٌّ to a noun to make an adjective of relation: دِينٌ ← دِينِيٌّ.' }],
+    drill: [0, 1, 2],
+  }),
+
+  build({
+    n: 37,
+    title: 'Exercises 15–17: ukhar, yastaṭīʿu, ṣallā',
+    titleArabic: 'تَمْرِينٌ (١٥–١٧)',
+    topic: T3E,
+    pageRef: 'p. 38',
+    keywords: ['Mamnūʿ min al-ṣarf (الممنوع من الصرف)'],
+    reading: [
+      L('(١٥) «أُخَرُ» جَمْعُ «أُخْرَى»، وَهُوَ مَمْنُوعٌ مِنَ الصَّرْفِ. قَالَ تَعَالَى: ﴿فَعِدَّةٌ مِنْ أَيَّامٍ أُخَرَ﴾ [البقرة: ١٨٤].', '(15) Ukhar is the plural of ukhrā and is a diptote. Allah said: “…then a number of other days.” (al-Baqarah 184)', ['أُخَرَ — adjective of أَيَّامٍ (majrūr), but with fatḥah and no tanwīn because it is mamnūʿ.']),
+      L('(١٦) أَسْتَطِيعُ أَنْ أَقْرَأَ الْقُرْآنَ. هَلْ تَسْتَطِيعُ أَنْ تَحْمِلَ هٰذَا؟ لَا يَسْتَطِيعُ أَنْ يَمْشِيَ.', '(16) I can read the Qurʾān. Can you carry this? He cannot walk.', ['أَنْ + present: fatḥah — أَقْرَأَ، تَحْمِلَ، يَمْشِيَ (the fatḥah shows on the yāʾ).']),
+      L('(١٧) صَلَّى يُصَلِّي صَلِّ: صَلَّيْتُ الظُّهْرَ. يُصَلِّي النَّاسُ فِي الْمَسْجِدِ. صَلِّ رَكْعَتَيْنِ. لَمَّا أُصَلِّ الْعَصْرَ.', '(17) prayed / prays / pray: I prayed Ẓuhr. People pray in the mosque. Pray two rakʿahs. I have not yet prayed ʿAṣr.', ['صَلِّ — imperative, final yāʾ dropped. لَمَّا أُصَلِّ — majzūm by لَمَّا (“not yet”): the yāʾ drops.']),
+    ],
+    drill: [0, 1, 2],
+  }),
+
+  build({
+    n: 38,
+    title: 'Exercises 18–20: months, immā… wa-immā, al-ḥarb',
+    titleArabic: 'تَمْرِينٌ (١٨–٢٠)',
+    topic: T3E,
+    pageRef: 'p. 38',
+    reading: [
+      L('(١٨) الشُّهُورُ الْهِجْرِيَّةُ: مُحَرَّمٌ، صَفَرٌ، رَبِيعٌ الْأَوَّلُ، رَبِيعٌ الْآخِرُ، جُمَادَى الْأُولَى، جُمَادَى الْآخِرَةُ، رَجَبٌ، شَعْبَانُ، رَمَضَانُ، شَوَّالٌ، ذُو الْقَعْدَةِ، ذُو الْحِجَّةِ.', '(18) The Hijri months: Muḥarram, Ṣafar, Rabīʿ al-Awwal, Rabīʿ al-Ākhir, Jumādā l-Ūlā, Jumādā l-Ākhirah, Rajab, Shaʿbān, Ramaḍān, Shawwāl, Dhū l-Qaʿdah, Dhū l-Ḥijjah.', ['شَعْبَانُ، رَمَضَانُ — no tanwīn (-ān). ذُو — one of the five nouns.']),
+      L('(١٩) إِمَّا… وَإِمَّا: سَأُسَافِرُ إِمَّا الْيَوْمَ وَإِمَّا غَدًا.', '(19) Either… or: I will travel either today or tomorrow.'),
+      L('(٢٠) «الْحَرْبُ» مُؤَنَّثَةٌ: قَامَتِ الْحَرْبُ، الْحَرْبُ شَدِيدَةٌ.', '(20) Al-ḥarb (war) is feminine: war broke out; the war is fierce.', ['So the verb takes تْ and the adjective takes ة.']),
+    ],
+    drill: [0, 1, 2],
+  }),
+
+  build({
+    n: 39,
+    title: 'Exercises 21–23: present forms and plurals',
+    titleArabic: 'تَمْرِينٌ (٢١–٢٣)',
+    topic: T3E,
+    pageRef: 'p. 39',
+    reading: [
+      L('(٢١) الْمُضَارِعُ: حَوَى ← يَحْوِي، قَبَضَ ← يَقْبِضُ، سَرَقَ ← يَسْرِقُ، مَنَعَ ← يَمْنَعُ، لَدَغَ ← يَلْدَغُ، نَصَبَ ← يَنْصِبُ، صَلَبَ ← يَصْلِبُ، سَرَّ ← يَسُرُّ.', '(21) Present tense: contains, seizes, steals, prevents, stings, sets up, crucifies, pleases.', ['Note the middle vowels: يَقْبِضُ، يَسْرِقُ، يَنْصِبُ، يَصْلِبُ (kasrah); يَمْنَعُ، يَلْدَغُ (fatḥah); يَسُرُّ (ḍammah).']),
+      L('(٢٢) الْجَمْعُ: حَرْبٌ ← حُرُوبٌ، جُحْرٌ ← جِحَرَةٌ، قَاعِدَةٌ ← قَوَاعِدُ، وَثَنٌ ← أَوْثَانٌ، ذَنْبٌ ← ذُنُوبٌ، جَاسُوسٌ ← جَوَاسِيسُ، حِذَاءٌ ← أَحْذِيَةٌ، شَاحِنَةٌ ← شَاحِنَاتٌ، لِصٌّ ← لُصُوصٌ، دَيْنٌ ← دُيُونٌ، دِينٌ ← أَدْيَانٌ، مَلْبَسٌ ← مَلَابِسُ، حَدِيثٌ ← أَحَادِيثُ.', '(22) Plurals: wars, holes, rules, idols, sins, spies, shoes, lorries, thieves, debts, religions, clothes, ḥadīths.', ['قَوَاعِدُ، جَوَاسِيسُ، مَلَابِسُ، أَحَادِيثُ — mafāʿil/mafāʿīl patterns: no tanwīn.']),
+      L('(٢٣) جُمَلٌ: يَسْرِقُ اللِّصُّ الْمَالَ. لَا يَمْنَعُكَ الْمَطَرُ مِنَ الْخُرُوجِ. يَسُرُّنِي نَجَاحُكَ.', '(23) Sentences: The thief steals the money. The rain doesn’t stop you from going out. Your success pleases me.', ['نَجَاحُكَ — fāʿil of يَسُرُّنِي (comes after the object pronoun).']),
+    ],
+    drill: [0, 1, 2],
+  }),
+
+  build({
+    n: 40,
+    title: 'Exercises 24–25: thalāthumiʾah and collective nouns',
+    titleArabic: 'تَمْرِينٌ (٢٤–٢٥): «ثَلَاثُمِائَةٍ» وَاسْمُ الْجِنْسِ الْجَمْعِيُّ',
+    topic: T3E,
+    pageRef: 'p. 40',
+    keywords: ['Ism al-jins al-jamʿī (اسم الجنس الجمعي)'],
+    reading: [
+      L('(٢٤) فِي «ثَلَاثُمِائَةٍ» يُعْرَبُ «ثَلَاثُ» حَسَبَ الْعَوَامِلِ، وَ«مِائَةٍ» مُضَافٌ إِلَيْهِ دَائِمًا، وَتُقْرَأُ «مِئَةٍ».', '(24) In thalāthumiʾah, thalāth changes with the governing word, and miʾah is always muḍāf ilayh; it is read “miʾah” (the alif is silent).'),
+      L('عِنْدِي ثَلَاثُمِائَةِ رِيَالٍ. دَفَعْتُ ثَلَاثَمِائَةِ رِيَالٍ. جِئْتُ بِثَلَاثِمِائَةِ رِيَالٍ.', 'I have three hundred riyals. I paid three hundred riyals. I came with three hundred riyals.', ['ثَلَاثُ (rafʿ) · ثَلَاثَ (naṣb) · ثَلَاثِ (jarr); مِائَةِ always kasrah; رِيَالٍ — tamyīz, majrūr.']),
+      L('(٢٥) اسْمُ الْجِنْسِ الْجَمْعِيُّ يُفَرَّقُ بَيْنَهُ وَبَيْنَ مُفْرَدِهِ بِالْيَاءِ أَوْ بِالتَّاءِ: يَهُودُ ← يَهُودِيٌّ، عَرَبٌ ← عَرَبِيٌّ، رُومٌ ← رُومِيٌّ، تُرْكٌ ← تُرْكِيٌّ، إِنْكِلِيزُ ← إِنْكِلِيزِيٌّ.', '(25) A collective noun is told apart from its singular by a yāʾ or a tāʾ: Jews → a Jew; Arabs → an Arab; Romans → a Roman; Turks → a Turk; English → an Englishman.'),
+      L('سَمَكٌ ← سَمَكَةٌ، شَجَرٌ ← شَجَرَةٌ، تُفَّاحٌ ← تُفَّاحَةٌ، عِنَبٌ ← عِنَبَةٌ، مَوْزٌ ← مَوْزَةٌ، حَبٌّ ← حَبَّةٌ.', 'fish → a fish; trees → a tree; apples → an apple; grapes → a grape; bananas → a banana; grain → a grain.'),
+    ],
+    defs: [{ term: 'Ism al-jins al-jamʿī', termArabic: 'اسْمُ الْجِنْسِ الْجَمْعِيُّ', definition: 'A collective noun whose singular is made with ـِيٌّ or ـَةٌ: عَرَبٌ ← عَرَبِيٌّ، شَجَرٌ ← شَجَرَةٌ.' }],
+    drill: [0, 1, 2, 3],
+    qa: [{ q: 'اقْرَأْ: دَفَعْتُ ثَلَاثَمِائَةِ رِيَالٍ. لِمَاذَا فُتِحَتْ «ثَلَاثَ»؟', a: ['لِأَنَّهَا مَفْعُولٌ بِهِ، وَ«مِائَةِ» مُضَافٌ إِلَيْهِ، وَ«رِيَالٍ» تَمْيِيزٌ مَجْرُورٌ.'] }],
+  }),
+];

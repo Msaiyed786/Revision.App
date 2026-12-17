@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Entry, Kitab, MadhhabRuling } from '../data/schema';
+import type { Entry, Kitab, MadhhabRuling, ReadingLine } from '../data/schema';
 import { stripHarakat } from '../lib/arabic';
 import { load, save } from '../lib/storage';
 import Segmented from './Segmented';
@@ -34,6 +34,40 @@ function RulingBody({ r }: { r: MadhhabRuling }) {
   );
 }
 
+function ReadingCard({ line, n, ar, hideEn }: { line: ReadingLine; n: number; ar: (s: string) => string; hideEn: boolean }) {
+  const [shown, setShown] = useState(false);
+  const hasWhy = !!(line.why?.length || line.vocab?.length);
+  return (
+    <li className="rd-line">
+      <div className="rd-top">
+        <span className="rd-n">{n}</span>
+        {line.speaker && <span className="arabic rd-speaker" lang="ar" dir="rtl">{line.speaker}</span>}
+      </div>
+      <p className="arabic rd-ar" lang="ar" dir="rtl">{ar(line.arabic)}</p>
+      {hideEn && !shown ? (
+        <button className="link-btn rd-reveal" onClick={() => setShown(true)}>Show translation</button>
+      ) : (
+        <p className="rd-en"><Text>{line.english}</Text></p>
+      )}
+      {hasWhy && (
+        <details className="rd-why">
+          <summary>Why these ḥarakāt{line.vocab?.length ? ' · vocab' : ''}</summary>
+          {line.why && line.why.length > 0 && (
+            <ul className="points">
+              {line.why.map((w, i) => (
+                <li key={i}><Text>{w}</Text></li>
+              ))}
+            </ul>
+          )}
+          {line.vocab && line.vocab.length > 0 && (
+            <p className="rd-vocab"><Text>{line.vocab.join(' · ')}</Text></p>
+          )}
+        </details>
+      )}
+    </li>
+  );
+}
+
 function Empty({ what }: { what: string }) {
   return <p className="muted small">No {what} added for this entry yet.</p>;
 }
@@ -43,6 +77,7 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
   const [rtab, setRtab] = useState<RuleTab>('rule');
   const [harakat, setHarakat] = useState(() => load('harakat', true));
   const [large, setLarge] = useState(() => load('largeArabic', false));
+  const [hideEn, setHideEn] = useState(() => load('readingHideEnglish', false));
   const ns = entry.narratorAndSource;
   const ar = (s: string) => (harakat ? s : stripHarakat(s));
 
@@ -76,6 +111,25 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
           </div>
           <p className={'arabic matn-text' + (large ? ' lg' : '')} lang="ar" dir="rtl">{ar(entry.arabic)}</p>
           {ns?.sourceArabic && <p className="arabic source-ar" lang="ar" dir="rtl">{ar(ns.sourceArabic)}</p>}
+        </section>
+      )}
+
+      {entry.reading && entry.reading.length > 0 && (
+        <section className="block reading" aria-label="Read and translate">
+          <div className="rd-head">
+            <h2 className="h2">Read &amp; translate</h2>
+            <button className={'chip' + (hideEn ? ' on' : '')} onClick={toggle('readingHideEnglish', setHideEn)} aria-pressed={hideEn}>
+              Test me
+            </button>
+          </div>
+          <p className="muted small">
+            Read each line aloud with every ending, then say it in English. Open “Why these ḥarakāt” to check the reason for each ending.
+          </p>
+          <ol className="rd-list">
+            {entry.reading.map((l, i) => (
+              <ReadingCard key={i + (hideEn ? 'h' : 's')} line={l} n={i + 1} ar={ar} hideEn={hideEn} />
+            ))}
+          </ol>
         </section>
       )}
 
