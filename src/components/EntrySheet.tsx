@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { Entry, Kitab } from '../data/schema';
 import { entryStanding, STATUS_LABELS, useProgress } from '../state/progress';
 import Segmented from './Segmented';
@@ -78,6 +78,24 @@ export default function EntrySheet({ open, kitab, entries, current, onPick, onCl
           />
         </div>
 
+        {(() => {
+          const secs = [...new Set(shown.map((r) => r.e.section).filter(Boolean))] as string[];
+          return secs.length > 1 ? (
+            <div className="toc-jump" role="navigation" aria-label="Jump to category">
+              {secs.map((sec) => (
+                <button
+                  key={sec}
+                  className="chip"
+                  tabIndex={tab}
+                  onClick={() => document.getElementById('toc-sec-' + sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                >
+                  {sec}
+                </button>
+              ))}
+            </div>
+          ) : null;
+        })()}
+
         <ol className="toc" key={filter}>
           {shown.length === 0 && (
             <li className="toc-empty">
@@ -89,10 +107,18 @@ export default function EntrySheet({ open, kitab, entries, current, onPick, onCl
               </p>
             </li>
           )}
-          {shown.map(({ e, i, s }) => {
+          {shown.map(({ e, i, s }, k) => {
             const g = data.game.perEntry[e.id];
+            const head = e.section && e.section !== shown[k - 1]?.e.section ? e.section : null;
             return (
-              <li key={e.id}>
+              <Fragment key={e.id}>
+              {head && (
+                <li className="toc-section" id={'toc-sec-' + head}>
+                  <span>{head}</span>
+                  <span className="toc-section-n">{shown.filter((r) => r.e.section === head).length}</span>
+                </li>
+              )}
+              <li>
                 <button className={'toc-row' + (i === current ? ' current' : '')} onClick={() => onPick(i)} tabIndex={tab}>
                   <span className="toc-num">{e.position}</span>
                   <span className="toc-text">
@@ -105,6 +131,7 @@ export default function EntrySheet({ open, kitab, entries, current, onPick, onCl
                   <span className={'status status-' + s.status}>{STATUS_LABELS[s.status]}</span>
                 </button>
               </li>
+              </Fragment>
             );
           })}
         </ol>

@@ -11,6 +11,7 @@
 
 import { MANTIQ_GLOSSARY } from './mantiq-extra';
 import { BALAGHAH_GLOSSARY } from './balaghah-extra';
+import { MADINAH_GLOSSARY } from './madinah3';
 
 export interface GlossaryTerm {
   /** Transliteration, e.g. Kafāʾah. */
@@ -467,6 +468,7 @@ export const GLOSSARY: Record<string, GlossaryGroup[]> = {
   arbaun: ARBAUN,
   mantiq: MANTIQ_GLOSSARY,
   balaghah: BALAGHAH_GLOSSARY,
+  madinah3: MADINAH_GLOSSARY,
 };
 
 export const glossaryCount = (kitabId: string) => (GLOSSARY[kitabId] ?? []).reduce((n, g) => n + g.terms.length, 0);

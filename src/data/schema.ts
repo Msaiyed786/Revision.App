@@ -172,6 +172,8 @@ export interface EntryContent {
   title: string;
   titleArabic?: string;
   topic: string;
+  /** Optional category heading in the contents list (e.g. Grammar, Dialogue, Exercises, Vocabulary). */
+  section?: string;
   /** e.g. "p. 267" or "pp. 267–268". */
   pageRef?: string;
   /**

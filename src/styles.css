@@ -3256,3 +3256,34 @@ code {
   font: 13px/1.5 var(--f-ui);
   color: var(--ink-2, inherit);
 }
+
+/* Category headings in the contents list (e.g. Madinah: Grammar / Dialogue / Exercises / Vocabulary) */
+.toc-section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 2px 6px;
+  border-bottom: 2px solid var(--emerald-line);
+  font: 600 12px/1.2 var(--f-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.toc-section:first-child {
+  padding-top: 4px;
+}
+.toc-section-n {
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+.toc-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 2px;
+}
+.toc-section {
+  scroll-margin-top: 8px;
+}
