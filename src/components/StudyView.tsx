@@ -142,7 +142,9 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
             </button>
           </div>
           <p className="muted small">
-            Read each line aloud with every ending, then say it in English. Open “Why these ḥarakāt” to check the reason for each ending.
+            {entry.reading!.some((l) => l.why?.length)
+              ? 'Read each line aloud with every ending, then say it in English. Open “Why these ḥarakāt” to check the reason for each ending.'
+              : 'Read each line aloud, then say what it means. Use “Test me” to hide the English.'}
           </p>
           <ol className="rd-list">
             {entry.reading.map((l, i) => (

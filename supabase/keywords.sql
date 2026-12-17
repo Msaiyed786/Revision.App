@@ -142,6 +142,7 @@ from (values
   ('madinah3-37', $json$["Mamnūʿ min al-ṣarf (الممنوع من الصرف)"]$json$::jsonb),
   ('madinah3-40', $json$["Ism al-jins al-jamʿī (اسم الجنس الجمعي)"]$json$::jsonb),
   ('sarf-1', $json$["Khawāṣṣ al-abwāb (خواص الأبواب)","Taʿdiyah (التعدية)","Mushārakah (المشاركة)","Muṭāwaʿah (المطاوعة)","Mubālaghah (المبالغة)","Ṭalab (الطلب)","Luzūm (اللزوم)"]$json$::jsonb),
+  ('sarf-4', $json$["Khawāṣṣ al-abwāb (خواص الأبواب)"]$json$::jsonb),
   ('sarf-2', $json$["Maṣdar (المصدر)","Maṣdar mīmī (المصدر الميمي)"]$json$::jsonb),
   ('sarf-3', $json$["Taṣghīr (التصغير)"]$json$::jsonb)
 ) as v (id, kw)

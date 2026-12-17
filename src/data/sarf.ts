@@ -9,11 +9,15 @@
 
 import type { Entry } from './schema';
 import type { GlossaryGroup } from './glossary';
-import { build, L, round } from './madinah3-build';
+import type { ReadingLine } from './schema';
+import { build, round } from './madinah3-build';
+
+/** Ṣarf lines carry no “why these ḥarakāt” notes — the oral is gardāns and rules. */
+const L = (arabic: string, english: string, ..._ignored: unknown[]): ReadingLine => ({ arabic, english });
 
 const K = { kitab: 'sarf', idp: 's' } as const;
 
-export const SARF_ENTRIES: Entry[] = [
+const SARF_LIST: Entry[] = [
   /* ======================= Lesson 7 ======================= */
   build({
     ...K, n: 1,
@@ -68,10 +72,8 @@ export const SARF_ENTRIES: Entry[] = [
         'MOSTLY lāzim: ifʿīʿāl (اِخْشَوْشَنَ)، ifʿiwwāl (اِجْلَوَّذَ)، and سَمِعَ يَسْمَعُ (فَرِحَ).',
         'Colours and body states (red, black, shivering) are always luzūm.',
       ] },
-      { heading: 'Reading tip (for the oral)', points: [
-        'أَفْعَلَ starts with hamzat qaṭʿ (أَ) — always pronounced: “akrama”.',
-        'اِنْفَعَلَ، اِفْتَعَلَ، اِسْتَفْعَلَ… start with hamzat waṣl (اِ) — said only at the very start. After فَـ it disappears: فَانْكَسَرَ = “fankasara”, فَاجْتَمَعُوا = “fajtamaʿū”.',
-        'How to answer: name the khāṣṣah → say what it means in one line → name the bāb → give the book’s example.',
+      { heading: 'How to answer in the oral', points: [
+        'Name the khāṣṣah → say what it means in one line → name the bāb → give the book’s example → recite that bāb’s gardān (see the Gardāns section).',
       ] },
     ],
     reading: [
@@ -116,7 +118,7 @@ export const SARF_ENTRIES: Entry[] = [
       { term: 'Luzūm', termArabic: 'اللُّزُومُ', definition: 'The bāb being intransitive — never / hardly ever takes an object: اِحْمَرَّ، اِنْفَطَرَ.' },
       { term: 'Lāzim / Mutaʿaddī', termArabic: 'اللَّازِمُ / الْمُتَعَدِّي', definition: 'Intransitive (no object) / transitive (takes an object).' },
     ],
-    drill: [0, 3, 6, 9, 13, 14, 16],
+    drill: [],
     qa: [
       { q: 'What are the six khawāṣṣ of the abwāb?', a: ['Taʿdiyah, mushārakah, muṭāwaʿah, mubālaghah, ṭalab, luzūm.'] },
       { q: 'What is taʿdiyah? Which abwāb? Example?', a: ['Making a lāzim verb mutaʿaddī (or adding a second object).', 'Ifʿāl and tafʿīl: كَرُمَ → أَكْرَمَ / كَرَّمَ “he honoured”.'] },
@@ -128,6 +130,80 @@ export const SARF_ENTRIES: Entry[] = [
     rounds: [
       round('t1', [['كَسَرْتُ', 'I broke'], ['الْخَشَبَ', 'the wood'], ['فَانْكَسَرَ', 'so it broke']], 'abc', ['and I broke it', 'the woods'], 'Muṭāwaʿah: فَـ joins the action and its result.'),
       round('t2', [['جَمَعْتُ', 'I gathered'], ['الْقَوْمَ', 'the people'], ['فَاجْتَمَعُوا', 'so they gathered']], 'abc', ['they gathered me', 'the nation'], 'Say “fajtamaʿū” — the hamzat waṣl drops.'),
+    ],
+  }),
+
+  /* ======================= Lesson 7 · Gardāns ======================= */
+  build({
+    ...K, n: 4,
+    title: 'Lesson 7: Gardāns of the abwāb (taṣrīf ṣaghīr)',
+    titleArabic: 'تَصْرِيفُ الْأَبْوَابِ',
+    topic: 'Lesson 7 · Gardāns',
+    pageRef: 'pp. 203–205',
+    keywords: ['Khawāṣṣ al-abwāb (خواص الأبواب)'],
+    notes: [
+      { heading: 'What a gardān is', points: [
+        'A gardān (taṣrīf ṣaghīr) runs one verb through all its main forms in a fixed order. Each one here uses the example verb from Lesson 7 for that bāb.',
+        'Order: māḍī → muḍāriʿ → maṣdar → فَهُوَ ism fāʿil → (passive: وَ + māḍī majhūl → muḍāriʿ majhūl → maṣdar → فَهُوَ ism mafʿūl) → الْأَمْرُ مِنْهُ → وَالنَّهْيُ عَنْهُ → الظَّرْفُ مِنْهُ.',
+        'If your teacher recites the parts in a slightly different order, follow your teacher.',
+      ] },
+      { heading: 'Rules that build every gardān', points: [
+        'Lāzim abwāb (tafāʿul, tafaʿʿul, infiʿāl, iftiʿāl here, ifʿilāl, ifʿīlāl, ifʿīʿāl, ifʿiwwāl, tafaʿlul, ifʿinlāl, ifʿillāl, karuma) have NO passive line — there is no object to become nāʾib al-fāʿil.',
+        'Muḍāriʿ prefix: ḍammah (يُـ) when the māḍī has 4 letters — ifʿāl يُكْرِمُ، tafʿīl يُكَرِّمُ، mufāʿalah يُخَاصِمُ، faʿlalah يُسَرْوِلُ. Every other bāb: fatḥah (يَـ).',
+        'Ism fāʿil (mazīd): take the muḍāriʿ, change يـ to مُـ, kasrah before the last letter: يُكْرِمُ → مُكْرِمٌ.',
+        'Ism mafʿūl and ẓarf (mazīd): the same but with fatḥah before the last letter: مُكْرَمٌ. So in mazīd the ẓarf looks exactly like the ism mafʿūl.',
+        'Passive (majhūl): māḍī — ḍammah on the first letter, kasrah before the last (أُكْرِمَ، اُسْتُغْفِرَ); muḍāriʿ — ḍammah on the prefix, fatḥah before the last (يُكْرَمُ).',
+        'Amr: take the muḍāriʿ, drop the prefix, put sukūn on the end (تُكْرِمُ → أَكْرِمْ). If it then starts with a sukūn, add hamzat waṣl: تَنْكَسِرُ → اِنْكَسِرْ.',
+        'Nahy: لَا + muḍāriʿ with sukūn on the end: لَا تُكْرِمْ، لَا تَنْكَسِرْ.',
+        'Doubled endings (اِحْمَرَّ، اِقْشَعَرَّ، اِدْهَامَّ) keep the shaddah: amr and nahy end in fatḥah — اِحْمَرَّ، لَا تَحْمَرَّ.',
+        'Thulāthī (كَرُمَ، سَمِعَ) is different: ism fāʿil on فَاعِلٌ (سَامِعٌ), ism mafʿūl on مَفْعُولٌ (مَسْمُوعٌ), ẓarf on مَفْعَلٌ (مَسْمَعٌ), ālah on مِفْعَلٌ (مِسْمَعٌ), tafḍīl on أَفْعَلُ (أَسْمَعُ).',
+      ] },
+    ],
+    reading: [
+      L('بَابُ الْإِفْعَالِ' + ': ' + 'أَكْرَمَ يُكْرِمُ إِكْرَامًا فَهُوَ مُكْرِمٌ، وَأُكْرِمَ يُكْرَمُ إِكْرَامًا فَهُوَ مُكْرَمٌ، الْأَمْرُ مِنْهُ أَكْرِمْ، وَالنَّهْيُ عَنْهُ لَا تُكْرِمْ، الظَّرْفُ مِنْهُ مُكْرَمٌ', 'Bāb ifʿāl — أَكْرَمَ to honour (mutaʿaddī)'),
+      L('بَابُ التَّفْعِيلِ' + ': ' + 'كَرَّمَ يُكَرِّمُ تَكْرِيمًا فَهُوَ مُكَرِّمٌ، وَكُرِّمَ يُكَرَّمُ تَكْرِيمًا فَهُوَ مُكَرَّمٌ، الْأَمْرُ مِنْهُ كَرِّمْ، وَالنَّهْيُ عَنْهُ لَا تُكَرِّمْ، الظَّرْفُ مِنْهُ مُكَرَّمٌ', 'Bāb tafʿīl — كَرَّمَ to honour (mutaʿaddī)'),
+      L('بَابُ الْمُفَاعَلَةِ' + ': ' + 'خَاصَمَ يُخَاصِمُ مُخَاصَمَةً وَخِصَامًا فَهُوَ مُخَاصِمٌ، وَخُوصِمَ يُخَاصَمُ مُخَاصَمَةً وَخِصَامًا فَهُوَ مُخَاصَمٌ، الْأَمْرُ مِنْهُ خَاصِمْ، وَالنَّهْيُ عَنْهُ لَا تُخَاصِمْ، الظَّرْفُ مِنْهُ مُخَاصَمٌ', 'Bāb mufāʿalah — خَاصَمَ to argue with (mutaʿaddī)'),
+      L('بَابُ التَّفَاعُلِ' + ': ' + 'تَخَاصَمَ يَتَخَاصَمُ تَخَاصُمًا فَهُوَ مُتَخَاصِمٌ، الْأَمْرُ مِنْهُ تَخَاصَمْ، وَالنَّهْيُ عَنْهُ لَا تَتَخَاصَمْ، الظَّرْفُ مِنْهُ مُتَخَاصَمٌ', 'Bāb tafāʿul — تَخَاصَمَ to argue with each other (lāzim)'),
+      L('بَابُ التَّفَعُّلِ' + ': ' + 'تَقَطَّعَ يَتَقَطَّعُ تَقَطُّعًا فَهُوَ مُتَقَطِّعٌ، الْأَمْرُ مِنْهُ تَقَطَّعْ، وَالنَّهْيُ عَنْهُ لَا تَتَقَطَّعْ، الظَّرْفُ مِنْهُ مُتَقَطَّعٌ', 'Bāb tafaʿʿul — تَقَطَّعَ to be cut into pieces (lāzim)'),
+      L('بَابُ الِانْفِعَالِ' + ': ' + 'اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا فَهُوَ مُنْكَسِرٌ، الْأَمْرُ مِنْهُ اِنْكَسِرْ، وَالنَّهْيُ عَنْهُ لَا تَنْكَسِرْ، الظَّرْفُ مِنْهُ مُنْكَسَرٌ', 'Bāb infiʿāl — اِنْكَسَرَ to break, get broken (lāzim)'),
+      L('بَابُ الِافْتِعَالِ' + ': ' + 'اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا فَهُوَ مُجْتَمِعٌ، الْأَمْرُ مِنْهُ اِجْتَمِعْ، وَالنَّهْيُ عَنْهُ لَا تَجْتَمِعْ، الظَّرْفُ مِنْهُ مُجْتَمَعٌ', 'Bāb iftiʿāl — اِجْتَمَعَ to gather (lāzim)'),
+      L('بَابُ الِاسْتِفْعَالِ' + ': ' + 'اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا فَهُوَ مُسْتَغْفِرٌ، وَاسْتُغْفِرَ يُسْتَغْفَرُ اِسْتِغْفَارًا فَهُوَ مُسْتَغْفَرٌ، الْأَمْرُ مِنْهُ اِسْتَغْفِرْ، وَالنَّهْيُ عَنْهُ لَا تَسْتَغْفِرْ، الظَّرْفُ مِنْهُ مُسْتَغْفَرٌ', 'Bāb istifʿāl — اِسْتَغْفَرَ to ask forgiveness (mutaʿaddī)'),
+      L('بَابُ الِافْعِلَالِ' + ': ' + 'اِحْمَرَّ يَحْمَرُّ اِحْمِرَارًا فَهُوَ مُحْمَرٌّ، الْأَمْرُ مِنْهُ اِحْمَرَّ، وَالنَّهْيُ عَنْهُ لَا تَحْمَرَّ، الظَّرْفُ مِنْهُ مُحْمَرٌّ', 'Bāb ifʿilāl — اِحْمَرَّ to become red (lāzim)'),
+      L('بَابُ الِافْعِيلَالِ' + ': ' + 'اِدْهَامَّ يَدْهَامُّ اِدْهِيمَامًا فَهُوَ مُدْهَامٌّ، الْأَمْرُ مِنْهُ اِدْهَامَّ، وَالنَّهْيُ عَنْهُ لَا تَدْهَامَّ، الظَّرْفُ مِنْهُ مُدْهَامٌّ', 'Bāb ifʿīlāl — اِدْهَامَّ to become very black (lāzim)'),
+      L('بَابُ الِافْعِيعَالِ' + ': ' + 'اِخْشَوْشَنَ يَخْشَوْشِنُ اِخْشِيشَانًا فَهُوَ مُخْشَوْشِنٌ، الْأَمْرُ مِنْهُ اِخْشَوْشِنْ، وَالنَّهْيُ عَنْهُ لَا تَخْشَوْشِنْ، الظَّرْفُ مِنْهُ مُخْشَوْشَنٌ', 'Bāb ifʿīʿāl — اِخْشَوْشَنَ to become very rough (lāzim)'),
+      L('بَابُ الِافْعِوَّالِ' + ': ' + 'اِجْلَوَّذَ يَجْلَوِّذُ اِجْلِوَّاذًا فَهُوَ مُجْلَوِّذٌ، الْأَمْرُ مِنْهُ اِجْلَوِّذْ، وَالنَّهْيُ عَنْهُ لَا تَجْلَوِّذْ، الظَّرْفُ مِنْهُ مُجْلَوَّذٌ', 'Bāb ifʿiwwāl — اِجْلَوَّذَ to walk fast (lāzim)'),
+      L('بَابُ الْفَعْلَلَةِ' + ': ' + 'سَرْوَلَ يُسَرْوِلُ سَرْوَلَةً فَهُوَ مُسَرْوِلٌ، وَسُرْوِلَ يُسَرْوَلُ سَرْوَلَةً فَهُوَ مُسَرْوَلٌ، الْأَمْرُ مِنْهُ سَرْوِلْ، وَالنَّهْيُ عَنْهُ لَا تُسَرْوِلْ، الظَّرْفُ مِنْهُ مُسَرْوَلٌ', 'Bāb faʿlalah (4-letter) — سَرْوَلَ to dress in trousers (mutaʿaddī)'),
+      L('بَابُ التَّفَعْلُلِ' + ': ' + 'تَسَرْوَلَ يَتَسَرْوَلُ تَسَرْوُلًا فَهُوَ مُتَسَرْوِلٌ، الْأَمْرُ مِنْهُ تَسَرْوَلْ، وَالنَّهْيُ عَنْهُ لَا تَتَسَرْوَلْ، الظَّرْفُ مِنْهُ مُتَسَرْوَلٌ', 'Bāb tafaʿlul (4-letter) — تَسَرْوَلَ to put on trousers (lāzim)'),
+      L('بَابُ الِافْعِنْلَالِ' + ': ' + 'اِحْرَنْجَمَ يَحْرَنْجِمُ اِحْرِنْجَامًا فَهُوَ مُحْرَنْجِمٌ، الْأَمْرُ مِنْهُ اِحْرَنْجِمْ، وَالنَّهْيُ عَنْهُ لَا تَحْرَنْجِمْ، الظَّرْفُ مِنْهُ مُحْرَنْجَمٌ', 'Bāb ifʿinlāl (4-letter) — اِحْرَنْجَمَ to gather (lāzim)'),
+      L('بَابُ الِافْعِلَّالِ' + ': ' + 'اِقْشَعَرَّ يَقْشَعِرُّ اِقْشِعْرَارًا فَهُوَ مُقْشَعِرٌّ، الْأَمْرُ مِنْهُ اِقْشَعِرَّ، وَالنَّهْيُ عَنْهُ لَا تَقْشَعِرَّ، الظَّرْفُ مِنْهُ مُقْشَعَرٌّ', 'Bāb ifʿillāl (4-letter) — اِقْشَعَرَّ to shiver (lāzim)'),
+      L('كَرُمَ يَكْرُمُ' + ': ' + 'كَرُمَ يَكْرُمُ كَرَامَةً فَهُوَ كَرِيمٌ، الْأَمْرُ مِنْهُ اُكْرُمْ، وَالنَّهْيُ عَنْهُ لَا تَكْرُمْ، الظَّرْفُ مِنْهُ مَكْرَمٌ، وَأَفْعَلُ التَّفْضِيلِ مِنْهُ أَكْرَمُ', 'Thulāthī karuma yakrumu — to be noble (always lāzim)'),
+      L('سَمِعَ يَسْمَعُ' + ': ' + 'سَمِعَ يَسْمَعُ سَمْعًا فَهُوَ سَامِعٌ، وَسُمِعَ يُسْمَعُ سَمْعًا فَهُوَ مَسْمُوعٌ، الْأَمْرُ مِنْهُ اِسْمَعْ، وَالنَّهْيُ عَنْهُ لَا تَسْمَعْ، الظَّرْفُ مِنْهُ مَسْمَعٌ، وَالْآلَةُ مِنْهُ مِسْمَعٌ، وَأَفْعَلُ التَّفْضِيلِ مِنْهُ أَسْمَعُ', 'Thulāthī samiʿa yasmaʿu — to hear (this verb is mutaʿaddī; the bāb is mostly lāzim, e.g. فَرِحَ)'),
+    ],
+    rule: [{ heading: 'Quick check before you recite', points: [
+      'Is it lāzim? → no passive line.',
+      'Is the māḍī 4 letters (أَفْعَلَ، فَعَّلَ، فَاعَلَ، فَعْلَلَ)? → muḍāriʿ starts with يُـ.',
+      'مُـ + kasrah = doer; مُـ + fatḥah = done-to and place.',
+    ] }],
+    drill: [],
+    qa: [
+      { q: 'Recite the gardān of بَابُ الْإِفْعَالِ (Bāb ifʿāl).', a: ['أَكْرَمَ يُكْرِمُ إِكْرَامًا فَهُوَ مُكْرِمٌ، وَأُكْرِمَ يُكْرَمُ إِكْرَامًا فَهُوَ مُكْرَمٌ، الْأَمْرُ مِنْهُ أَكْرِمْ، وَالنَّهْيُ عَنْهُ لَا تُكْرِمْ، الظَّرْفُ مِنْهُ مُكْرَمٌ'] },
+      { q: 'Recite the gardān of بَابُ التَّفْعِيلِ (Bāb tafʿīl).', a: ['كَرَّمَ يُكَرِّمُ تَكْرِيمًا فَهُوَ مُكَرِّمٌ، وَكُرِّمَ يُكَرَّمُ تَكْرِيمًا فَهُوَ مُكَرَّمٌ، الْأَمْرُ مِنْهُ كَرِّمْ، وَالنَّهْيُ عَنْهُ لَا تُكَرِّمْ، الظَّرْفُ مِنْهُ مُكَرَّمٌ'] },
+      { q: 'Recite the gardān of بَابُ الْمُفَاعَلَةِ (Bāb mufāʿalah).', a: ['خَاصَمَ يُخَاصِمُ مُخَاصَمَةً وَخِصَامًا فَهُوَ مُخَاصِمٌ، وَخُوصِمَ يُخَاصَمُ مُخَاصَمَةً وَخِصَامًا فَهُوَ مُخَاصَمٌ، الْأَمْرُ مِنْهُ خَاصِمْ، وَالنَّهْيُ عَنْهُ لَا تُخَاصِمْ، الظَّرْفُ مِنْهُ مُخَاصَمٌ'] },
+      { q: 'Recite the gardān of بَابُ التَّفَاعُلِ (Bāb tafāʿul).', a: ['تَخَاصَمَ يَتَخَاصَمُ تَخَاصُمًا فَهُوَ مُتَخَاصِمٌ، الْأَمْرُ مِنْهُ تَخَاصَمْ، وَالنَّهْيُ عَنْهُ لَا تَتَخَاصَمْ، الظَّرْفُ مِنْهُ مُتَخَاصَمٌ'] },
+      { q: 'Recite the gardān of بَابُ التَّفَعُّلِ (Bāb tafaʿʿul).', a: ['تَقَطَّعَ يَتَقَطَّعُ تَقَطُّعًا فَهُوَ مُتَقَطِّعٌ، الْأَمْرُ مِنْهُ تَقَطَّعْ، وَالنَّهْيُ عَنْهُ لَا تَتَقَطَّعْ، الظَّرْفُ مِنْهُ مُتَقَطَّعٌ'] },
+      { q: 'Recite the gardān of بَابُ الِانْفِعَالِ (Bāb infiʿāl).', a: ['اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا فَهُوَ مُنْكَسِرٌ، الْأَمْرُ مِنْهُ اِنْكَسِرْ، وَالنَّهْيُ عَنْهُ لَا تَنْكَسِرْ، الظَّرْفُ مِنْهُ مُنْكَسَرٌ'] },
+      { q: 'Recite the gardān of بَابُ الِافْتِعَالِ (Bāb iftiʿāl).', a: ['اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا فَهُوَ مُجْتَمِعٌ، الْأَمْرُ مِنْهُ اِجْتَمِعْ، وَالنَّهْيُ عَنْهُ لَا تَجْتَمِعْ، الظَّرْفُ مِنْهُ مُجْتَمَعٌ'] },
+      { q: 'Recite the gardān of بَابُ الِاسْتِفْعَالِ (Bāb istifʿāl).', a: ['اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا فَهُوَ مُسْتَغْفِرٌ، وَاسْتُغْفِرَ يُسْتَغْفَرُ اِسْتِغْفَارًا فَهُوَ مُسْتَغْفَرٌ، الْأَمْرُ مِنْهُ اِسْتَغْفِرْ، وَالنَّهْيُ عَنْهُ لَا تَسْتَغْفِرْ، الظَّرْفُ مِنْهُ مُسْتَغْفَرٌ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِلَالِ (Bāb ifʿilāl).', a: ['اِحْمَرَّ يَحْمَرُّ اِحْمِرَارًا فَهُوَ مُحْمَرٌّ، الْأَمْرُ مِنْهُ اِحْمَرَّ، وَالنَّهْيُ عَنْهُ لَا تَحْمَرَّ، الظَّرْفُ مِنْهُ مُحْمَرٌّ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِيلَالِ (Bāb ifʿīlāl).', a: ['اِدْهَامَّ يَدْهَامُّ اِدْهِيمَامًا فَهُوَ مُدْهَامٌّ، الْأَمْرُ مِنْهُ اِدْهَامَّ، وَالنَّهْيُ عَنْهُ لَا تَدْهَامَّ، الظَّرْفُ مِنْهُ مُدْهَامٌّ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِيعَالِ (Bāb ifʿīʿāl).', a: ['اِخْشَوْشَنَ يَخْشَوْشِنُ اِخْشِيشَانًا فَهُوَ مُخْشَوْشِنٌ، الْأَمْرُ مِنْهُ اِخْشَوْشِنْ، وَالنَّهْيُ عَنْهُ لَا تَخْشَوْشِنْ، الظَّرْفُ مِنْهُ مُخْشَوْشَنٌ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِوَّالِ (Bāb ifʿiwwāl).', a: ['اِجْلَوَّذَ يَجْلَوِّذُ اِجْلِوَّاذًا فَهُوَ مُجْلَوِّذٌ، الْأَمْرُ مِنْهُ اِجْلَوِّذْ، وَالنَّهْيُ عَنْهُ لَا تَجْلَوِّذْ، الظَّرْفُ مِنْهُ مُجْلَوَّذٌ'] },
+      { q: 'Recite the gardān of بَابُ الْفَعْلَلَةِ (Bāb faʿlalah (4-letter)).', a: ['سَرْوَلَ يُسَرْوِلُ سَرْوَلَةً فَهُوَ مُسَرْوِلٌ، وَسُرْوِلَ يُسَرْوَلُ سَرْوَلَةً فَهُوَ مُسَرْوَلٌ، الْأَمْرُ مِنْهُ سَرْوِلْ، وَالنَّهْيُ عَنْهُ لَا تُسَرْوِلْ، الظَّرْفُ مِنْهُ مُسَرْوَلٌ'] },
+      { q: 'Recite the gardān of بَابُ التَّفَعْلُلِ (Bāb tafaʿlul (4-letter)).', a: ['تَسَرْوَلَ يَتَسَرْوَلُ تَسَرْوُلًا فَهُوَ مُتَسَرْوِلٌ، الْأَمْرُ مِنْهُ تَسَرْوَلْ، وَالنَّهْيُ عَنْهُ لَا تَتَسَرْوَلْ، الظَّرْفُ مِنْهُ مُتَسَرْوَلٌ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِنْلَالِ (Bāb ifʿinlāl (4-letter)).', a: ['اِحْرَنْجَمَ يَحْرَنْجِمُ اِحْرِنْجَامًا فَهُوَ مُحْرَنْجِمٌ، الْأَمْرُ مِنْهُ اِحْرَنْجِمْ، وَالنَّهْيُ عَنْهُ لَا تَحْرَنْجِمْ، الظَّرْفُ مِنْهُ مُحْرَنْجَمٌ'] },
+      { q: 'Recite the gardān of بَابُ الِافْعِلَّالِ (Bāb ifʿillāl (4-letter)).', a: ['اِقْشَعَرَّ يَقْشَعِرُّ اِقْشِعْرَارًا فَهُوَ مُقْشَعِرٌّ، الْأَمْرُ مِنْهُ اِقْشَعِرَّ، وَالنَّهْيُ عَنْهُ لَا تَقْشَعِرَّ، الظَّرْفُ مِنْهُ مُقْشَعَرٌّ'] },
+      { q: 'Recite the gardān of كَرُمَ يَكْرُمُ (Thulāthī karuma yakrumu).', a: ['كَرُمَ يَكْرُمُ كَرَامَةً فَهُوَ كَرِيمٌ، الْأَمْرُ مِنْهُ اُكْرُمْ، وَالنَّهْيُ عَنْهُ لَا تَكْرُمْ، الظَّرْفُ مِنْهُ مَكْرَمٌ، وَأَفْعَلُ التَّفْضِيلِ مِنْهُ أَكْرَمُ'] },
+      { q: 'Recite the gardān of سَمِعَ يَسْمَعُ (Thulāthī samiʿa yasmaʿu).', a: ['سَمِعَ يَسْمَعُ سَمْعًا فَهُوَ سَامِعٌ، وَسُمِعَ يُسْمَعُ سَمْعًا فَهُوَ مَسْمُوعٌ، الْأَمْرُ مِنْهُ اِسْمَعْ، وَالنَّهْيُ عَنْهُ لَا تَسْمَعْ، الظَّرْفُ مِنْهُ مَسْمَعٌ، وَالْآلَةُ مِنْهُ مِسْمَعٌ، وَأَفْعَلُ التَّفْضِيلِ مِنْهُ أَسْمَعُ'] },
     ],
   }),
 
@@ -194,7 +270,7 @@ export const SARF_ENTRIES: Entry[] = [
       { term: 'Thulāthī mujarrad', termArabic: 'الثُّلَاثِيُّ الْمُجَرَّدُ', definition: 'A plain 3-letter verb with no extra letters; its maṣdar has no fixed rule.' },
       { term: 'Maṣdar mīmī', termArabic: 'الْمَصْدَرُ الْمِيمِيُّ', definition: 'A maṣdar starting with an extra mīm: مَرْجِعٌ، مَدْخَلٌ، مَحَبَّةٌ — except bāb mufāʿalah.' },
     ],
-    drill: [0, 1, 3, 6, 8, 11],
+    drill: [],
     qa: [
       { q: 'What is a maṣdar?', a: ['A noun that is the root of the verbs and derived words — the action itself, like قَتْلٌ “killing”.'] },
       { q: 'Does the maṣdar of a simple three-letter verb have a rule?', a: ['No — it is learned by hearing (samāʿī). The book gives the common shapes, e.g. قَتْلٌ، رَحْمَةٌ، بُشْرَى، غُفْرَانٌ، طَلَبٌ، ذَهَابٌ، زَهَادَةٌ.'] },
@@ -251,7 +327,7 @@ export const SARF_ENTRIES: Entry[] = [
       'Used for: 3-letter nouns, feminine endings, duals, afʿāl plurals, extra ـان — the ending is kept.',
     ] }],
     defs: [{ term: 'Taṣghīr', termArabic: 'التَّصْغِيرُ', definition: 'Making a noun “little” (less in quality or quantity) by the pattern fuʿayl: حَسَنٌ → حُسَيْنٌ.' }],
-    drill: [1, 3, 5, 6, 8],
+    drill: [],
     qa: [
       { q: 'What is taṣghīr?', a: ['Making something less in quality or quantity by a special change in a declinable noun.'] },
       { q: 'How is fuʿayl formed?', a: ['First letter ḍammah, second letter fatḥah, and a sākin yāʾ added as the third letter.'] },
@@ -262,8 +338,11 @@ export const SARF_ENTRIES: Entry[] = [
   }),
 ];
 
+/** Lesson 7, its gardāns, Lesson 8, Lesson 9 — numbered in that order. */
+export const SARF_ENTRIES: Entry[] = SARF_LIST.map((e, i) => ({ ...e, position: i + 1 }));
+
 /* Exam Prep → Key terms */
-export const SARF_GLOSSARY: GlossaryGroup[] = SARF_ENTRIES.map((e) => ({
+export const SARF_GLOSSARY: GlossaryGroup[] = SARF_ENTRIES.filter((e) => e.rules?.definitions.length).map((e) => ({
   heading: e.topic,
   terms: (e.rules?.definitions ?? []).map((d) => ({ term: d.term, arabic: d.termArabic ?? '', meaning: d.definition })),
 }));
