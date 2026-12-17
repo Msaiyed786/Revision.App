@@ -87,6 +87,23 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
       return !v;
     });
 
+  const hasReading = !!entry.reading?.length;
+  const notesBlock = entry.explanation.length > 0 && (
+        <section className="block">
+          <h2 className="h2">{hasReading ? 'Understand it first' : 'Explanation & notes'}</h2>
+          {entry.explanation.map((s, i) => (
+            <details key={s.heading + i} className="fold" open={hasReading || i === 0}>
+              <summary>{s.heading}</summary>
+              <ul className="points">
+                {s.points.map((p, j) => (
+                  <li key={j}><Text>{p}</Text></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </section>
+  );
+
   return (
     <article className="study">
       <header className="study-head">
@@ -113,6 +130,8 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
           {ns?.sourceArabic && <p className="arabic source-ar" lang="ar" dir="rtl">{ar(ns.sourceArabic)}</p>}
         </section>
       )}
+
+      {hasReading && notesBlock}
 
       {entry.reading && entry.reading.length > 0 && (
         <section className="block reading" aria-label="Read and translate">
@@ -164,21 +183,7 @@ export default function StudyView({ entry, kitab }: { entry: Entry; kitab: Kitab
         </section>
       )}
 
-      {entry.explanation.length > 0 && (
-        <section className="block">
-          <h2 className="h2">Explanation &amp; notes</h2>
-          {entry.explanation.map((s, i) => (
-            <details key={s.heading + i} className="fold" open={i === 0}>
-              <summary>{s.heading}</summary>
-              <ul className="points">
-                {s.points.map((p, j) => (
-                  <li key={j}><Text>{p}</Text></li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </section>
-      )}
+      {!hasReading && notesBlock}
 
       {kitab.tabStyle === 'madhhab' ? (
         <section className="block">

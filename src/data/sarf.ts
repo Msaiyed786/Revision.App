@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Imdād al-Ṣarf — Lessons 7–9 (pp. 203–213), oral exam
+   Imdād al-Ṣarf — Lessons 7–9 (pp. 203–209), oral exam
    --------------------------------------------------------------------------
-   Lesson 7: Khawāṣṣ al-abwāb (what each bāb adds to the meaning)
-   Lesson 8: Awzān al-maṣdar (measures of the maṣdar)
-   Lesson 9: Ism al-taṣghīr (the diminutive)
-   Every example is fully voweled, with the bāb it belongs to and how to
-   pronounce it. Ids are stable: entries `sarf-{n}`, prompts `s{n}-p{k}`.
+   One section per lesson. Each opens with “Understand it first” — the
+   book’s notes rewritten in plain English — then every example from the
+   book, fully voweled, with the reason in a line.
+   Ids are stable: entries `sarf-{n}`, prompts `s{n}-p{k}`.
    ========================================================================== */
 
 import type { Entry } from './schema';
@@ -13,301 +12,258 @@ import type { GlossaryGroup } from './glossary';
 import { build, L, round } from './madinah3-build';
 
 const K = { kitab: 'sarf', idp: 's' } as const;
-const S7 = 'Lesson 7 · Khawāṣṣ';
-const S8 = 'Lesson 8 · Maṣdar';
-const S9 = 'Lesson 9 · Taṣghīr';
-const T7 = 'Lesson 7 · Khawāṣṣ al-abwāb';
-const T8 = 'Lesson 8 · Awzān al-maṣdar';
-const T9 = 'Lesson 9 · Ism al-taṣghīr';
-
-const WASL = 'Hamzat waṣl: said “i-” only at the very start; after فَ / وَ it drops — join straight on.';
 
 export const SARF_ENTRIES: Entry[] = [
-  /* ---------------- Lesson 7: Khawāṣṣ al-abwāb ---------------- */
+  /* ======================= Lesson 7 ======================= */
   build({
-    ...K, section: S7, n: 1,
-    title: '1. Taʿdiyah — making a verb transitive',
-    titleArabic: 'خَوَاصُّ الْأَبْوَابِ — (١) التَّعْدِيَةُ',
-    topic: T7, pageRef: 'p. 203',
-    keywords: ['Khawāṣṣ al-abwāb (خواص الأبواب)', 'Taʿdiyah (التعدية)'],
-    reading: [
-      L('خَوَاصُّ الْأَبْوَابِ', 'The characteristics of the abwāb (verb forms).', ['خَوَاصُّ — plural of خَاصَّةٌ: a special meaning a bāb gives. Doubled ṣād: “khawāṣṣu”.', 'الْأَبْوَابِ — plural of بَابٌ, muḍāf ilayh (kasrah).']),
-      L('لِكُلِّ بَابٍ خَوَاصُّ كَثِيرَةٌ تُفْهَمُ مِنْ سِيَاقِ الْكَلَامِ، وَهٰذِهِ أَشْهَرُهَا.', 'Each bāb has many special meanings, understood from the context of the sentence; these are the best-known.', ['خَوَاصُّ — mubtadaʾ placed after لِكُلِّ بَابٍ; no tanwīn (mafāʿil pattern).'], ['سِيَاقٌ — context']),
-      L('(١) التَّعْدِيَةُ: أَنْ يُجْعَلَ الْفِعْلُ اللَّازِمُ مُتَعَدِّيًا، أَوْ يُزَادَ فِي الْمُتَعَدِّي مَفْعُولٌ آخَرُ.', '(1) Taʿdiyah: making an intransitive verb transitive, or adding another object to a transitive verb.', ['مُتَعَدِّيًا — second object of يُجْعَلَ, fatḥah tanwīn. مَفْعُولٌ — nāʾib fāʿil of يُزَادَ.'], ['لَازِمٌ — intransitive (takes no object)', 'مُتَعَدٍّ — transitive (takes an object)']),
-      L('تُوجَدُ كَثِيرًا فِي بَابِ الْإِفْعَالِ وَبَابِ التَّفْعِيلِ.', 'It is found a lot in bāb al-ifʿāl and bāb al-tafʿīl.'),
-      L('كَرُمَ ← أَكْرَمَ (إِفْعَالٌ) وَكَرَّمَ (تَفْعِيلٌ)', 'karuma (he was noble) → akrama and karrama (he honoured / respected)', [
-        'كَرُمَ — lāzim: “كَرُمَ زَيْدٌ” (Zayd was noble), no object.',
-        'أَكْرَمَ — bāb ifʿāl: hamzat qaṭʿ with fatḥah, always pronounced: “akrama”.',
-        'كَرَّمَ — bāb tafʿīl: shaddah on the middle letter: “karrama”.',
-      ]),
-      L('كَرُمَ زَيْدٌ ← أَكْرَمْتُ زَيْدًا', 'Zayd was noble → I honoured Zayd. (extra example)', ['زَيْدٌ — fāʿil (ḍammah) of the lāzim verb; زَيْدًا — mafʿūl bihi (fatḥah) once the verb becomes mutaʿaddī.']),
-      L('خَرَجَ الطَّالِبُ ← أَخْرَجْتُ الطَّالِبَ', 'The student went out → I took the student out. (extra example)'),
-      L('لَبِسَ الْوَلَدُ الثَّوْبَ ← أَلْبَسْتُ الْوَلَدَ الثَّوْبَ', 'The boy put on the garment → I dressed the boy in the garment — now two objects. (extra example)', ['الْوَلَدَ — first object; الثَّوْبَ — second object.']),
+    ...K, n: 1,
+    title: 'Lesson 7: Khawāṣṣ al-abwāb — the 6 special meanings',
+    titleArabic: 'الدَّرْسُ السَّابِعُ: خَوَاصُّ الْأَبْوَابِ',
+    topic: 'Lesson 7 · Khawāṣṣ al-abwāb',
+    pageRef: 'pp. 203–205',
+    keywords: ['Khawāṣṣ al-abwāb (خواص الأبواب)', 'Taʿdiyah (التعدية)', 'Mushārakah (المشاركة)', 'Muṭāwaʿah (المطاوعة)', 'Mubālaghah (المبالغة)', 'Ṭalab (الطلب)', 'Luzūm (اللزوم)'],
+    notes: [
+      { heading: 'The big idea (read this first)', points: [
+        'Arabic words come from a 3-letter root, e.g. ك ر م (nobility).',
+        'You can put that root into different “moulds” by adding letters: كَرُمَ، أَكْرَمَ، كَرَّمَ… Each mould is called a bāb (plural abwāb).',
+        'Each mould changes the meaning in a typical way. That typical change is its khāṣṣah (special meaning, plural khawāṣṣ).',
+        'Simple rule: extra letters = extra meaning.',
+        'This lesson = the 6 most common khawāṣṣ. Remember them with: “To Make Many Men Talk Loudly” → Taʿdiyah, Mushārakah, Muṭāwaʿah, Mubālaghah, Ṭalab, Luzūm.',
+      ] },
+      { heading: '1. Taʿdiyah (التَّعْدِيَةُ) = make it DO something TO someone', points: [
+        'Some verbs have no object: كَرُمَ “he was noble” — it is just about him. That is lāzim (intransitive).',
+        'Put it in the mould أَفْعَلَ or فَعَّلَ and now it acts on someone: أَكْرَمَهُ / كَرَّمَهُ “he honoured HIM”. That is mutaʿaddī (transitive).',
+        'If the verb already had one object, taʿdiyah gives it a second one.',
+        'Test: can you ask “whom / what?” after it? If yes, it is transitive.',
+        'Bāb: ifʿāl (أَفْعَلَ) and tafʿīl (فَعَّلَ).',
+      ] },
+      { heading: '2. Mushārakah (الْمُشَارَكَةُ) = WITH each other', points: [
+        'Two people do the action to each other — like “fight”, “argue”, “meet”.',
+        'فَاعَلَ (mufāʿalah): خَاصَمَ زَيْدٌ عَمْرًا — Zayd argued with ʿAmr. In the grammar one is the doer and one is the object, but both are really doing it.',
+        'تَفَاعَلَ (tafāʿul): تَخَاصَمَ زَيْدٌ وَعَمْرٌو — Zayd and ʿAmr argued with each other. Both are doers.',
+        'Clue: a long ā after the first root letter (خَا…).',
+      ] },
+      { heading: '3. Muṭāwaʿah (الْمُطَاوَعَةُ) = it LET it happen (“so it got …”)', points: [
+        'Always two steps: someone does something to a thing → the thing accepts it.',
+        '“I broke the wood, so it broke” — كَسَرْتُ الْخَشَبَ فَانْكَسَرَ.',
+        'The second verb has no object: its doer is the thing that was affected.',
+        'Clue: the sentence has فَـ “so” in the middle.',
+        'Bāb: infiʿāl اِنْفَعَلَ، iftiʿāl اِفْتَعَلَ، tafaʿʿul تَفَعَّلَ, and the four-letter ones tafaʿlul تَفَعْلَلَ، ifʿinlāl اِفْعَنْلَلَ، ifʿillāl اِفْعَلَلَّ.',
+      ] },
+      { heading: '4. Mubālaghah (الْمُبَالَغَةُ) = VERY / a LOT', points: [
+        'The mould makes the meaning stronger, in amount or in quality.',
+        'حَمِدَ “he praised” → حَمَّدَ “he praised again and again”.',
+        'خَشُنَ “he was rough” → اِخْشَوْشَنَ “he became VERY rough” — the more letters, the stronger.',
+        'Bāb: ifʿāl, tafʿīl, ifʿīʿāl اِفْعَوْعَلَ، ifʿiwwāl اِفْعَوَّلَ.',
+      ] },
+      { heading: '5. Ṭalab (الطَّلَبُ) = ASKING FOR it', points: [
+        'The verb means “to ask for / want” the root meaning.',
+        'غَفَرَ “he forgave” → اِسْتَغْفَرَ “he ASKED for forgiveness”.',
+        'Clue: اِسْتَـ at the start usually means “asked for”.',
+        'Bāb: istifʿāl اِسْتَفْعَلَ and tafaʿʿul تَفَعَّلَ (تَعَجَّلَ “wanted it quickly”).',
+      ] },
+      { heading: '6. Luzūm (اللُّزُومُ) = NEVER takes an object', points: [
+        'Some moulds are intransitive — they describe a state or a change in yourself: “became red”, “shivered”, “split”.',
+        'ALWAYS lāzim: infiʿāl (اِنْفَطَرَ)، ifʿilāl (اِحْمَرَّ)، ifʿīlāl (اِدْهَامَّ)، ifʿinlāl (اِحْرَنْجَمَ)، ifʿillāl (اِقْشَعَرَّ)، and كَرُمَ يَكْرُمُ.',
+        'MOSTLY lāzim: ifʿīʿāl (اِخْشَوْشَنَ)، ifʿiwwāl (اِجْلَوَّذَ)، and سَمِعَ يَسْمَعُ (فَرِحَ).',
+        'Colours and body states (red, black, shivering) are always luzūm.',
+      ] },
+      { heading: 'Reading tip (for the oral)', points: [
+        'أَفْعَلَ starts with hamzat qaṭʿ (أَ) — always pronounced: “akrama”.',
+        'اِنْفَعَلَ، اِفْتَعَلَ، اِسْتَفْعَلَ… start with hamzat waṣl (اِ) — said only at the very start. After فَـ it disappears: فَانْكَسَرَ = “fankasara”, فَاجْتَمَعُوا = “fajtamaʿū”.',
+        'How to answer: name the khāṣṣah → say what it means in one line → name the bāb → give the book’s example.',
+      ] },
     ],
-    rule: [{ heading: 'Taʿdiyah', points: ['Lāzim → mutaʿaddī, or one object → two objects.', 'Mainly bāb ifʿāl (أَفْعَلَ – إِفْعَالٌ) and bāb tafʿīl (فَعَّلَ – تَفْعِيلٌ).', 'Book example: كَرُمَ → أَكْرَمَ / كَرَّمَ “he honoured”.'] }],
+    reading: [
+      L('(١) التَّعْدِيَةُ: كَرُمَ ← أَكْرَمَ، كَرَّمَ', '(1) Taʿdiyah: karuma (he was noble) → akrama, karrama (he honoured someone).', ['أَكْرَمَ — bāb ifʿāl; كَرَّمَ — bāb tafʿīl. Now it needs an object.']),
+      L('كَرُمَ زَيْدٌ ← أَكْرَمْتُ زَيْدًا', 'Zayd was noble → I honoured Zayd. (extra example)', ['زَيْدٌ doer (ḍammah) → زَيْدًا object (fatḥah).']),
+      L('(٢) الْمُشَارَكَةُ: خَاصَمَ، تَخَاصَمَ', '(2) Mushārakah: khāṣama, takhāṣama — to fight / argue with each other.', ['خَاصَمَ — bāb mufāʿalah; تَخَاصَمَ — bāb tafāʿul.']),
+      L('خَاصَمَ زَيْدٌ عَمْرًا — تَخَاصَمَ زَيْدٌ وَعَمْرٌو', 'Zayd argued with ʿAmr — Zayd and ʿAmr argued with each other. (extra example)', ['First: one doer + one object. Second: two doers. عَمْرٌو — the wāw is silent.']),
+      L('(٣) الْمُطَاوَعَةُ: قَطَّعَ الْخَشَبَ فَتَقَطَّعَ.', '(3) Muṭāwaʿah: He cut the wood, so it got cut into pieces.', ['تَقَطَّعَ — bāb tafaʿʿul.'], ['خَشَبٌ — wood']),
+      L('جَمَعْتُ الْقَوْمَ فَاجْتَمَعُوا.', 'I gathered the people, so they gathered.', ['اجْتَمَعُوا — bāb iftiʿāl; say “fajtamaʿū”.'], ['قَوْمٌ — people']),
+      L('كَسَرْتُ الْخَشَبَ فَانْكَسَرَ.', 'I broke the wood, so it broke.', ['انْكَسَرَ — bāb infiʿāl; say “fankasara”.']),
+      L('سَرْوَلْتُهُ فَتَسَرْوَلَ.', 'I dressed him in trousers, so he got dressed in them.', ['تَسَرْوَلَ — bāb tafaʿlul (from سِرْوَالٌ, trousers).']),
+      L('حَرْجَمْتُ الْقَوْمَ فَاحْرَنْجَمُوا.', 'I gathered the people, so they gathered.', ['احْرَنْجَمُوا — bāb ifʿinlāl (extra nūn); say “faḥranjamū”.']),
+      L('طَمْأَنْتُهُ فَاطْمَأَنَّ.', 'I reassured him, so he was satisfied (at ease).', ['اطْمَأَنَّ — bāb ifʿillāl (doubled last letter): “faṭmaʾanna”.']),
+      L('(٤) الْمُبَالَغَةُ: أَسْفَرَ الْوَجْهُ.', '(4) Mubālaghah: The face shone very brightly.', ['أَسْفَرَ — bāb ifʿāl. الْوَجْهُ — doer, ḍammah.']),
+      L('حَمَّدَ', 'He praised again and again.', ['bāb tafʿīl — the shaddah = “a lot”.']),
+      L('اِجْلَوَّذَ', 'He ran / walked very fast.', ['bāb ifʿiwwāl: “ijlawwadha”.']),
+      L('اِخْشَوْشَنَ', 'He became very hard / rough.', ['bāb ifʿīʿāl: “ikhshawshana”.']),
+      L('(٥) الطَّلَبُ: اِسْتَغْفَرَ', '(5) Ṭalab: He asked for forgiveness.', ['bāb istifʿāl: اسْتَـ = “asked for”.']),
+      L('تَعَجَّلَ الشَّيْءَ', 'He wanted the thing quickly (demanded it speedily).', ['bāb tafaʿʿul. الشَّيْءَ — object: “ash-shayʾa”.']),
+      L('(٦) اللُّزُومُ: كَرُمَ — اِنْفَطَرَ — اِحْمَرَّ', '(6) Luzūm: He became noble — it split — it became red.', ['كَرُمَ (karuma, ḍammah on the rāʾ); انْفَطَرَ — infiʿāl; احْمَرَّ — ifʿilāl.']),
+      L('اِدْهَامَّ — اِحْرَنْجَمَ — اِقْشَعَرَّ', 'It became (very) black — he gathered — he trembled.', ['ادْهَامَّ — ifʿīlāl; احْرَنْجَمَ — ifʿinlāl; اقْشَعَرَّ — ifʿillāl.']),
+      L('فَرِحَ — اِخْشَوْشَنَ — اِجْلَوَّذَ', 'He became happy — he became rough — he walked fast.', ['فَرِحَ — bāb samiʿa (kasrah on the middle letter). The other two are “mostly” lāzim.']),
+    ],
+    rule: [
+      { heading: 'One-line summary', points: [
+        'Taʿdiyah — makes it take an object — أَفْعَلَ، فَعَّلَ.',
+        'Mushārakah — with each other — فَاعَلَ، تَفَاعَلَ.',
+        'Muṭāwaʿah — “so it got…” — اِنْفَعَلَ، اِفْتَعَلَ، تَفَعَّلَ (+ 4-letter: تَفَعْلَلَ، اِفْعَنْلَلَ، اِفْعَلَلَّ).',
+        'Mubālaghah — very / a lot — أَفْعَلَ، فَعَّلَ، اِفْعَوْعَلَ، اِفْعَوَّلَ.',
+        'Ṭalab — asking for — اِسْتَفْعَلَ، تَفَعَّلَ.',
+        'Luzūm — never an object — always: انفعال، افعلال، افعيلال، افعنلال، افعلّال، كَرُمَ؛ mostly: افعيعال، افعوّال، سَمِعَ.',
+      ] },
+    ],
     defs: [
-      { term: 'Khāṣṣah', termArabic: 'الْخَاصَّةُ ج الْخَوَاصُّ', definition: 'A special meaning a bāb adds to the root, understood from context.' },
-      { term: 'Taʿdiyah', termArabic: 'التَّعْدِيَةُ', definition: 'Making a lāzim verb mutaʿaddī, or giving a mutaʿaddī verb another object. Mostly ifʿāl and tafʿīl: كَرُمَ → أَكْرَمَ، كَرَّمَ.' },
+      { term: 'Bāb', termArabic: 'الْبَابُ ج الْأَبْوَابُ', definition: 'A verb “mould”: a pattern you put the root into, e.g. أَفْعَلَ، فَعَّلَ، اِسْتَفْعَلَ.' },
+      { term: 'Khāṣṣah', termArabic: 'الْخَاصَّةُ ج الْخَوَاصُّ', definition: 'The typical meaning a bāb adds to the root, understood from context.' },
+      { term: 'Taʿdiyah', termArabic: 'التَّعْدِيَةُ', definition: 'Making an intransitive verb transitive (or adding a second object). Ifʿāl, tafʿīl: كَرُمَ → أَكْرَمَ، كَرَّمَ.' },
+      { term: 'Mushārakah', termArabic: 'الْمُشَارَكَةُ', definition: 'Two people doing the action with each other. Mufāʿalah, tafāʿul: خَاصَمَ، تَخَاصَمَ.' },
+      { term: 'Muṭāwaʿah', termArabic: 'الْمُطَاوَعَةُ', definition: 'The thing accepting the effect of the action: كَسَرْتُ الْخَشَبَ فَانْكَسَرَ.' },
+      { term: 'Mubālaghah', termArabic: 'الْمُبَالَغَةُ', definition: 'Making the meaning stronger (very / a lot): حَمَّدَ، اِخْشَوْشَنَ.' },
+      { term: 'Ṭalab', termArabic: 'الطَّلَبُ', definition: 'Asking for the meaning of the root: اِسْتَغْفَرَ، تَعَجَّلَ.' },
+      { term: 'Luzūm', termArabic: 'اللُّزُومُ', definition: 'The bāb being intransitive — never / hardly ever takes an object: اِحْمَرَّ، اِنْفَطَرَ.' },
       { term: 'Lāzim / Mutaʿaddī', termArabic: 'اللَّازِمُ / الْمُتَعَدِّي', definition: 'Intransitive (no object) / transitive (takes an object).' },
     ],
-    drill: [2, 4, 5, 7],
-    qa: [{ q: 'What is taʿdiyah, and in which abwāb is it found? Give the book’s example.', a: ['Making an intransitive verb transitive, or adding another object to a transitive verb.', 'Found a lot in bāb al-ifʿāl and bāb al-tafʿīl: كَرُمَ → أَكْرَمَ / كَرَّمَ (he honoured).'] }],
+    drill: [0, 3, 6, 9, 13, 14, 16],
+    qa: [
+      { q: 'What are the six khawāṣṣ of the abwāb?', a: ['Taʿdiyah, mushārakah, muṭāwaʿah, mubālaghah, ṭalab, luzūm.'] },
+      { q: 'What is taʿdiyah? Which abwāb? Example?', a: ['Making a lāzim verb mutaʿaddī (or adding a second object).', 'Ifʿāl and tafʿīl: كَرُمَ → أَكْرَمَ / كَرَّمَ “he honoured”.'] },
+      { q: 'What is mushārakah? What is the difference between its two abwāb?', a: ['Two people doing the action with each other.', 'Mufāʿalah (خَاصَمَ): one doer, one object in the wording. Tafāʿul (تَخَاصَمَ): both are doers.'] },
+      { q: 'What is muṭāwaʿah? Give two of the book’s sentences.', a: ['The object accepting the effect of the action (“so it got…”).', 'كَسَرْتُ الْخَشَبَ فَانْكَسَرَ · جَمَعْتُ الْقَوْمَ فَاجْتَمَعُوا.'] },
+      { q: 'Which khāṣṣah is in اِسْتَغْفَرَ, and which in اِخْشَوْشَنَ?', a: ['اِسْتَغْفَرَ — ṭalab (asked for forgiveness), bāb istifʿāl.', 'اِخْشَوْشَنَ — mubālaghah (became very rough), bāb ifʿīʿāl.'] },
+      { q: 'Which abwāb are always lāzim, and which are mostly lāzim?', a: ['Always: infiʿāl, ifʿilāl, ifʿīlāl, ifʿinlāl, ifʿillāl, and karuma yakrumu.', 'Mostly: ifʿīʿāl, ifʿiwwāl, and samiʿa yasmaʿu.'] },
+    ],
+    rounds: [
+      round('t1', [['كَسَرْتُ', 'I broke'], ['الْخَشَبَ', 'the wood'], ['فَانْكَسَرَ', 'so it broke']], 'abc', ['and I broke it', 'the woods'], 'Muṭāwaʿah: فَـ joins the action and its result.'),
+      round('t2', [['جَمَعْتُ', 'I gathered'], ['الْقَوْمَ', 'the people'], ['فَاجْتَمَعُوا', 'so they gathered']], 'abc', ['they gathered me', 'the nation'], 'Say “fajtamaʿū” — the hamzat waṣl drops.'),
+    ],
   }),
 
+  /* ======================= Lesson 8 ======================= */
   build({
-    ...K, section: S7, n: 2,
-    title: '2. Mushārakah — two doing it together',
-    titleArabic: '(٢) الْمُشَارَكَةُ',
-    topic: T7, pageRef: 'p. 203',
-    keywords: ['Mushārakah (المشاركة)'],
-    reading: [
-      L('(٢) الْمُشَارَكَةُ: أَنْ يَشْتَرِكَ اثْنَانِ فِي الْفِعْلِ.', '(2) Mushārakah (partnership): two people doing the action together.', ['اثْنَانِ — fāʿil, dual with alif. Hamzat waṣl: “yashtarika-thnāni”.']),
-      L('تُوجَدُ كَثِيرًا فِي بَابِ الْمُفَاعَلَةِ وَبَابِ التَّفَاعُلِ.', 'It is often found in bāb al-mufāʿalah and bāb al-tafāʿul.'),
-      L('خَاصَمَ (مُفَاعَلَةٌ) — تَخَاصَمَ (تَفَاعُلٌ)', 'khāṣama — takhāṣama: to quarrel / fight with each other', ['خَاصَمَ — long ā after the first letter: “khāṣama”.', 'تَخَاصَمَ — تَ + long ā: “takhāṣama”.']),
-      L('خَاصَمَ زَيْدٌ عَمْرًا.', 'Zayd quarrelled with ʿAmr. (extra example)', ['Mufāʿalah: in the wording one is fāʿil (زَيْدٌ) and the other mafʿūl (عَمْرًا), but both take part.']),
-      L('تَخَاصَمَ زَيْدٌ وَعَمْرٌو.', 'Zayd and ʿAmr quarrelled with each other. (extra example)', ['Tafāʿul: both are fāʿil (ḍammah) — no object. عَمْرٌو: the wāw is silent (“ʿamrun”).']),
+    ...K, n: 2,
+    title: 'Lesson 8: Awzān al-maṣdar — the shapes of the maṣdar',
+    titleArabic: 'الدَّرْسُ الثَّامِنُ: أَوْزَانُ الْمَصْدَرِ',
+    topic: 'Lesson 8 · Awzān al-maṣdar',
+    pageRef: 'p. 207',
+    keywords: ['Maṣdar (المصدر)', 'Maṣdar mīmī (المصدر الميمي)'],
+    notes: [
+      { heading: 'What is a maṣdar? (read this first)', points: [
+        'A maṣdar is the ACTION as a noun — in English “-ing” or “the act of”: قَتَلَ “he killed” → قَتْلٌ “killing”; شَرِبَ “he drank” → شُرْبٌ “drinking”.',
+        'It is called maṣdar (“source”) because the verbs and the other words (فَاعِلٌ، مَفْعُولٌ…) all come out of it.',
+      ] },
+      { heading: 'Simple 3-letter verbs: no rule, so learn the shapes', points: [
+        'For a plain 3-letter verb (thulāthī mujarrad) you cannot work out the maṣdar — you just have to know it (samāʿī).',
+        'The book gives the 7 most common shapes. Each shape comes in 3 flavours: the first letter with fatḥah, kasrah or ḍammah. 7 × 3 = 21.',
+        'Easy way to remember the 7 shapes — they grow step by step:',
+        '① short: فَعْلٌ (قَتْلٌ) / فِعْلٌ (عِلْمٌ) / فُعْلٌ (شُرْبٌ)',
+        '② short + ة: فَعْلَةٌ (رَحْمَةٌ) / فِعْلَةٌ (خِدْمَةٌ) / فُعْلَةٌ (قُدْرَةٌ)',
+        '③ short + ى: فَعْلَى (دَعْوَى) / فِعْلَى (ذِكْرَى) / فُعْلَى (بُشْرَى)',
+        '④ + ان: فَعَلَانٌ (طَيَرَانٌ) / فِعْلَانٌ (حِرْمَانٌ) / فُعْلَانٌ (غُفْرَانٌ)',
+        '⑤ two short vowels: فَعَلٌ (طَلَبٌ) / فِعَلٌ (صِغَرٌ) / فُعَلٌ (هُدًى)',
+        '⑥ long ā: فَعَالٌ (ذَهَابٌ) / فِعَالٌ (إِبَاءٌ) / فُعَالٌ (سُؤَالٌ)',
+        '⑦ long ā + ة: فَعَالَةٌ (زَهَادَةٌ) / فِعَالَةٌ (دِرَايَةٌ) / فُعَالَةٌ (بُغَايَةٌ)',
+      ] },
+      { heading: 'Bigger verbs: fixed maṣdar, but some have extra ones', points: [
+        'Verbs with extra letters (mazīd) DO have a fixed maṣdar: فَعَّلَ → تَفْعِيلٌ، فَاعَلَ → مُفَاعَلَةٌ، فَعْلَلَ → فَعْلَلَةٌ.',
+        'But three of them can also use other shapes:',
+        'Tafʿīl (normally تَفْعِيلٌ) also: كِذَابٌ (فِعَالٌ)، كَلَامٌ (فَعَالٌ)، تَسْمِيَةٌ (تَفْعِلَةٌ)، تَكْرَارٌ (تَفْعَالٌ)، كِذَّابٌ (فِعَّالٌ).',
+        'Mufāʿalah (normally مُفَاعَلَةٌ) also: قِتَالٌ (فِعَالٌ) — e.g. قَاتَلَ → مُقَاتَلَةٌ or قِتَالٌ.',
+        'Faʿlalah (normally فَعْلَلَةٌ) also: قَهْقَرَى (فَعْلَلَى)، زِلْزَالٌ (فِعْلَالٌ).',
+      ] },
+      { heading: 'Maṣdar mīmī = a maṣdar that starts with مَـ', points: [
+        'Same meaning as a normal maṣdar, but with an extra mīm at the front: رَجَعَ → رُجُوعٌ or مَرْجِعٌ (returning); دَخَلَ → مَدْخَلٌ (entering).',
+        'Sometimes it ends in ة: مَحَبَّةٌ (love), مَسَرَّةٌ (joy).',
+        'Exception: bāb mufāʿalah. Its maṣdar مُفَاعَلَةٌ already starts with مُ, but that mīm is part of its normal pattern, so it is NOT called maṣdar mīmī.',
+      ] },
     ],
-    rule: [{ heading: 'Mushārakah', points: ['Two (or more) share the action.', 'Bāb mufāʿalah (فَاعَلَ): one is fāʿil, the other mafʿūl in wording.', 'Bāb tafāʿul (تَفَاعَلَ): both are fāʿil, so it is usually lāzim.'] }],
-    defs: [{ term: 'Mushārakah', termArabic: 'الْمُشَارَكَةُ', definition: 'Two people doing the action together. Mufāʿalah and tafāʿul: خَاصَمَ، تَخَاصَمَ.' }],
-    drill: [0, 2, 3, 4],
-    qa: [{ q: 'What is the difference between خَاصَمَ زَيْدٌ عَمْرًا and تَخَاصَمَ زَيْدٌ وَعَمْرٌو?', a: ['Both mean mushārakah. In mufāʿalah one is fāʿil and the other mafʿūl in the wording; in tafāʿul both are fāʿil.'] }],
-    rounds: [round('t1', [['تَخَاصَمَ', 'quarrelled with each other'], ['زَيْدٌ وَعَمْرٌو', 'Zayd and ʿAmr']], 'ba', ['quarrelled with him', 'Zayd’s ʿAmr'], 'Tafāʿul: both are doers — “with each other”.')],
-  }),
-
-  build({
-    ...K, section: S7, n: 3,
-    title: '3. Muṭāwaʿah — accepting the effect',
-    titleArabic: '(٣) الْمُطَاوَعَةُ',
-    topic: T7, pageRef: 'pp. 203–205',
-    keywords: ['Muṭāwaʿah (المطاوعة)'],
     reading: [
-      L('(٣) الْمُطَاوَعَةُ: قَبُولُ أَثَرِ الْفَاعِلِ.', '(3) Muṭāwaʿah (compliance): taking on the effect of the doer’s action.', ['قَبُولُ — khabar; أَثَرِ — muḍāf ilayh.'], ['أَثَرٌ — effect']),
-      L('تُوجَدُ فِي: التَّفَعْلُلِ، وَالِانْفِعَالِ، وَالِافْتِعَالِ، وَالِافْعِنْلَالِ، وَالِافْعِلَّالِ، وَالتَّفَعُّلِ.', 'It is found in tafaʿlul, infiʿāl, iftiʿāl, ifʿinlāl, ifʿillāl and tafaʿʿul.', ['وَالِانْفِعَالِ — read “wa-l-infiʿāli”: the hamzat waṣl drops and the lām takes a kasrah.']),
-      L('(١) قَطَّعَ الْخَشَبَ فَتَقَطَّعَ.', '(1) He cut the wood (into pieces), so it got cut into pieces.', ['قَطَّعَ — tafʿīl (doer acts); تَقَطَّعَ — tafaʿʿul (the wood accepts it).', 'الْخَشَبَ — object, fatḥah.'], ['خَشَبٌ — wood']),
-      L('(٢) جَمَعْتُ الْقَوْمَ فَاجْتَمَعُوا.', '(2) I gathered the people, so they gathered.', ['اجْتَمَعُوا — iftiʿāl. ' + WASL + ' → “fajtamaʿū”.', 'الْقَوْمَ — object, fatḥah.'], ['قَوْمٌ — people, a people']),
-      L('(٣) كَسَرْتُ الْخَشَبَ فَانْكَسَرَ.', '(3) I broke the wood, so it broke.', ['انْكَسَرَ — infiʿāl: “fankasara”.']),
-      L('(٤) سَرْوَلْتُهُ فَتَسَرْوَلَ.', '(4) I dressed him in trousers, so he put them on.', ['سَرْوَلَ — four-letter verb (faʿlala); تَسَرْوَلَ — tafaʿlul.'], ['سِرْوَالٌ — trousers, pyjama-trousers']),
-      L('(٥) حَرْجَمْتُ الْقَوْمَ فَاحْرَنْجَمُوا.', '(5) I gathered the people, so they gathered.', ['احْرَنْجَمُوا — ifʿinlāl (extra nūn after the rāʾ): “faḥranjamū”.']),
-      L('(٦) طَمْأَنْتُهُ فَاطْمَأَنَّ.', '(6) I put him at ease, so he was at ease (satisfied).', ['اطْمَأَنَّ — ifʿillāl: doubled last letter: “faṭmaʾanna”.']),
+      L('الْمَصْدَرُ اسْمٌ هُوَ أَصْلُ الْأَفْعَالِ وَالْمُشْتَقَّاتِ.', 'The maṣdar is a noun that is the root of the verbs and the derived words.', ['أَصْلُ — khabar of هُوَ, ḍammah.']),
+      L('قَتْلٌ — عِلْمٌ — شُرْبٌ', 'killing — knowledge — drinking (فَعْلٌ / فِعْلٌ / فُعْلٌ)', ['Only the first vowel changes; the second letter has sukūn.']),
+      L('رَحْمَةٌ — خِدْمَةٌ — قُدْرَةٌ', 'mercy — service — power (فَعْلَةٌ / فِعْلَةٌ / فُعْلَةٌ)'),
+      L('دَعْوَى — ذِكْرَى — بُشْرَى', 'claim — reminder — good news (فَعْلَى / فِعْلَى / فُعْلَى)', ['Ends in alif maqṣūrah: no tanwīn.']),
+      L('طَيَرَانٌ — حِرْمَانٌ — غُفْرَانٌ', 'flying — deprivation — forgiveness (فَعَلَانٌ / فِعْلَانٌ / فُعْلَانٌ)', ['طَيَرَانٌ has fatḥah on the yāʾ: “ṭayarān”.']),
+      L('طَلَبٌ — صِغَرٌ — هُدًى', 'seeking — smallness — guidance (فَعَلٌ / فِعَلٌ / فُعَلٌ)', ['هُدًى is read “hudan”.']),
+      L('ذَهَابٌ — إِبَاءٌ — سُؤَالٌ', 'going — refusing — asking (فَعَالٌ / فِعَالٌ / فُعَالٌ)'),
+      L('زَهَادَةٌ — دِرَايَةٌ — بُغَايَةٌ', 'abstinence — knowing — seeking (فَعَالَةٌ / فِعَالَةٌ / فُعَالَةٌ)'),
+      L('بَابُ التَّفْعِيلِ: كِذَابٌ، كَلَامٌ، تَسْمِيَةٌ، تَكْرَارٌ، كِذَّابٌ', 'Bāb tafʿīl also has: kidhāb, kalām, tasmiyah, takrār, kidhdhāb.', ['كِذَابٌ (no shaddah) and كِذَّابٌ (shaddah) — both from كَذَّبَ.']),
+      L('بَابُ الْمُفَاعَلَةِ: قِتَالٌ', 'Bāb mufāʿalah also has: qitāl (fighting).'),
+      L('بَابُ الْفَعْلَلَةِ: قَهْقَرَى، زِلْزَالٌ', 'Bāb faʿlalah also has: qahqarā (walking backwards), zilzāl (earthquake).'),
+      L('الْمَصْدَرُ الْمِيمِيُّ: مَرْجِعٌ، مَدْخَلٌ، مَحَبَّةٌ، مَسَرَّةٌ', 'Maṣdar mīmī: returning, entering, love, joy.', ['All start with an extra مَـ.']),
     ],
-    rule: [{ heading: 'Muṭāwaʿah', points: ['Pattern: [doer acts] + فَ + [the object accepts it].', 'The second verb is lāzim: its doer is the first verb’s object.', 'Pairs: قَطَّعَ/تَقَطَّعَ · جَمَعَ/اجْتَمَعَ · كَسَرَ/انْكَسَرَ · سَرْوَلَ/تَسَرْوَلَ · حَرْجَمَ/احْرَنْجَمَ · طَمْأَنَ/اطْمَأَنَّ.'] }],
-    defs: [{ term: 'Muṭāwaʿah', termArabic: 'الْمُطَاوَعَةُ', definition: 'The object accepting the effect of the doer’s action: كَسَرْتُهُ فَانْكَسَرَ. Tafaʿʿul, infiʿāl, iftiʿāl, tafaʿlul, ifʿinlāl, ifʿillāl.' }],
-    drill: [2, 3, 4, 7],
-    qa: [{ q: 'Define muṭāwaʿah and give three examples from the book.', a: ['Taking the effect of the doer’s action.', 'قَطَّعَ الْخَشَبَ فَتَقَطَّعَ · جَمَعْتُ الْقَوْمَ فَاجْتَمَعُوا · كَسَرْتُ الْخَشَبَ فَانْكَسَرَ.'] }],
-    rounds: [round('t1', [['كَسَرْتُ', 'I broke'], ['الْخَشَبَ', 'the wood'], ['فَانْكَسَرَ', 'so it broke']], 'abc', ['and I broke it', 'the woods'], 'The فَ joins cause and result: “so it …”.')],
-  }),
-
-  build({
-    ...K, section: S7, n: 4,
-    title: '4. Mubālaghah — intensity',
-    titleArabic: '(٤) الْمُبَالَغَةُ',
-    topic: T7, pageRef: 'p. 205',
-    keywords: ['Mubālaghah (المبالغة)'],
-    reading: [
-      L('(٤) الْمُبَالَغَةُ: الزِّيَادَةُ فِي الْكَمِّيَّةِ أَوِ الْكَيْفِيَّةِ.', '(4) Mubālaghah (exaggeration / intensity): increase in quantity or quality.', ['أَوِ — kasrah to join with al-: “awi l-kayfiyyati”.'], ['كَمِّيَّةٌ — quantity', 'كَيْفِيَّةٌ — quality']),
-      L('تُوجَدُ فِي: الْإِفْعَالِ، وَالتَّفْعِيلِ، وَالِافْعِيعَالِ، وَالِافْعِوَّالِ.', 'It is found in ifʿāl, tafʿīl, ifʿīʿāl and ifʿiwwāl.'),
-      L('(١) أَسْفَرَ الْوَجْهُ.', '(1) The face shone brightly.', ['أَسْفَرَ — ifʿāl (hamzat qaṭʿ). الْوَجْهُ — fāʿil, ḍammah.']),
-      L('(٢) حَمَّدَ', '(2) He praised again and again.', ['حَمَّدَ — tafʿīl: the shaddah adds “a lot / again and again” (ḥamida = praised).']),
-      L('(٣) اِجْلَوَّذَ', '(3) He sprinted / walked very fast.', ['ifʿiwwāl: wāw with shaddah — “ijlawwadha”.']),
-      L('(٤) اِخْشَوْشَنَ', '(4) He became very hard / rough.', ['ifʿīʿāl: the middle root letter is repeated around a wāw — “ikhshawshana” (from خَشُنَ).']),
-    ],
-    rule: [{ heading: 'Mubālaghah', points: ['Extra letters → extra meaning (“very”, “a lot”).', 'ifʿāl أَسْفَرَ · tafʿīl حَمَّدَ · ifʿiwwāl اجْلَوَّذَ · ifʿīʿāl اخْشَوْشَنَ.'] }],
-    defs: [{ term: 'Mubālaghah', termArabic: 'الْمُبَالَغَةُ', definition: 'Intensifying the meaning in quantity or quality. Ifʿāl, tafʿīl, ifʿīʿāl, ifʿiwwāl: حَمَّدَ، اخْشَوْشَنَ.' }],
-    drill: [0, 2, 3, 5],
-    qa: [{ q: 'Which khāṣṣah is in اِخْشَوْشَنَ, and what is its bāb?', a: ['Mubālaghah — “he became very rough”. Bāb ifʿīʿāl (اِفْعَوْعَلَ).'] }],
-  }),
-
-  build({
-    ...K, section: S7, n: 5,
-    title: '5. Ṭalab — asking for something',
-    titleArabic: '(٥) الطَّلَبُ',
-    topic: T7, pageRef: 'p. 205',
-    keywords: ['Ṭalab (الطلب)'],
-    reading: [
-      L('(٥) الطَّلَبُ: تُوجَدُ هٰذِهِ الْخَاصَّةُ فِي الِاسْتِفْعَالِ وَالتَّفَعُّلِ.', '(5) Ṭalab (asking / demanding): this characteristic is found in istifʿāl and tafaʿʿul.'),
-      L('(١) اِسْتَغْفَرَ', '(1) He asked for forgiveness.', ['istifʿāl: اسْتَـ + غَفَرَ = “asked for” forgiveness. Hamzat waṣl: “istaghfara”.']),
-      L('(٢) تَعَجَّلَ الشَّيْءَ', '(2) He wanted the thing quickly (demanded it speedily).', ['تَعَجَّلَ — tafaʿʿul. الشَّيْءَ — object, fatḥah: “ash-shayʾa”.']),
-      L('اِسْتَخْرَجَ، اِسْتَفْهَمَ، اِسْتَعَانَ', 'He sought to bring out, asked to understand, sought help. (extra examples)'),
-    ],
-    rule: [{ heading: 'Ṭalab', points: ['Istifʿāl: اسْتَغْفَرَ “asked for forgiveness”. Tafaʿʿul: تَعَجَّلَ “wanted it fast”.'] }],
-    defs: [{ term: 'Ṭalab', termArabic: 'الطَّلَبُ', definition: 'Asking for the root meaning. Istifʿāl and tafaʿʿul: اسْتَغْفَرَ، تَعَجَّلَ.' }],
-    drill: [0, 1, 2],
-    qa: [{ q: 'What does اِسْتَغْفَرَ mean, and which khāṣṣah does it show?', a: ['“He asked for forgiveness” — ṭalab, bāb istifʿāl.'] }],
-  }),
-
-  build({
-    ...K, section: S7, n: 6,
-    title: '6. Luzūm — always or mostly intransitive',
-    titleArabic: '(٦) اللُّزُومُ',
-    topic: T7, pageRef: 'p. 205',
-    keywords: ['Luzūm (اللزوم)'],
-    reading: [
-      L('(٦) اللُّزُومُ: أَنْ يَكُونَ الْفِعْلُ لَازِمًا.', '(6) Luzūm: the verb being intransitive.', ['لَازِمًا — khabar of يَكُونَ, fatḥah.']),
-      L('دَائِمًا لَازِمَةٌ: الِافْعِنْلَالُ، الِافْعِيلَالُ، الِافْعِلَالُ، الِانْفِعَالُ، كَرُمَ يَكْرُمُ، الِافْعِلَّالُ.', 'Always intransitive: ifʿinlāl, ifʿīlāl, ifʿilāl, infiʿāl, karuma yakrumu, and ifʿillāl.'),
-      L('غَالِبًا لَازِمَةٌ: الِافْعِيعَالُ، سَمِعَ يَسْمَعُ، الِافْعِوَّالُ.', 'Mostly intransitive: ifʿīʿāl, samiʿa yasmaʿu, and ifʿiwwāl.'),
-      L('(١) كَرُمَ (٢) اِنْفَطَرَ (٣) اِحْمَرَّ', '(1) He became noble. (2) It split. (3) He became red.', ['كَرُمَ — ḍammah on the rāʾ (karuma). انْفَطَرَ — infiʿāl. احْمَرَّ — ifʿilāl, colours: doubled last letter.']),
-      L('(٤) اِدْهَامَّ (٥) اِحْرَنْجَمَ (٦) اِقْشَعَرَّ', '(4) It became (very) black. (5) He / they gathered. (6) He shivered.', ['ادْهَامَّ — ifʿīlāl: long ā + doubled mīm. احْرَنْجَمَ — ifʿinlāl. اقْشَعَرَّ — ifʿillāl.']),
-      L('(٧) فَرِحَ (٨) اِخْشَوْشَنَ (٩) اِجْلَوَّذَ', '(7) He became happy. (8) He became rough. (9) He walked fast.', ['فَرِحَ — bāb samiʿa (kasrah on the middle letter). اخْشَوْشَنَ — ifʿīʿāl. اجْلَوَّذَ — ifʿiwwāl.']),
-    ],
-    rule: [{ heading: 'Luzūm', points: ['ALWAYS lāzim: ifʿinlāl, ifʿīlāl, ifʿilāl, infiʿāl, كَرُمَ يَكْرُمُ, ifʿillāl.', 'MOSTLY lāzim: ifʿīʿāl, سَمِعَ يَسْمَعُ, ifʿiwwāl.'] }],
-    defs: [{ term: 'Luzūm', termArabic: 'اللُّزُومُ', definition: 'The bāb being intransitive. Always: ifʿinlāl, ifʿīlāl, ifʿilāl, infiʿāl, karuma, ifʿillāl. Mostly: ifʿīʿāl, samiʿa, ifʿiwwāl.' }],
-    drill: [1, 3, 4, 5],
-    qa: [{ q: 'Name the abwāb that are always lāzim.', a: ['Ifʿinlāl, ifʿīlāl, ifʿilāl, infiʿāl, karuma yakrumu and ifʿillāl.'] }],
-  }),
-
-  /* ---------------- Lesson 8: Awzān al-maṣdar ---------------- */
-  build({
-    ...K, section: S8, n: 7,
-    title: 'Maṣdar measures of the simple three-letter verb',
-    titleArabic: 'أَوْزَانُ الْمَصْدَرِ — الثُّلَاثِيُّ الْمُجَرَّدُ',
-    topic: T8, pageRef: 'p. 207',
-    keywords: ['Maṣdar (المصدر)'],
-    reading: [
-      L('الْمَصْدَرُ اسْمٌ هُوَ أَصْلُ الْأَفْعَالِ وَالْمُشْتَقَّاتِ.', 'The maṣdar is a noun that is the root of the verbs and the derived nouns.', undefined, ['مُشْتَقٌّ ج مُشْتَقَّاتٌ — derived word']),
-      L('مَصَادِرُ الثُّلَاثِيِّ الْمُجَرَّدِ لَيْسَ لَهَا قَاعِدَةٌ، فَنَذْكُرُ أَشْهَرَ أَوْزَانِهَا:', 'The maṣdars of the simple three-letter verb have no fixed rule, so we mention their most common measures:', ['مَصَادِرُ — mubtadaʾ, no tanwīn (mafāʿil). أَشْهَرَ — object, no tanwīn (afʿal).']),
-      L('فَعْلٌ: قَتْلٌ — فِعْلٌ: عِلْمٌ — فُعْلٌ: شُرْبٌ', 'faʿl: qatl (killing) — fiʿl: ʿilm (knowledge) — fuʿl: shurb (drinking)', ['Same letters, the first vowel changes: fatḥah / kasrah / ḍammah, then sukūn.']),
-      L('فَعْلَةٌ: رَحْمَةٌ — فِعْلَةٌ: خِدْمَةٌ — فُعْلَةٌ: قُدْرَةٌ', 'faʿlah: raḥmah (mercy) — fiʿlah: khidmah (service) — fuʿlah: qudrah (power)'),
-      L('فَعْلَى: دَعْوَى — فِعْلَى: ذِكْرَى — فُعْلَى: بُشْرَى', 'faʿlā: daʿwā (claim) — fiʿlā: dhikrā (reminder) — fuʿlā: bushrā (good news)', ['Ending in alif maqṣūrah: no tanwīn — “daʿwā, dhikrā, bushrā”.']),
-      L('فَعَلَانٌ: طَيَرَانٌ — فِعْلَانٌ: حِرْمَانٌ — فُعْلَانٌ: غُفْرَانٌ', 'faʿalān: ṭayarān (flying) — fiʿlān: ḥirmān (deprivation) — fuʿlān: ghufrān (forgiveness)', ['طَيَرَانٌ — fatḥah on the yāʾ too: “ṭayarānun”.']),
-      L('فَعَلٌ: طَلَبٌ — فِعَلٌ: صِغَرٌ — فُعَلٌ: هُدًى', 'faʿal: ṭalab (seeking) — fiʿal: ṣighar (smallness) — fuʿal: hudā (guidance)', ['هُدًى — maqṣūr: “hudan”, the alif is not pronounced long with tanwīn.']),
-      L('فَعَالٌ: ذَهَابٌ — فِعَالٌ: إِبَاءٌ — فُعَالٌ: سُؤَالٌ', 'faʿāl: dhahāb (going) — fiʿāl: ibāʾ (refusal) — fuʿāl: suʾāl (question)'),
-      L('فَعَالَةٌ: زَهَادَةٌ — فِعَالَةٌ: دِرَايَةٌ — فُعَالَةٌ: بُغَايَةٌ', 'faʿālah: zahādah (abstinence) — fiʿālah: dirāyah (knowing) — fuʿālah: bughāyah (seeking)'),
-    ],
-    rule: [{ heading: 'Remember the sets of three', points: ['Each line is one shape with fatḥah / kasrah / ḍammah on the first letter.', 'فَعْل · فَعْلَة · فَعْلَى · فَعَلَان · فَعَل · فَعَال · فَعَالَة — 21 measures, all samāʿī (learned by hearing).'] }],
+    rule: [{ heading: 'One-line summary', points: [
+      'Maṣdar = the action as a noun (“-ing”).',
+      'Simple verbs: no rule → 7 shapes × 3 vowels = 21 to learn.',
+      'Tafʿīl, mufāʿalah, faʿlalah have extra maṣdars (كَلَامٌ، قِتَالٌ، زِلْزَالٌ…).',
+      'Maṣdar mīmī = starts with مَـ (not bāb mufāʿalah).',
+    ] }],
     defs: [
-      { term: 'Maṣdar', termArabic: 'الْمَصْدَرُ', definition: 'A noun that is the root (origin) of the verbs and derived nouns; the thulāthī mujarrad maṣdar has no fixed rule.' },
-      { term: 'Thulāthī mujarrad', termArabic: 'الثُّلَاثِيُّ الْمُجَرَّدُ', definition: 'A three-letter verb with no extra letters: قَتَلَ، عَلِمَ.' },
+      { term: 'Maṣdar', termArabic: 'الْمَصْدَرُ', definition: 'The action as a noun (“-ing”); the root that verbs and derived words come from.' },
+      { term: 'Thulāthī mujarrad', termArabic: 'الثُّلَاثِيُّ الْمُجَرَّدُ', definition: 'A plain 3-letter verb with no extra letters; its maṣdar has no fixed rule.' },
+      { term: 'Maṣdar mīmī', termArabic: 'الْمَصْدَرُ الْمِيمِيُّ', definition: 'A maṣdar starting with an extra mīm: مَرْجِعٌ، مَدْخَلٌ، مَحَبَّةٌ — except bāb mufāʿalah.' },
     ],
-    drill: [2, 4, 6, 7],
-    qa: [{ q: 'Give the maṣdar measures of: قَتْلٌ، رَحْمَةٌ، بُشْرَى، غُفْرَانٌ، سُؤَالٌ.', a: ['فَعْلٌ، فَعْلَةٌ، فُعْلَى، فُعْلَانٌ، فُعَالٌ.'] }],
-  }),
-
-  build({
-    ...K, section: S8, n: 8,
-    title: 'Extra maṣdar measures: tafʿīl, mufāʿalah, faʿlalah',
-    titleArabic: 'أَوْزَانٌ أُخْرَى لِمَصَادِرِ بَعْضِ الْأَبْوَابِ',
-    topic: T8, pageRef: 'p. 207',
-    keywords: ['Maṣdar (المصدر)'],
-    reading: [
-      L('(١) مَصْدَرُ بَابِ التَّفْعِيلِ يَأْتِي أَيْضًا عَلَى: فِعَالٍ (كِذَابٌ)، فَعَالٍ (كَلَامٌ)، تَفْعِلَةٍ (تَسْمِيَةٌ)، تَفْعَالٍ (تَكْرَارٌ)، فِعَّالٍ (كِذَّابٌ).', '(1) The maṣdar of bāb tafʿīl (normally تَفْعِيلٌ) also comes on: fiʿāl (kidhāb), faʿāl (kalām), tafʿilah (tasmiyah), tafʿāl (takrār), fiʿʿāl (kidhdhāb).', [
-        'كِذَابٌ / كِذَّابٌ — both from كَذَّبَ (to call a liar); the second has a shaddah: “kidhdhāb”.',
-        'تَسْمِيَةٌ — from سَمَّى (to name): “tasmiyah”. تَكْرَارٌ — from كَرَّرَ.',
-        'فِعَالٍ / تَفْعِلَةٍ — majrūr after عَلَى.',
-      ]),
-      L('(٢) مَصْدَرُ بَابِ الْمُفَاعَلَةِ يَأْتِي أَيْضًا عَلَى فِعَالٍ: قِتَالٌ.', '(2) The maṣdar of bāb mufāʿalah (normally مُفَاعَلَةٌ) also comes on fiʿāl: qitāl (fighting).', ['قَاتَلَ — مُقَاتَلَةٌ and قِتَالٌ.']),
-      L('(٣) مَصْدَرُ بَابِ الْفَعْلَلَةِ يَأْتِي أَيْضًا عَلَى: فَعْلَلَى (قَهْقَرَى)، فِعْلَالٍ (زِلْزَالٌ).', '(3) The maṣdar of bāb faʿlalah also comes on: faʿlalā (qahqarā, walking backwards) and fiʿlāl (zilzāl, earthquake).', ['زَلْزَلَ — زَلْزَلَةٌ and زِلْزَالٌ (kasrah on the first zāy).']),
-    ],
-    rule: [{ heading: 'Normal maṣdar → extra measures', points: ['تَفْعِيلٌ → also كِذَابٌ، كَلَامٌ، تَسْمِيَةٌ، تَكْرَارٌ، كِذَّابٌ.', 'مُفَاعَلَةٌ → also قِتَالٌ.', 'فَعْلَلَةٌ → also قَهْقَرَى، زِلْزَالٌ.'] }],
-    drill: [0, 1, 2],
-    qa: [{ q: 'What other maṣdar does bāb mufāʿalah have? Example?', a: ['فِعَالٌ — قِتَالٌ (from قَاتَلَ, beside مُقَاتَلَةٌ).'] }],
-  }),
-
-  build({
-    ...K, section: S8, n: 9,
-    title: 'Maṣdar mīmī',
-    titleArabic: 'الْمَصْدَرُ الْمِيمِيُّ',
-    topic: T8, pageRef: 'p. 207',
-    keywords: ['Maṣdar mīmī (المصدر الميمي)'],
-    reading: [
-      L('الْمَصْدَرُ الْمِيمِيُّ: مَصْدَرٌ فِي أَوَّلِهِ مِيمٌ زَائِدَةٌ، إِلَّا مَصْدَرَ بَابِ الْمُفَاعَلَةِ.', 'Maṣdar mīmī: a maṣdar with an extra mīm at the start — except the maṣdar of bāb mufāʿalah.', ['مَصْدَرَ — after إِلَّا, fatḥah. The mīm of مُفَاعَلَةٌ does not make it mīmī.']),
-      L('مَرْجِعٌ، مَدْخَلٌ', 'marjiʿ (returning), madkhal (entering)', ['مَرْجِعٌ — kasrah on the jīm; مَدْخَلٌ — fatḥah on the khāʾ.']),
-      L('وَقَدْ تَكُونُ فِي آخِرِهِ تَاءٌ: مَحَبَّةٌ، مَسَرَّةٌ.', 'Sometimes it has a tāʾ (ة) at the end: maḥabbah (love), masarrah (joy).'),
-    ],
-    defs: [{ term: 'Maṣdar mīmī', termArabic: 'الْمَصْدَرُ الْمِيمِيُّ', definition: 'A maṣdar beginning with an extra mīm (not bāb mufāʿalah): مَرْجِعٌ، مَدْخَلٌ؛ with ة: مَحَبَّةٌ، مَسَرَّةٌ.' }],
-    drill: [0, 1, 2],
-    qa: [{ q: 'What is a maṣdar mīmī? Give two examples. Which bāb is excluded?', a: ['A maṣdar with an extra mīm at the beginning: مَرْجِعٌ، مَدْخَلٌ (sometimes with ة: مَحَبَّةٌ). Bāb mufāʿalah is excluded.'] }],
-  }),
-
-  /* ---------------- Lesson 9: Ism al-taṣghīr ---------------- */
-  build({
-    ...K, section: S9, n: 10,
-    title: 'The diminutive on fuʿayl',
-    titleArabic: 'اسْمُ التَّصْغِيرِ — وَزْنُ فُعَيْلٍ',
-    topic: T9, pageRef: 'p. 209',
-    keywords: ['Taṣghīr (التصغير)'],
-    reading: [
-      L('التَّصْغِيرُ: تَقْلِيلُ الشَّيْءِ فِي الْكَيْفِيَّةِ أَوِ الْكَمِّيَّةِ، بِتَغْيِيرٍ مَخْصُوصٍ فِي الِاسْمِ الْمُعْرَبِ.', 'The diminutive: making something less in quality or quantity, by a special change in a declinable noun.', ['Only a muʿrab noun is made diminutive.']),
-      L('(١) فُعَيْلٌ: إِذَا كَانَ الِاسْمُ ثُلَاثِيًّا، أَوْ فِي آخِرِهِ عَلَامَةُ التَّأْنِيثِ، أَوْ كَانَ مُثَنًّى، أَوْ جَمْعًا عَلَى أَفْعَالٍ، أَوْ فِي آخِرِهِ أَلِفٌ وَنُونٌ زَائِدَتَانِ.', '(1) Fuʿayl: when the noun is three-letter, or has a feminine sign at the end, or is dual, or a broken plural on afʿāl, or ends in an extra alif and nūn.', ['ثُلَاثِيًّا / مُثَنًّى / جَمْعًا — khabar of كَانَ, fatḥah tanwīn.']),
-      L('يُضَمُّ الْأَوَّلُ، وَيُفْتَحُ الثَّانِي، وَتُزَادُ يَاءٌ سَاكِنَةٌ ثَالِثَةً.', 'The first letter takes ḍammah, the second fatḥah, and a sākin yāʾ is added as the third letter.', ['حَسَنٌ ← حُ + سَ + يْ + نٌ = حُسَيْنٌ.']),
-      L('(١) زَهْرَةٌ ← زُهَيْرَةٌ', 'a flower → a small flower', ['Feminine ة stays after the yāʾ.']),
-      L('(٢) حَمْرَاءُ ← حُمَيْرَاءُ', 'Ḥamrāʾ (name) → little Ḥamrāʾ', ['ـَاءُ (feminine sign) stays; no tanwīn — mamnūʿ: “ḥumayrāʾu”.']),
-      L('(٣) حُسْنَى ← حُسَيْنَى', 'Ḥusnā (name) → little Ḥusnā', ['Alif maqṣūrah (feminine sign) stays: “ḥusaynā”.']),
-      L('(٤) قَلَمَانِ ← قُلَيْمَانِ', 'two pens → two small pens', ['Dual ending ـَانِ stays: “qulaymāni”.']),
-      L('(٥) أَصْحَابٌ ← أُصَيْحَابٌ', 'friends → a few friends', ['Plural on afʿāl: “uṣayḥābun”.']),
-      L('(٦) قَبْلَ ← قُبَيْلَ', 'before → a little before', ['A ẓarf: قُبَيْلَ الْمَغْرِبِ “just before Maghrib”.']),
-      L('(٧) عَطْشَانُ ← عُطَيْشَانُ', 'thirsty → a little thirsty', ['Extra alif-nūn stays; no tanwīn (faʿlān).']),
-      L('(٨) حَسَنٌ ← حُسَيْنٌ', 'Ḥasan → little Ḥasan (Ḥusayn)', ['Three-letter noun: the plain fuʿayl.']),
-    ],
-    rule: [{ heading: 'Fuʿayl', points: ['ḍammah · fatḥah · sākin yāʾ: فُعَيْل.', 'Used for: three-letter nouns, feminine endings (ة، ـاء، ـى), duals, afʿāl plurals, extra ـان.', 'The ending (ة، اء، ى، انِ، ان) is kept after the fuʿayl part.'] }],
-    defs: [{ term: 'Taṣghīr', termArabic: 'التَّصْغِيرُ', definition: 'Making something less in quality or quantity by a special change in a muʿrab noun. Basic measure fuʿayl: حَسَنٌ ← حُسَيْنٌ.' }],
-    drill: [2, 4, 6, 9],
+    drill: [0, 1, 3, 6, 8, 11],
     qa: [
-      { q: 'How is fuʿayl formed, and when is it used?', a: ['First letter ḍammah, second fatḥah, a sākin yāʾ added third.', 'For three-letter nouns, nouns with a feminine sign at the end, duals, plurals on afʿāl, and nouns ending in extra alif-nūn.'] },
-      { q: 'Make diminutive: زَهْرَةٌ، قَلَمَانِ، أَصْحَابٌ، عَطْشَانُ.', a: ['زُهَيْرَةٌ، قُلَيْمَانِ، أُصَيْحَابٌ، عُطَيْشَانُ.'] },
+      { q: 'What is a maṣdar?', a: ['A noun that is the root of the verbs and derived words — the action itself, like قَتْلٌ “killing”.'] },
+      { q: 'Does the maṣdar of a simple three-letter verb have a rule?', a: ['No — it is learned by hearing (samāʿī). The book gives the common shapes, e.g. قَتْلٌ، رَحْمَةٌ، بُشْرَى، غُفْرَانٌ، طَلَبٌ، ذَهَابٌ، زَهَادَةٌ.'] },
+      { q: 'Give the shape (wazn) of: عِلْمٌ، قُدْرَةٌ، ذِكْرَى، حِرْمَانٌ، سُؤَالٌ.', a: ['فِعْلٌ، فُعْلَةٌ، فِعْلَى، فِعْلَانٌ، فُعَالٌ.'] },
+      { q: 'What other maṣdars do tafʿīl, mufāʿalah and faʿlalah have?', a: ['Tafʿīl: كِذَابٌ، كَلَامٌ، تَسْمِيَةٌ، تَكْرَارٌ، كِذَّابٌ. Mufāʿalah: قِتَالٌ. Faʿlalah: قَهْقَرَى، زِلْزَالٌ.'] },
+      { q: 'What is a maṣdar mīmī? Which bāb is excluded and why?', a: ['A maṣdar with an extra mīm at the start: مَرْجِعٌ، مَدْخَلٌ، مَحَبَّةٌ، مَسَرَّةٌ.', 'Bāb mufāʿalah — its mīm is part of its normal maṣdar مُفَاعَلَةٌ.'] },
     ],
-    rounds: [round('t1', [['قُبَيْلَ', 'a little before'], ['الْمَغْرِبِ', 'Maghrib']], 'ab', ['after', 'the west'], 'Diminutive of a ẓarf: “just before”.')],
   }),
 
+  /* ======================= Lesson 9 ======================= */
   build({
-    ...K, section: S9, n: 11,
-    title: 'Fuʿayʿil and fuʿayʿīl (four- and five-letter nouns)',
-    titleArabic: 'فُعَيْعِلٌ وَفُعَيْعِيلٌ',
-    topic: T9, pageRef: 'pp. 211–213',
+    ...K, n: 3,
+    title: 'Lesson 9: Ism al-taṣghīr — making a word “little”',
+    titleArabic: 'الدَّرْسُ التَّاسِعُ: اسْمُ التَّصْغِيرِ',
+    topic: 'Lesson 9 · Ism al-taṣghīr',
+    pageRef: 'p. 209',
     keywords: ['Taṣghīr (التصغير)'],
-    notes: [{ heading: 'Check against your book', points: ['These pages (211–213) were not in the photos. This is the standard rule taught in every ṣarf book; compare it with your page and follow the book’s examples if they differ.'] }],
-    reading: [
-      L('(٢) فُعَيْعِلٌ: لِلِاسْمِ الرُّبَاعِيِّ.', '(2) Fuʿayʿil: for a four-letter noun.', ['ḍammah · fatḥah · sākin yāʾ · then kasrah before the last letter.']),
-      L('دِرْهَمٌ ← دُرَيْهِمٌ، جَعْفَرٌ ← جُعَيْفِرٌ، عَقْرَبٌ ← عُقَيْرِبٌ', 'dirham → a small dirham; Jaʿfar → little Jaʿfar; scorpion → a small scorpion', ['Say it: du-ray-hi-mun.']),
-      L('(٣) فُعَيْعِيلٌ: إِذَا كَانَ قَبْلَ آخِرِهِ حَرْفُ مَدٍّ.', '(3) Fuʿayʿīl: when there is a long vowel letter before the last letter.', ['The long letter becomes a long ī (يـ).']),
-      L('مِصْبَاحٌ ← مُصَيْبِيحٌ، عُصْفُورٌ ← عُصَيْفِيرٌ، قِنْدِيلٌ ← قُنَيْدِيلٌ', 'lamp → a small lamp; sparrow → a small sparrow; candle-lamp → a small one'),
-      L('وَتُرَدُّ الْأَلِفُ الثَّانِيَةُ إِلَى أَصْلِهَا: بَابٌ ← بُوَيْبٌ، نَابٌ ← نُيَيْبٌ.', 'A middle alif goes back to its original letter: bāb → buwayb (a small door); nāb → nuyayb (a small tooth).', ['بَابٌ is from ب و ب, so wāw returns; نَابٌ is from ن ي ب, so yāʾ.']),
+    notes: [
+      { heading: 'What is taṣghīr? (read this first)', points: [
+        'Taṣghīr = making a noun “little”, like English book → booklet, dog → doggie.',
+        'It shows something is small, few, or near: أَصْحَابٌ “friends” → أُصَيْحَابٌ “a few friends”; قَبْلَ “before” → قُبَيْلَ “just before”.',
+        'Names often use it for love: حَسَنٌ → حُسَيْنٌ “little Ḥasan”.',
+        'Only a declinable (muʿrab) noun can be made diminutive.',
+      ] },
+      { heading: 'The recipe: فُعَيْلٌ (fuʿayl)', points: [
+        'Step 1: put a ḍammah on the 1st letter.',
+        'Step 2: put a fatḥah on the 2nd letter.',
+        'Step 3: add a sākin yāʾ (يْ) after the 2nd letter.',
+        'Example: حَسَنٌ → حُ + سَ + يْ + نٌ = حُسَيْنٌ.',
+      ] },
+      { heading: 'When do we use fuʿayl? (5 cases)', points: [
+        '1. A 3-letter noun: حَسَنٌ → حُسَيْنٌ، قَبْلَ → قُبَيْلَ.',
+        '2. Ends in a feminine sign (ة، ـاء، ـى): زَهْرَةٌ → زُهَيْرَةٌ، حَمْرَاءُ → حُمَيْرَاءُ، حُسْنَى → حُسَيْنَى.',
+        '3. A dual: قَلَمَانِ → قُلَيْمَانِ.',
+        '4. A broken plural on أَفْعَالٌ: أَصْحَابٌ → أُصَيْحَابٌ.',
+        '5. Ends in extra ـان: عَطْشَانُ → عُطَيْشَانُ.',
+        'The trick for cases 2–5: do the recipe on the first three letters, then stick the ending back on unchanged (ـة، ـاء، ـى، ـانِ، ـان).',
+      ] },
     ],
-    rule: [{ heading: 'Three measures of taṣghīr', points: ['فُعَيْلٌ — 3 letters: حُسَيْنٌ.', 'فُعَيْعِلٌ — 4 letters: دُرَيْهِمٌ.', 'فُعَيْعِيلٌ — long letter before the last: مُصَيْبِيحٌ.'] }],
-    drill: [1, 3, 4],
-    qa: [{ q: 'What are the three measures of taṣghīr? One example each.', a: ['فُعَيْلٌ (حَسَنٌ ← حُسَيْنٌ)، فُعَيْعِلٌ (دِرْهَمٌ ← دُرَيْهِمٌ)، فُعَيْعِيلٌ (مِصْبَاحٌ ← مُصَيْبِيحٌ).'] }],
-  }),
-
-  /* ---------------- Quick revision ---------------- */
-  build({
-    ...K, section: 'Quick revision', n: 12,
-    title: 'Every bāb and its khāṣṣah — one table',
-    titleArabic: 'الْأَبْوَابُ وَخَوَاصُّهَا',
-    topic: 'Lessons 7–9 · Quick revision',
-    pageRef: 'pp. 203–209',
-    keywords: ['Khawāṣṣ al-abwāb (خواص الأبواب)'],
     reading: [
-      L('أَفْعَلَ – إِفْعَالٌ: التَّعْدِيَةُ، الْمُبَالَغَةُ', 'afʿala – ifʿāl: taʿdiyah, mubālaghah (أَكْرَمَ، أَسْفَرَ)', ['إِفْعَالٌ — hamzat qaṭʿ with kasrah, always pronounced.']),
-      L('فَعَّلَ – تَفْعِيلٌ: التَّعْدِيَةُ، الْمُبَالَغَةُ', 'faʿʿala – tafʿīl: taʿdiyah, mubālaghah (كَرَّمَ، حَمَّدَ)'),
-      L('فَاعَلَ – مُفَاعَلَةٌ: الْمُشَارَكَةُ', 'fāʿala – mufāʿalah: mushārakah (خَاصَمَ)'),
-      L('تَفَاعَلَ – تَفَاعُلٌ: الْمُشَارَكَةُ', 'tafāʿala – tafāʿul: mushārakah (تَخَاصَمَ)'),
-      L('تَفَعَّلَ – تَفَعُّلٌ: الْمُطَاوَعَةُ، الطَّلَبُ', 'tafaʿʿala – tafaʿʿul: muṭāwaʿah, ṭalab (تَقَطَّعَ، تَعَجَّلَ)'),
-      L('اِنْفَعَلَ – اِنْفِعَالٌ: الْمُطَاوَعَةُ، وَهُوَ لَازِمٌ دَائِمًا', 'infaʿala – infiʿāl: muṭāwaʿah; always lāzim (انْكَسَرَ، انْفَطَرَ)'),
-      L('اِفْتَعَلَ – اِفْتِعَالٌ: الْمُطَاوَعَةُ', 'iftaʿala – iftiʿāl: muṭāwaʿah (اجْتَمَعَ)'),
-      L('تَفَعْلَلَ – تَفَعْلُلٌ: الْمُطَاوَعَةُ', 'tafaʿlala – tafaʿlul: muṭāwaʿah (تَسَرْوَلَ)'),
-      L('اِفْعَنْلَلَ – اِفْعِنْلَالٌ: الْمُطَاوَعَةُ، لَازِمٌ دَائِمًا', 'ifʿanlala – ifʿinlāl: muṭāwaʿah; always lāzim (احْرَنْجَمَ)'),
-      L('اِفْعَلَلَّ – اِفْعِلَّالٌ: الْمُطَاوَعَةُ، لَازِمٌ دَائِمًا', 'ifʿalalla – ifʿillāl: muṭāwaʿah; always lāzim (اطْمَأَنَّ، اقْشَعَرَّ)'),
-      L('اِسْتَفْعَلَ – اِسْتِفْعَالٌ: الطَّلَبُ', 'istafʿala – istifʿāl: ṭalab (اسْتَغْفَرَ)'),
-      L('اِفْعَوْعَلَ – اِفْعِيعَالٌ: الْمُبَالَغَةُ، لَازِمٌ غَالِبًا', 'ifʿawʿala – ifʿīʿāl: mubālaghah; mostly lāzim (اخْشَوْشَنَ)'),
-      L('اِفْعَوَّلَ – اِفْعِوَّالٌ: الْمُبَالَغَةُ، لَازِمٌ غَالِبًا', 'ifʿawwala – ifʿiwwāl: mubālaghah; mostly lāzim (اجْلَوَّذَ)'),
-      L('اِفْعَلَّ – اِفْعِلَالٌ، اِفْعَالَّ – اِفْعِيلَالٌ: لَازِمَانِ دَائِمًا', 'ifʿalla – ifʿilāl and ifʿālla – ifʿīlāl: always lāzim (احْمَرَّ، ادْهَامَّ)'),
-      L('كَرُمَ يَكْرُمُ: لَازِمٌ دَائِمًا — سَمِعَ يَسْمَعُ: لَازِمٌ غَالِبًا', 'karuma yakrumu: always lāzim — samiʿa yasmaʿu: mostly lāzim (كَرُمَ، فَرِحَ)'),
+      L('التَّصْغِيرُ: تَقْلِيلُ الشَّيْءِ فِي الْكَيْفِيَّةِ أَوِ الْكَمِّيَّةِ.', 'Taṣghīr: making something less in quality or quantity.', ['أَوِ — kasrah to join: “awi l-kammiyyah”.']),
+      L('فُعَيْلٌ: يُضَمُّ الْأَوَّلُ، وَيُفْتَحُ الثَّانِي، وَتُزَادُ يَاءٌ سَاكِنَةٌ ثَالِثَةً.', 'Fuʿayl: the first letter gets ḍammah, the second fatḥah, and a sākin yāʾ is added third.'),
+      L('زَهْرَةٌ ← زُهَيْرَةٌ', 'a flower → a small flower', ['Case 2: ة stays.']),
+      L('حَمْرَاءُ ← حُمَيْرَاءُ', 'Ḥamrāʾ (name) → little Ḥamrāʾ', ['Case 2: ـاءُ stays; no tanwīn.']),
+      L('حُسْنَى ← حُسَيْنَى', 'Ḥusnā (name) → little Ḥusnā', ['Case 2: ـى stays.']),
+      L('قَلَمَانِ ← قُلَيْمَانِ', 'two pens → two small pens', ['Case 3: dual ـَانِ stays.']),
+      L('أَصْحَابٌ ← أُصَيْحَابٌ', 'friends → a few friends', ['Case 4: afʿāl plural.']),
+      L('قَبْلَ ← قُبَيْلَ', 'before → a little before', ['Case 1: e.g. قُبَيْلَ الْمَغْرِبِ “just before Maghrib”.']),
+      L('عَطْشَانُ ← عُطَيْشَانُ', 'thirsty → a little thirsty', ['Case 5: extra ـان stays; no tanwīn.']),
+      L('حَسَنٌ ← حُسَيْنٌ', 'Ḥasan → little Ḥasan', ['Case 1: plain 3-letter noun.']),
     ],
-    rule: [{ heading: 'Six khawāṣṣ', points: ['Taʿdiyah · Mushārakah · Muṭāwaʿah · Mubālaghah · Ṭalab · Luzūm.'] }],
-    drill: [0, 4, 5, 10],
+    rule: [{ heading: 'One-line summary', points: [
+      'Taṣghīr = “little”. Recipe fuʿayl: ḍammah · fatḥah · يْ.',
+      'Used for: 3-letter nouns, feminine endings, duals, afʿāl plurals, extra ـان — the ending is kept.',
+    ] }],
+    defs: [{ term: 'Taṣghīr', termArabic: 'التَّصْغِيرُ', definition: 'Making a noun “little” (less in quality or quantity) by the pattern fuʿayl: حَسَنٌ → حُسَيْنٌ.' }],
+    drill: [1, 3, 5, 6, 8],
     qa: [
-      { q: 'List the six khawāṣṣ of the abwāb.', a: ['التَّعْدِيَةُ، الْمُشَارَكَةُ، الْمُطَاوَعَةُ، الْمُبَالَغَةُ، الطَّلَبُ، اللُّزُومُ.'] },
-      { q: 'Which khāṣṣah do تَفَعُّلٌ and اِسْتِفْعَالٌ share?', a: ['الطَّلَبُ: تَعَجَّلَ، اسْتَغْفَرَ. (تَفَعُّلٌ also has الْمُطَاوَعَةُ.)'] },
+      { q: 'What is taṣghīr?', a: ['Making something less in quality or quantity by a special change in a declinable noun.'] },
+      { q: 'How is fuʿayl formed?', a: ['First letter ḍammah, second letter fatḥah, and a sākin yāʾ added as the third letter.'] },
+      { q: 'In which five cases is fuʿayl used?', a: ['A three-letter noun; a feminine sign at the end; a dual; a broken plural on afʿāl; an extra alif-nūn at the end.'] },
+      { q: 'Make diminutive: زَهْرَةٌ، قَلَمَانِ، أَصْحَابٌ، عَطْشَانُ، حَسَنٌ.', a: ['زُهَيْرَةٌ، قُلَيْمَانِ، أُصَيْحَابٌ، عُطَيْشَانُ، حُسَيْنٌ.'] },
     ],
+    rounds: [round('t1', [['قُبَيْلَ', 'just before'], ['الْمَغْرِبِ', 'Maghrib']], 'ab', ['after', 'the west'], 'Diminutive of قَبْلَ: “just before”.')],
   }),
 ];
 
 /* Exam Prep → Key terms */
-const seen = new Set<string>();
-export const SARF_GLOSSARY: GlossaryGroup[] = [
-  {
-    heading: 'Imdād al-Ṣarf · Lessons 7–9',
-    terms: SARF_ENTRIES.flatMap((e) => e.rules?.definitions ?? [])
-      .filter((d) => !seen.has(d.term) && seen.add(d.term))
-      .map((d) => ({ term: d.term, arabic: d.termArabic ?? '', meaning: d.definition })),
-  },
-];
+export const SARF_GLOSSARY: GlossaryGroup[] = SARF_ENTRIES.map((e) => ({
+  heading: e.topic,
+  terms: (e.rules?.definitions ?? []).map((d) => ({ term: d.term, arabic: d.termArabic ?? '', meaning: d.definition })),
+}));

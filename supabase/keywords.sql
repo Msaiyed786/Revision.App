@@ -141,18 +141,9 @@ from (values
   ('madinah3-36', $json$["Nidāʾ (النداء)","Nisbah (النسبة)"]$json$::jsonb),
   ('madinah3-37', $json$["Mamnūʿ min al-ṣarf (الممنوع من الصرف)"]$json$::jsonb),
   ('madinah3-40', $json$["Ism al-jins al-jamʿī (اسم الجنس الجمعي)"]$json$::jsonb),
-  ('sarf-1', $json$["Khawāṣṣ al-abwāb (خواص الأبواب)","Taʿdiyah (التعدية)"]$json$::jsonb),
-  ('sarf-2', $json$["Mushārakah (المشاركة)"]$json$::jsonb),
-  ('sarf-3', $json$["Muṭāwaʿah (المطاوعة)"]$json$::jsonb),
-  ('sarf-4', $json$["Mubālaghah (المبالغة)"]$json$::jsonb),
-  ('sarf-5', $json$["Ṭalab (الطلب)"]$json$::jsonb),
-  ('sarf-6', $json$["Luzūm (اللزوم)"]$json$::jsonb),
-  ('sarf-7', $json$["Maṣdar (المصدر)"]$json$::jsonb),
-  ('sarf-8', $json$["Maṣdar (المصدر)"]$json$::jsonb),
-  ('sarf-9', $json$["Maṣdar mīmī (المصدر الميمي)"]$json$::jsonb),
-  ('sarf-10', $json$["Taṣghīr (التصغير)"]$json$::jsonb),
-  ('sarf-11', $json$["Taṣghīr (التصغير)"]$json$::jsonb),
-  ('sarf-12', $json$["Khawāṣṣ al-abwāb (خواص الأبواب)"]$json$::jsonb)
+  ('sarf-1', $json$["Khawāṣṣ al-abwāb (خواص الأبواب)","Taʿdiyah (التعدية)","Mushārakah (المشاركة)","Muṭāwaʿah (المطاوعة)","Mubālaghah (المبالغة)","Ṭalab (الطلب)","Luzūm (اللزوم)"]$json$::jsonb),
+  ('sarf-2', $json$["Maṣdar (المصدر)","Maṣdar mīmī (المصدر الميمي)"]$json$::jsonb),
+  ('sarf-3', $json$["Taṣghīr (التصغير)"]$json$::jsonb)
 ) as v (id, kw)
 where e.id = v.id and coalesce(jsonb_array_length(e.content -> 'keywords'), 0) = 0;
 alter table public.entries enable trigger entries_touch;
